@@ -1,0 +1,73 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "032070a4a7b8ab024e69306eac4d96be4718a295a58d873c382b441e827fe82b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084033,
+    "seconds": 6.467,
+    "attempts": 1,
+    "input_tokens": 504,
+    "output_tokens": 66,
+    "reasoning_tokens": 35,
+    "output": {
+      "columns": [
+        "Professionals.first_name",
+        "Owners.first_name",
+        "Dogs.name"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "d9f57b6997cf46f7107d3f63d71f59cee5548301cff49519fe566fc2fdc33e93"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "7d734aab8122b6831c380a5203c7556a3a86e25d761812853e73b14965e495cf",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084038,
+    "seconds": 6.036,
+    "attempts": 1,
+    "input_tokens": 573,
+    "output_tokens": 153,
+    "reasoning_tokens": 124,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which names are used as dog names?"
+    },
+    "response_sha256": "8dd7912a76f40eb91e726ee5a5a71ea9b6bc077e138b4906e237c139516eef42"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "3956c9fe637ad09cf7f2ff0a8f65a0dad65de47935c1455ffc76f47cb2830597",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084044,
+    "seconds": 6.87,
+    "attempts": 1,
+    "input_tokens": 541,
+    "output_tokens": 270,
+    "reasoning_tokens": 240,
+    "output": {
+      "sql": "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs"
+    },
+    "response_sha256": "ed154846a667ce7449bd29989220b1069332b38f99975bf2bca005bc7dd0bc25"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "b96fd723d3b284d22622a5d23fe421a0f4f972ac0a9967cf0db38dfa6adcb67c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084050,
+    "seconds": 5.097,
+    "attempts": 1,
+    "input_tokens": 503,
+    "output_tokens": 137,
+    "reasoning_tokens": 107,
+    "output": {
+      "sql": "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs"
+    },
+    "response_sha256": "8a4f9412db480caeced1a96f98c2f4a4ffcaa00a2658544a3f5d22e706d3e488"
+  }
+]

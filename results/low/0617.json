@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "9f23d52911fcc34f74c1ed93ad79b875605eb2b45faf9d7a4845304fc6126e8e",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083919,
+    "seconds": 5.588,
+    "attempts": 1,
+    "input_tokens": 328,
+    "output_tokens": 58,
+    "reasoning_tokens": 35,
+    "output": {
+      "columns": [
+        "TV_series.Share"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "d13ed84f8331a6c8f46ee13e3774a6e996fcfdad12bdda7d258badc2c2e616ad"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "0b625b16be68f70dffbd4a27b20fedae4c2b49bb8ef04ca4f090665def476835",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083924,
+    "seconds": 5.07,
+    "attempts": 1,
+    "input_tokens": 387,
+    "output_tokens": 45,
+    "reasoning_tokens": 24,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "779d903a0e92212fc5303965a02091320cf8675812d58b78bbb07e22c7770d97"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "ac5bd18f050c72506ed1731f8e90ca9c2a77507ab2ee2d927eced05bf0b04598",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083930,
+    "seconds": 6.502,
+    "attempts": 1,
+    "input_tokens": 310,
+    "output_tokens": 64,
+    "reasoning_tokens": 39,
+    "output": {
+      "sql": "SELECT MIN(Share), MAX(Share) FROM TV_series"
+    },
+    "response_sha256": "3b85ed586a2dff0db89f2872eac17abdfe315cc5d9f7287d269a4ae1dba7d7e8"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "c6befe1e480f339c3e541c434019e0128503f7d8f6af86dae0c5c38fac6d5a93",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083936,
+    "seconds": 5.406,
+    "attempts": 1,
+    "input_tokens": 322,
+    "output_tokens": 77,
+    "reasoning_tokens": 51,
+    "output": {
+      "sql": "SELECT MIN(Share), MAX(Share) FROM TV_series;"
+    },
+    "response_sha256": "e3f000f5b7726ba72fb232a218db2096fbe5bf2ff40b3c08b3012fde801b0bb5"
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "0f2f1d5a6cf5f790a7903bd20f0b05a9c4ee4906886cc5076ff20bd03e55e778",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084033,
+    "seconds": 6.668,
+    "attempts": 1,
+    "input_tokens": 502,
+    "output_tokens": 68,
+    "reasoning_tokens": 37,
+    "output": {
+      "columns": [
+        "Professionals.first_name",
+        "Owners.first_name",
+        "Dogs.name"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "a18f67a91eb396590cf3ee04e16e15edd3f77913d6bc9704677671e2fec14804"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "5d8fed563a561a1ff1d36cfd4ab41b492697896f22706939c936fb10afba937d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084038,
+    "seconds": 5.535,
+    "attempts": 1,
+    "input_tokens": 571,
+    "output_tokens": 97,
+    "reasoning_tokens": 66,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "What first names are used for professionals or owners?"
+    },
+    "response_sha256": "bfee06036597775ff3e741cd3e61755dd2ea8991a158a7d5a6877fd205af56e1"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "abc4f281e2ff33146b533339ff895941b93864734b20c473df175b716b1b95be",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084044,
+    "seconds": 6.219,
+    "attempts": 1,
+    "input_tokens": 541,
+    "output_tokens": 137,
+    "reasoning_tokens": 107,
+    "output": {
+      "sql": "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs"
+    },
+    "response_sha256": "31cc940da44a2af17d05b9eaa38f342747d3da6f9cf5d941c21aebbc89af5a00"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "222daebcffc8ee42b54fd0359de5443716772c3e2b2e7eb11e9c057e4151f51e",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084051,
+    "seconds": 5.982,
+    "attempts": 1,
+    "input_tokens": 501,
+    "output_tokens": 124,
+    "reasoning_tokens": 94,
+    "output": {
+      "sql": "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs"
+    },
+    "response_sha256": "5784bb8a2e6d2f5b6e696ad0adba2d831760af2adb0d010903c8a212c053f363"
+  }
+]

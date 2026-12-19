@@ -1,0 +1,72 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "29609a02c4ef34af36b604450b8d18d6a81c61f38b72dbdbb3691ca2c6e796a1",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083986,
+    "seconds": 5.158,
+    "attempts": 1,
+    "input_tokens": 287,
+    "output_tokens": 112,
+    "reasoning_tokens": 83,
+    "output": {
+      "columns": [
+        "Highschooler.name",
+        "Highschooler.grade"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "93d67d4079bd57c4ef5a65ef2018ea60ae49dd002006f6001730037cb2b32289"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "edb13ee040e8e9ede0e9889b2c3aee5cba476328435d3e4e9c8b12a14fd5f5e5",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083991,
+    "seconds": 4.537,
+    "attempts": 1,
+    "input_tokens": 353,
+    "output_tokens": 46,
+    "reasoning_tokens": 25,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "d8fa42e2106d5bd0d2c6457a66905318ccbc1956362c1da20e2320f1fd079e5f"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "80fb7a162e0223a126ca793689fcb5d96754f98817108f646b153f7b0b4df1eb",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083997,
+    "seconds": 5.646,
+    "attempts": 1,
+    "input_tokens": 276,
+    "output_tokens": 75,
+    "reasoning_tokens": 56,
+    "output": {
+      "sql": "SELECT grade FROM Highschooler"
+    },
+    "response_sha256": "98436312a039737aaed61b8cae0544de6474b364dd28fb2d282d0af78d0cd500"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "c53703d183542555eda0d15be21e3485c95b28ab83b507258220838f38c93d2f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084003,
+    "seconds": 6.027,
+    "attempts": 1,
+    "input_tokens": 275,
+    "output_tokens": 47,
+    "reasoning_tokens": 28,
+    "output": {
+      "sql": "SELECT grade FROM Highschooler"
+    },
+    "response_sha256": "dd5b701133db5448f20dcba7f813266bdfad15b6abf09c35c5af944949f111b4"
+  }
+]

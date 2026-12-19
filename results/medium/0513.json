@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "8c77c24456ef582e95a05293cb7c958ef6006a11394c93db580676b402dd4882",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083898,
+    "seconds": 6.557,
+    "attempts": 1,
+    "input_tokens": 650,
+    "output_tokens": 28,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Addresses.zip_postcode",
+        "Addresses.city"
+      ],
+      "joins": [],
+      "values": [
+        "Port Chelsea"
+      ]
+    },
+    "response_sha256": "9ae1f5262a0318f7ad6815689fd16f94b980530ec3673d37eed3922ec9a23f7f"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "6e6b2506390f26efd7c02a285cd3b4940d2231d8039901f446582e16a08e5cda",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083903,
+    "seconds": 5.109,
+    "attempts": 1,
+    "input_tokens": 717,
+    "output_tokens": 37,
+    "reasoning_tokens": 16,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "6efe686224b0432ddeeba3bb110df873d61abd6547f4b7292e412ace7039e4a8"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "2b08c33856e79756db50e1fa4b66c8a28708855ae1c07624fddcee08a24e7b17",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083909,
+    "seconds": 5.291,
+    "attempts": 1,
+    "input_tokens": 639,
+    "output_tokens": 74,
+    "reasoning_tokens": 48,
+    "output": {
+      "sql": "SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea'"
+    },
+    "response_sha256": "3a9689961eef3251d367ffc7df9e3f51b88638a4550562503fb33f13d95d5b0d"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "a3b73c59e8b4e9977e27fe46c3ce125b074717ae89748a34449203538017538a",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083913,
+    "seconds": 4.628,
+    "attempts": 1,
+    "input_tokens": 644,
+    "output_tokens": 47,
+    "reasoning_tokens": 21,
+    "output": {
+      "sql": "SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea';"
+    },
+    "response_sha256": "01a671388fb0529fca3a40083fe255c53e4e06d192f6cbe7b1fc1c441b2b2721"
+  }
+]

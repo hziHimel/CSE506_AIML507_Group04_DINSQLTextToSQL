@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "523470334b65a509017b52536ac2b5367d3e8dcb32516ebd641494aa551dab57",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083898,
+    "seconds": 6.637,
+    "attempts": 1,
+    "input_tokens": 650,
+    "output_tokens": 94,
+    "reasoning_tokens": 39,
+    "output": {
+      "columns": [
+        "Semesters.semester_id",
+        "Semesters.semester_name",
+        "Student_Enrolment.semester_id"
+      ],
+      "joins": [
+        "Semesters.semester_id = Student_Enrolment.semester_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "b202397a00e13018ad997a0ab30cfdd72a57740e06b54fdc12376447c525528b"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "62e73be99351e7ff0262fe70a257de5762a4f581b1b2fd19a668e9f499fc26e0",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083903,
+    "seconds": 5.931,
+    "attempts": 1,
+    "input_tokens": 743,
+    "output_tokens": 213,
+    "reasoning_tokens": 185,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which semesters have student enrolments?"
+    },
+    "response_sha256": "ec2ce2fcb9c1d07fde5682a325f1dc45eba0273595086358fc4faf165f52d52b"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "ce7f5fe2a395d825d9727db86c9a4a0f111f5510784fc25dd7ff4c9844a02636",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083908,
+    "seconds": 4.419,
+    "attempts": 1,
+    "input_tokens": 710,
+    "output_tokens": 93,
+    "reasoning_tokens": 45,
+    "output": {
+      "sql": "SELECT semester_name FROM Semesters WHERE NOT EXISTS (SELECT 1 FROM Student_Enrolment WHERE Student_Enrolment.semester_id = Semesters.semester_id)"
+    },
+    "response_sha256": "d9ce44f6a979c1976b22dda1a4d649aaa51b241ef57f11babed22731d4f8d454"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "7570122724d568f156cf9a7f6ffb957d6a69a766de41db9075dcc0163a282e21",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083913,
+    "seconds": 4.771,
+    "attempts": 1,
+    "input_tokens": 666,
+    "output_tokens": 73,
+    "reasoning_tokens": 25,
+    "output": {
+      "sql": "SELECT semester_name FROM Semesters WHERE NOT EXISTS (SELECT 1 FROM Student_Enrolment WHERE Student_Enrolment.semester_id = Semesters.semester_id)"
+    },
+    "response_sha256": "e42674be5f3c3ebde79c7c17cc611c5f4c08e714aaa0aaaa701203d0eb75fff2"
+  }
+]

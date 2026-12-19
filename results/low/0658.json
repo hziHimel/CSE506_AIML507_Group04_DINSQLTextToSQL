@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "60256c7fd5679ed2051d2351e3a5721f5f51822e8f2b75e481f6c8cf704e10cb",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083919,
+    "seconds": 5.819,
+    "attempts": 1,
+    "input_tokens": 287,
+    "output_tokens": 69,
+    "reasoning_tokens": 33,
+    "output": {
+      "columns": [
+        "poker_player.Final_Table_Made",
+        "poker_player.Earnings"
+      ],
+      "joins": [],
+      "values": [
+        "200000"
+      ]
+    },
+    "response_sha256": "0d498daa06df93f2e17762a0e2355df14db0a19760a1973b23667b6f337e880e"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "be25e999d159f842cf1914cc8fd7315ed60fd5ff8902ba0ac9fbddefe882647c",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083924,
+    "seconds": 4.549,
+    "attempts": 1,
+    "input_tokens": 360,
+    "output_tokens": 41,
+    "reasoning_tokens": 20,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "2e9a254b7d6f5f5b5bcc0c2e5281d711f8b0095277f4ff53a72930d17b334d31"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "39d9a46d4d2a32ca8cf3e25a605af69e8be92dd9693773291e066ccf547fcfe0",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083930,
+    "seconds": 6.56,
+    "attempts": 1,
+    "input_tokens": 282,
+    "output_tokens": 61,
+    "reasoning_tokens": 31,
+    "output": {
+      "sql": "SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000"
+    },
+    "response_sha256": "e63dd9141701d9eb03eb390aa5eca48632d13669a4f64dfa9f0735852938ee6a"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "1eded4e4236bcc2f5f319462f1c9184e12cda914a9cd70603ece99eeb99ff4f0",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083936,
+    "seconds": 5.147,
+    "attempts": 1,
+    "input_tokens": 286,
+    "output_tokens": 46,
+    "reasoning_tokens": 16,
+    "output": {
+      "sql": "SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000"
+    },
+    "response_sha256": "ee65182c24517292bf32d7ba22cf5df938a87d87f45ca79b5a89adb5b610e3d2"
+  }
+]

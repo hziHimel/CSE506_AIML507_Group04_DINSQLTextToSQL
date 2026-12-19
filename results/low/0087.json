@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "0d22ef0c15a53bfd8d55b80e4b905374ceea67775c390bda8991af12152112e4",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083811,
+    "seconds": 5.756,
+    "attempts": 1,
+    "input_tokens": 358,
+    "output_tokens": 23,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "continents.ContId"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "91366342ed4da15fbdb780764c6307864090db1f254ee2ac6f2cfe580f928db8"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "cb669d8c88e47bfee5486f1e59879d0800b9563cbc5f4b0bdbaca62072f901a0",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083816,
+    "seconds": 5.151,
+    "attempts": 1,
+    "input_tokens": 419,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "56d5ed2d6748c9c66ce4360ea4e017cb2662948d61c1745a81d5f8d4b8ef9e81"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "f8f8114afca2384d7c4204a6a2087126e513057fd9cb8708f0c16affabb47ec1",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083821,
+    "seconds": 5.045,
+    "attempts": 1,
+    "input_tokens": 342,
+    "output_tokens": 39,
+    "reasoning_tokens": 21,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM continents"
+    },
+    "response_sha256": "ea20cc85fcf1a8d37d43e49f9912d475b481a9aceb78736d101d1465f73a0303"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "6fef1342e21cb2f684dabdd92dce0077976ec883ece7433c50ca7dd0646f8ec9",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083826,
+    "seconds": 5.391,
+    "attempts": 1,
+    "input_tokens": 345,
+    "output_tokens": 45,
+    "reasoning_tokens": 27,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM continents"
+    },
+    "response_sha256": "de2db55b14c9ae437169e811bd050997bfeebee0796ee6484abcd4e5324e55c3"
+  }
+]

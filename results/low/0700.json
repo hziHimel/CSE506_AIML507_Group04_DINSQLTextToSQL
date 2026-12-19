@@ -1,0 +1,82 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "ac6ad0b35cd6605d4441c68a5c1c3dcd01b8ac70eacc9986ef624d9705fb78d3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083941,
+    "seconds": 6.558,
+    "attempts": 1,
+    "input_tokens": 308,
+    "output_tokens": 255,
+    "reasoning_tokens": 165,
+    "output": {
+      "columns": [
+        "AREA_CODE_STATE.area_code",
+        "AREA_CODE_STATE.state",
+        "VOTES.state",
+        "VOTES.contestant_number",
+        "CONTESTANTS.contestant_number",
+        "CONTESTANTS.contestant_name"
+      ],
+      "joins": [
+        "VOTES.state = AREA_CODE_STATE.state",
+        "VOTES.contestant_number = CONTESTANTS.contestant_number"
+      ],
+      "values": [
+        "Tabatha Gehling",
+        "Kelly Clauss"
+      ]
+    },
+    "response_sha256": "70611c6f274f8f07e7d6813e57dc86e2cefa912cd6593aed411b4bdac677c5bf"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "e5ba4937e85d1306033b20055484bab1c7bda003d042520c1e2a5bc9812a488a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083948,
+    "seconds": 5.29,
+    "attempts": 1,
+    "input_tokens": 441,
+    "output_tokens": 44,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which area codes correspond to voters who voted for Tabatha Gehling? Which correspond to voters who voted for Kelly Clauss?"
+    },
+    "response_sha256": "c6d96094590531f5ea5526a0172872b86171bdb8ee8ca6bc4dbcb56a156eb73e"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "182dc7779fe2114122c85abd3ed22fa59bce03d05c9f06c0e63edf51f242e473",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083953,
+    "seconds": 6.445,
+    "attempts": 1,
+    "input_tokens": 425,
+    "output_tokens": 242,
+    "reasoning_tokens": 133,
+    "output": {
+      "sql": "SELECT area_code FROM AREA_CODE_STATE WHERE state IN (SELECT VOTES.state FROM VOTES JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number WHERE CONTESTANTS.contestant_name = 'Tabatha Gehling') AND state IN (SELECT VOTES.state FROM VOTES JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number WHERE CONTESTANTS.contestant_name = 'Kelly Clauss')"
+    },
+    "response_sha256": "8d0fe53caac277fb2d2a3a0a2b58ee74353ee4a20ee8df8461a5a532126ca5b9"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "379db1b6a63bc34064c859f2642d8911f271bd80331fb731678a0f322137a05d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083959,
+    "seconds": 6.003,
+    "attempts": 1,
+    "input_tokens": 385,
+    "output_tokens": 311,
+    "reasoning_tokens": 202,
+    "output": {
+      "sql": "SELECT area_code FROM AREA_CODE_STATE WHERE state IN (SELECT VOTES.state FROM VOTES JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number WHERE CONTESTANTS.contestant_name = 'Tabatha Gehling') AND state IN (SELECT VOTES.state FROM VOTES JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number WHERE CONTESTANTS.contestant_name = 'Kelly Clauss')"
+    },
+    "response_sha256": "bf6ee438c6001712b7a63e5e7cec4c8076e66548f681bd194e6ecbd264669308"
+  }
+]

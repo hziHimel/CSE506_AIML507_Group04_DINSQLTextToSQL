@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "2dadf8ee96598e3b88aba0fe3eeca8f5fe910716d3fa0f5bc3f2772b13cd1b89",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084008,
+    "seconds": 4.956,
+    "attempts": 1,
+    "input_tokens": 291,
+    "output_tokens": 40,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Highschooler.grade",
+        "Highschooler.ID",
+        "Friend.student_id"
+      ],
+      "joins": [
+        "Highschooler.ID = Friend.student_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "6378649a2f17e5a832f8fe2e1967649c52a610ab9bc94c4e851fd5e2da814560"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "1cf7e889cb37e2320a4bfed470f6ff09a11c0e21a3a419b227a3dd6083ed9f95",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084013,
+    "seconds": 5.675,
+    "attempts": 1,
+    "input_tokens": 371,
+    "output_tokens": 82,
+    "reasoning_tokens": 53,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which students do not have any friends?"
+    },
+    "response_sha256": "c460819fdb234f4f8de688df7c72670c25d456594d5f0ea2f563681b3cf8abdc"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "25188abfd32ffc18daed36959958747309b316f7b6c664e8e6cea6c404435c04",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084019,
+    "seconds": 6.198,
+    "attempts": 1,
+    "input_tokens": 339,
+    "output_tokens": 90,
+    "reasoning_tokens": 49,
+    "output": {
+      "sql": "SELECT MIN(grade) FROM Highschooler WHERE NOT EXISTS (SELECT 1 FROM Friend WHERE Friend.student_id = Highschooler.ID)"
+    },
+    "response_sha256": "c913e94749c521385882e980a3e1fe439323107f5a9d6b06d0fcb2c3e820c594"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "42a6ae63f6d6d3fdd4b0cbcb4dc0d6880d8a891af4e8ab28e1359caa647e71cc",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084026,
+    "seconds": 6.852,
+    "attempts": 1,
+    "input_tokens": 300,
+    "output_tokens": 155,
+    "reasoning_tokens": 114,
+    "output": {
+      "sql": "SELECT MIN(grade) FROM Highschooler WHERE NOT EXISTS (SELECT 1 FROM Friend WHERE Friend.student_id = Highschooler.ID)"
+    },
+    "response_sha256": "30fe61443e65e1ad58235771a2a6a22bf0f65af3124d071c1593aa069e19f09f"
+  }
+]

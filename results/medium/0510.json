@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "25aaff6be088bbf7cfcd84b4c68f567de9e565c695d72e09d0af96f9851b6f0e",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083876,
+    "seconds": 4.704,
+    "attempts": 1,
+    "input_tokens": 642,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Courses.course_id"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "ae6030a026d8a361cbf327263e867cc8282f4f0b5a56bcd2f0d25e977e438843"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "3cb1982938ffce72632270aa2be9891c975bd3eb0df46d18ae884543b25cc3dc",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083882,
+    "seconds": 5.779,
+    "attempts": 1,
+    "input_tokens": 701,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "c7c7abe8e2a3f42af3556faf23243ad5cdee492e3db8500956a6d288f9644638"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "c651ab547c689ca30ad6c2724db07bdfbc94ba3a078249fdeb5209ebbdb533e3",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083887,
+    "seconds": 4.876,
+    "attempts": 1,
+    "input_tokens": 624,
+    "output_tokens": 49,
+    "reasoning_tokens": 31,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Courses"
+    },
+    "response_sha256": "b186feb1be9266ff52e9cbe9ef954e4a650c60c8c5565ab8cce59c82505d730b"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "249794bce757f301ce1746dcbd9db6f313a55345d8f482df15098206539a44f1",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083892,
+    "seconds": 4.686,
+    "attempts": 1,
+    "input_tokens": 629,
+    "output_tokens": 17,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Courses;"
+    },
+    "response_sha256": "0ef73817cdeabd1a728648a25ec4b7efe676f1cb93d124c3934cbae9af47c035"
+  }
+]

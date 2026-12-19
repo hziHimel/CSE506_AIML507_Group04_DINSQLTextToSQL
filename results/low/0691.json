@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "68a9cbfc4655f96839bdc61669487fc40e15f49662c8111f47d8eb9fde4a9a1d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083941,
+    "seconds": 5.692,
+    "attempts": 1,
+    "input_tokens": 295,
+    "output_tokens": 63,
+    "reasoning_tokens": 34,
+    "output": {
+      "columns": [
+        "VOTES.created",
+        "VOTES.state"
+      ],
+      "joins": [],
+      "values": [
+        "CA"
+      ]
+    },
+    "response_sha256": "6d6603721be954fb57e480ef842198f7c0304e2bbaf9f0bdf9596b6637e3a936"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "b291a1ae4820a6940630ee57136ca2c178a89653e91a09472b6557213743c0fc",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083948,
+    "seconds": 6.605,
+    "attempts": 1,
+    "input_tokens": 361,
+    "output_tokens": 49,
+    "reasoning_tokens": 28,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "29a3e4cb8a2c0630d665100aabc1407434288c7602373376ee7df011dc73e6b2"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "aec435e91d493fc02a2f761b994fef22b64c6b2340ca24b56ecadb2eef60fb0c",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083953,
+    "seconds": 5.425,
+    "attempts": 1,
+    "input_tokens": 283,
+    "output_tokens": 115,
+    "reasoning_tokens": 89,
+    "output": {
+      "sql": "SELECT MAX(created) FROM VOTES WHERE state = 'CA'"
+    },
+    "response_sha256": "6a2191f80adafe948d18fb52aec354aa62ced3d9f8e236ff7dd77ad7125d29eb"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "fb11d633703c76d563af06ebb0e3d816081126854c19013fd9c3f1b1f3c69849",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083959,
+    "seconds": 5.376,
+    "attempts": 1,
+    "input_tokens": 289,
+    "output_tokens": 59,
+    "reasoning_tokens": 33,
+    "output": {
+      "sql": "SELECT MAX(created) FROM VOTES WHERE state = 'CA'"
+    },
+    "response_sha256": "68265f37249f865a294169600643ec4ddcddf3f7e7ad79c879c9f2b2e25f7133"
+  }
+]

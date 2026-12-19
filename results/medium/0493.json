@@ -1,0 +1,73 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "1cd2a1dc3ca819a6ec9839d1265c93774aa31857836f54c7f0f6c022c38ddaf0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083876,
+    "seconds": 5.531,
+    "attempts": 1,
+    "input_tokens": 302,
+    "output_tokens": 52,
+    "reasoning_tokens": 24,
+    "output": {
+      "columns": [
+        "battle.name",
+        "battle.date",
+        "battle.result"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "fdf8e4d7655376312c9ee0e1b2fd385079ed809ab283a086dc729789ecf9fd25"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "07f1524aa7c395f38f477728dc805a786f0cb8285befc97c5d2b130f90d009fb",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083882,
+    "seconds": 5.043,
+    "attempts": 1,
+    "input_tokens": 368,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "dfdbbb9758ad6b6104d182ab917a1e7ccf26516fd262272604de42d22c963614"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "625c7d31aa479d3d7267f16ae2d6a645a2b1351645f077079b1db21e80a7057e",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083887,
+    "seconds": 5.379,
+    "attempts": 1,
+    "input_tokens": 291,
+    "output_tokens": 44,
+    "reasoning_tokens": 23,
+    "output": {
+      "sql": "SELECT name, date, result FROM battle"
+    },
+    "response_sha256": "b6bb95e8f064ac5bc1b9b269e9851a30cb924ff8e69d60807ace883f2a7cf7ec"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "715d1fdfb3912f2e3481414b526cd652c24943b0f8177f07a03971b09028f5fb",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083892,
+    "seconds": 4.607,
+    "attempts": 1,
+    "input_tokens": 292,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT name, date, result FROM battle"
+    },
+    "response_sha256": "b4f86fa5df39ff1bf9458e9cff2f818e8b0e5be622a166aaaff45c8103a6a212"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "de4ac03ef9c8455eb2e06b9f2f3b814c266f35dfc0d8318f726ce73fb884b59d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084033,
+    "seconds": 5.197,
+    "attempts": 1,
+    "input_tokens": 495,
+    "output_tokens": 27,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Charges.charge_type",
+        "Charges.charge_amount"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "186cdb1fb9e2bfc5e9ffe5020acfdf2a3c158b966c23337a8e8a3086ff99f0f8"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "9bcf90256ee8c870b0ace309074c896f367cbd9ad11b629a66e8588d81613e26",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084039,
+    "seconds": 5.698,
+    "attempts": 1,
+    "input_tokens": 561,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "4ff41d97315b8cf119147a1bcafdd322171590006db0fc9ab0789b9e1bc0b34d"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "176553df34d2d920eb892cbddce774ccbc22549f02ee8b4e89632db9f0cf7109",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084044,
+    "seconds": 6.38,
+    "attempts": 1,
+    "input_tokens": 514,
+    "output_tokens": 118,
+    "reasoning_tokens": 88,
+    "output": {
+      "sql": "SELECT charge_type, charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1;"
+    },
+    "response_sha256": "4d15caadf24cf423963f1f0679cb33ffa9b5104b83a4f0b92d1af535bff75b51"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "ce58cb48b7a8d628ce55036e9b79d2fa56edcf754b51304a519b69038f502697",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084050,
+    "seconds": 6.388,
+    "attempts": 1,
+    "input_tokens": 493,
+    "output_tokens": 184,
+    "reasoning_tokens": 159,
+    "output": {
+      "sql": "SELECT MAX(charge_amount) AS charge_amount FROM Charges;"
+    },
+    "response_sha256": "d0403d3e19e1148d5ac696b85542319fdbcc0a26f5a9fabc927a584240045838"
+  }
+]

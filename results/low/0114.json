@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "4b509ade81b9698eca2ede1b731975a605c5b56866a3e73562d73176b46e3feb",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083811,
+    "seconds": 5.784,
+    "attempts": 1,
+    "input_tokens": 363,
+    "output_tokens": 102,
+    "reasoning_tokens": 54,
+    "output": {
+      "columns": [
+        "car_makers.Id",
+        "car_makers.Country",
+        "countries.CountryId",
+        "countries.CountryName"
+      ],
+      "joins": [
+        "car_makers.Country = countries.CountryId"
+      ],
+      "values": [
+        "France"
+      ]
+    },
+    "response_sha256": "90cc790826eb07ce1d7a84a887fc6f06cb2de48b22933997d371553f68103cc2"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "d92d5fc646f7ac264a99b449eda11255022e04fc4551ff1970452818c4d4b73d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083816,
+    "seconds": 4.866,
+    "attempts": 1,
+    "input_tokens": 450,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "44abebaaedc4937eb46b71025019910af43a22e065b275307a58e09d7c9017f5"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "8f011ef747e2db40cdd6ac162217e9f84082e157833839b3c57179a29f5062a8",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083821,
+    "seconds": 5.461,
+    "attempts": 1,
+    "input_tokens": 372,
+    "output_tokens": 81,
+    "reasoning_tokens": 42,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM car_makers JOIN countries ON car_makers.Country = countries.CountryId WHERE countries.CountryName = 'France'"
+    },
+    "response_sha256": "79a331fef87c3c9632af7064d66cdb7225e7911d2b13f8009efc4bcb84004381"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "6d733cb3691a5a7bd09f2f048588724a2e7bb5ddb4aeb323a27d3c5f6b4270d5",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083826,
+    "seconds": 5.214,
+    "attempts": 1,
+    "input_tokens": 370,
+    "output_tokens": 96,
+    "reasoning_tokens": 57,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM car_makers JOIN countries ON car_makers.Country = countries.CountryId WHERE countries.CountryName = 'France'"
+    },
+    "response_sha256": "0547b82230ada5b055d77384a909cdc61f26c93f2287c203b8b77abc75f525eb"
+  }
+]

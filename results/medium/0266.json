@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "ef8d1fd4ab6161445ac755f54c16a258cfae32fc2db2c56a0796968a89117c06",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083832,
+    "seconds": 5.324,
+    "attempts": 1,
+    "input_tokens": 311,
+    "output_tokens": 81,
+    "reasoning_tokens": 49,
+    "output": {
+      "columns": [
+        "employee.City",
+        "employee.Age",
+        "employee.Employee_ID"
+      ],
+      "joins": [],
+      "values": [
+        "30"
+      ]
+    },
+    "response_sha256": "3c9de3da68b876644961b1e571e2abf578b0f846328914f9d6ca110e65cd0c1d"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "e6edd29b702ce429da5f6c80a7b5b1ce5126de44d8705b90faea86231243d34e",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083837,
+    "seconds": 4.991,
+    "attempts": 1,
+    "input_tokens": 381,
+    "output_tokens": 45,
+    "reasoning_tokens": 22,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "5692950df7faca6ea7309fe87ac2ab32623d5b3216ee2a7f3268040e2b503893"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "4e19faedf309b40da33dd931199af7a93e84b429f793cc1f3f6c6ebf168f7b58",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083842,
+    "seconds": 5.661,
+    "attempts": 1,
+    "input_tokens": 333,
+    "output_tokens": 77,
+    "reasoning_tokens": 45,
+    "output": {
+      "sql": "SELECT City FROM employee WHERE Age < 30 GROUP BY City HAVING COUNT(*) > 1"
+    },
+    "response_sha256": "fa8f977e1086a4d76058c98146f774227f2c0120d33b2f4adabe2da36ab7ded5"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "c217cc81b7e4ed9822112242543240b71e5472a6ef72e271e3c3fede2f526f1d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083848,
+    "seconds": 5.406,
+    "attempts": 1,
+    "input_tokens": 312,
+    "output_tokens": 65,
+    "reasoning_tokens": 33,
+    "output": {
+      "sql": "SELECT City FROM employee WHERE Age < 30 GROUP BY City HAVING COUNT(*) > 1"
+    },
+    "response_sha256": "1ff1c914e734f9ed107e34f670fc62a1998ff5e38c1e9a78bca0a5ff1453ab03"
+  }
+]

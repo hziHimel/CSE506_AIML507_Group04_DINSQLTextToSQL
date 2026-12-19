@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "d513eefc997581ec2580a5aa965431a4890fc57e6469e34038f7d69a895d6183",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083919,
+    "seconds": 5.407,
+    "attempts": 1,
+    "input_tokens": 283,
+    "output_tokens": 97,
+    "reasoning_tokens": 42,
+    "output": {
+      "columns": [
+        "poker_player.Earnings",
+        "poker_player.People_ID",
+        "people.People_ID",
+        "people.Name"
+      ],
+      "joins": [
+        "poker_player.People_ID = people.People_ID"
+      ],
+      "values": [
+        "300000"
+      ]
+    },
+    "response_sha256": "1d0cd4d7b00ef90ebb38f65d561fd4adf92d3ba6a5cd0708bdc212fd7670348b"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "ea5b73b7766c12f561901a6b3d88383d63d92cf7b2532fa8c0c05bc75162f553",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083924,
+    "seconds": 4.84,
+    "attempts": 1,
+    "input_tokens": 377,
+    "output_tokens": 51,
+    "reasoning_tokens": 28,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "2f7c952fa84794a21f4dc12c46fd1d72c08bf9ae4e92d352711d533f56386b0a"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "f4212adbd7fd5a02871b64350f1b6c43494abb02ba9609db771953625a7c29bb",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083930,
+    "seconds": 6.448,
+    "attempts": 1,
+    "input_tokens": 329,
+    "output_tokens": 98,
+    "reasoning_tokens": 53,
+    "output": {
+      "sql": "SELECT people.Name\nFROM poker_player\nJOIN people ON poker_player.People_ID = people.People_ID\nWHERE poker_player.Earnings > 300000;"
+    },
+    "response_sha256": "b83797d80b5a405edaa21dd339f2b14dffa642ee2c669b02fec6857fa367d5f0"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "90470665666ebc9a2675aa629c7d84dfdc00ec296929b9986125e8f6d897be56",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083936,
+    "seconds": 5.4,
+    "attempts": 1,
+    "input_tokens": 296,
+    "output_tokens": 93,
+    "reasoning_tokens": 48,
+    "output": {
+      "sql": "SELECT people.Name\nFROM poker_player\nJOIN people ON poker_player.People_ID = people.People_ID\nWHERE poker_player.Earnings > 300000;"
+    },
+    "response_sha256": "2b4246adddfc9fe0fdb47c0f11c165a1654db67e9555f7e423d46d5794ac0f45"
+  }
+]

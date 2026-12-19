@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "2c39ad742dd9c105c69b37d0d41eb71f3dc58cea36e26609e83c45e41d84dace",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084057,
+    "seconds": 6.63,
+    "attempts": 1,
+    "input_tokens": 497,
+    "output_tokens": 46,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Breeds.breed_name",
+        "Sizes.size_description"
+      ],
+      "joins": [
+        "Dogs.breed_code = Breeds.breed_code",
+        "Dogs.size_code = Sizes.size_code"
+      ],
+      "values": []
+    },
+    "response_sha256": "1e2daf2c3570c8a4769e77f670f84dbc32cd03a806963e11f70c72000191ec17"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "05c3779c810864c3edcb16c5912ffdda9fb2ca36597dbf4594ee26df0f323305",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084063,
+    "seconds": 5.845,
+    "attempts": 1,
+    "input_tokens": 583,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "620b8a696e08c5802449113bcbfa52bf335d126ce00164d627e9fc9a20000674"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "e79845302d1cd5320c1a58e3eea491fb4dd63318cc16c7252a8e0289d180337d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084070,
+    "seconds": 7.291,
+    "attempts": 1,
+    "input_tokens": 536,
+    "output_tokens": 53,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT DISTINCT b.breed_name, s.size_description FROM Dogs AS d JOIN Breeds AS b ON d.breed_code = b.breed_code JOIN Sizes AS s ON d.size_code = s.size_code;"
+    },
+    "response_sha256": "c302269b42b830a4c4aeadceb7d81f64baaf408c109e6592409eb0d2568b3d9a"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "fc7b7ff11b82770782f0a4e7f4a4e913b9c2e99b4768ddc82f04cc118564c3f5",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084076,
+    "seconds": 5.519,
+    "attempts": 1,
+    "input_tokens": 520,
+    "output_tokens": 89,
+    "reasoning_tokens": 34,
+    "output": {
+      "sql": "SELECT DISTINCT b.breed_name, s.size_description FROM Dogs AS d JOIN Breeds AS b ON d.breed_code = b.breed_code JOIN Sizes AS s ON d.size_code = s.size_code;"
+    },
+    "response_sha256": "54f63f47150a12f98af142cda1cf3f4c7793db36213f8e980ab820ad4ebbb45d"
+  }
+]

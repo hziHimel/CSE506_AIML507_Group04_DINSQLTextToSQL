@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "3d22f5f6e4c41303cf64f5d6aa88ed11b69caf9e79794041df205a398d5d4b30",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083964,
+    "seconds": 5.703,
+    "attempts": 1,
+    "input_tokens": 319,
+    "output_tokens": 106,
+    "reasoning_tokens": 64,
+    "output": {
+      "columns": [
+        "country.Name",
+        "country.Code",
+        "countrylanguage.CountryCode",
+        "countrylanguage.Language"
+      ],
+      "joins": [
+        "country.Code = countrylanguage.CountryCode"
+      ],
+      "values": []
+    },
+    "response_sha256": "53f2b194c0e50750d6615f88846e6e22711767978bbd7d439b454cc41a222f23"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "cda9ddae0ea3b3bee3b45dc53192405e861ce94d96b5e24ca93f3e1692bdbc15",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083970,
+    "seconds": 5.363,
+    "attempts": 1,
+    "input_tokens": 400,
+    "output_tokens": 66,
+    "reasoning_tokens": 43,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "55c99358aa09d84df02d78003d0555ebc556108d9eb257ff61f843dada964cab"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "7d8f478118e52fa5bba2985e9302858bf3573fed92b681c3cbf7150a76b02b49",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083975,
+    "seconds": 6.525,
+    "attempts": 1,
+    "input_tokens": 353,
+    "output_tokens": 134,
+    "reasoning_tokens": 84,
+    "output": {
+      "sql": "SELECT c.Name FROM country AS c JOIN countrylanguage AS cl ON cl.CountryCode = c.Code GROUP BY c.Code, c.Name ORDER BY COUNT(cl.Language) DESC LIMIT 1;"
+    },
+    "response_sha256": "924ae963296043190a10f9158e00d368c18788097c390d0ee9c14a4a7e50b798"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "8df4a69ffedf69602b50ab0f44f0d298cfdebdb3937a191bf11849deeef4cb26",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083981,
+    "seconds": 4.936,
+    "attempts": 1,
+    "input_tokens": 337,
+    "output_tokens": 137,
+    "reasoning_tokens": 87,
+    "output": {
+      "sql": "SELECT c.Name FROM country AS c JOIN countrylanguage AS cl ON cl.CountryCode = c.Code GROUP BY c.Code, c.Name ORDER BY COUNT(cl.Language) DESC LIMIT 1;"
+    },
+    "response_sha256": "51261f0dd640cd6c63ead4d4ae073ad552d53ba320948c3384573de0d0a64b5d"
+  }
+]

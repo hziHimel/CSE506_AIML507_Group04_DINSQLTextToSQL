@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "9b875cb5305d420e4f6b858909de6f77b61b2a8993656db58b9af8d9efc3261f",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083941,
+    "seconds": 5.427,
+    "attempts": 1,
+    "input_tokens": 313,
+    "output_tokens": 67,
+    "reasoning_tokens": 36,
+    "output": {
+      "columns": [
+        "country.Name",
+        "country.Continent"
+      ],
+      "joins": [],
+      "values": [
+        "Anguilla"
+      ]
+    },
+    "response_sha256": "d1954ea3355fe4e8ab0daf4693b239aa8cb02d720f38fbb725e0c2ebe38ed61b"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "0c3b064a80931f599500813495f31e5bb25e878c387f39f1c950489f3bb2cb40",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083948,
+    "seconds": 6.546,
+    "attempts": 1,
+    "input_tokens": 381,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "6f935536928e6c7d9ecf7a28ca6125eb49bea4b2db83f05aff72018822e1f9e2"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "e06867dae12c6448aa03ebb01f6806a4874f83c27bb02ec79942ba732a7fad5c",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083953,
+    "seconds": 5.006,
+    "attempts": 1,
+    "input_tokens": 303,
+    "output_tokens": 46,
+    "reasoning_tokens": 20,
+    "output": {
+      "sql": "SELECT Continent FROM country WHERE Name = 'Anguilla'"
+    },
+    "response_sha256": "c1fd78487c555d79dfbad056884420ad02478d430a4df9c87900a54e958fb43c"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "1277b6158882376bbf2725f23ed9495969fc0b23d7339f7aadd6964a3e2fba49",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083959,
+    "seconds": 6.055,
+    "attempts": 1,
+    "input_tokens": 307,
+    "output_tokens": 24,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT Continent FROM country WHERE Name = 'Anguilla'"
+    },
+    "response_sha256": "f4ec67cabb5dd558b7c4728890dae9472d23b0a4ec8740f439926e2b0fd9eebb"
+  }
+]

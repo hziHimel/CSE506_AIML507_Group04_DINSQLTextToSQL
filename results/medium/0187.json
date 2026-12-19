@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "28546a158a8df7c277cd0d67e20dcdcd47baee1b40d6ccdee430c4edf96f86a9",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083810,
+    "seconds": 5.103,
+    "attempts": 1,
+    "input_tokens": 289,
+    "output_tokens": 66,
+    "reasoning_tokens": 43,
+    "output": {
+      "columns": [
+        "airlines.uid"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "6844d745b3885c89dddd553961c2221fb089a556267b89c3dbc6d0f98ee2429a"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "ef980d953bb4a5e3efb72a8009cb5e8ce5c938bfab0837438fe7d6e50aecc576",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083816,
+    "seconds": 5.205,
+    "attempts": 1,
+    "input_tokens": 348,
+    "output_tokens": 39,
+    "reasoning_tokens": 18,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "179306559e7e3047e7dc670979b8fdf71e09d0bbbcc897055c7ac81905691362"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "ebb97092c3cde3b765b0875731c2bcb67a559f9221d55081d02fab514db5c15c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083821,
+    "seconds": 4.973,
+    "attempts": 1,
+    "input_tokens": 271,
+    "output_tokens": 58,
+    "reasoning_tokens": 40,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM airlines"
+    },
+    "response_sha256": "02051e855c60474ab77d8c85f0f9eb3c445f5a5691f99cabf60af2b8f6f01766"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "136713646440b9b597ecef9b960a55191ddcc2d3659a8c4a270265d6b28bdfff",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083826,
+    "seconds": 5.143,
+    "attempts": 1,
+    "input_tokens": 276,
+    "output_tokens": 17,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM airlines;"
+    },
+    "response_sha256": "acde61fdeadd45ab09bc451072c1da7d2050a488f5fd43996d171ae3cfcd8d49"
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "f77824e8e2cc479e48f710f6cc7f6cdd2040eaf200b3274c24425b2851117210",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083785,
+    "seconds": 7.771,
+    "attempts": 1,
+    "input_tokens": 299,
+    "output_tokens": 94,
+    "reasoning_tokens": 50,
+    "output": {
+      "columns": [
+        "Student.Age",
+        "Has_Pet.PetID"
+      ],
+      "joins": [
+        "Has_Pet.StuID = Student.StuID"
+      ],
+      "values": [
+        "20"
+      ]
+    },
+    "response_sha256": "09a9e410be638fb7891583e457ed9c2fda920b13f5e4dc824c56ef4a94c5824a"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "1f7baa575530d98f040b392ab2a42836885e50307f1e779a83bfa75996ca740f",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083792,
+    "seconds": 6.479,
+    "attempts": 1,
+    "input_tokens": 380,
+    "output_tokens": 48,
+    "reasoning_tokens": 25,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "5178a2fe92b00689685184390d039c0bc13ab84704ab6ccd7cb0244fc8fa9a4c"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "28d72d2e2d86d64eddfd83939d0bb22475325b7db9321ae47cc8144a27566607",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083799,
+    "seconds": 7.454,
+    "attempts": 1,
+    "input_tokens": 332,
+    "output_tokens": 115,
+    "reasoning_tokens": 71,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Student AS s JOIN Has_Pet AS hp ON hp.StuID = s.StuID WHERE s.Age > 20;"
+    },
+    "response_sha256": "eaa4608f6a81ac1c848eda46e6c8f0979affdb945f4d3d2270d426d49027fbd1"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "972cccf9383803447d3c26cdb88a4aa5345c7c2f65fb8172a02181e279e831c3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083805,
+    "seconds": 6.424,
+    "attempts": 1,
+    "input_tokens": 311,
+    "output_tokens": 154,
+    "reasoning_tokens": 110,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Student AS s JOIN Has_Pet AS hp ON hp.StuID = s.StuID WHERE s.Age > 20;"
+    },
+    "response_sha256": "55176cb4b8ef5eb4c2197296ecf7b1c823e9342b3fd2c08292b1ced12d395e6f"
+  }
+]

@@ -1,0 +1,72 @@
+% Main file for pdfLaTeX. All data and vector figures are included.
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{booktabs,array,tabularx}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Reasoning Effort and Self-Correction in Text-to-SQL with GPT-6 Luna and DIN-SQL},
+ pdfauthor={A N M Maliha Akhter, Hasan Zohirul Islam, Safayet Khan, Pronobesh Barua},
+ pdfkeywords={text-to-SQL, DIN-SQL, Spider, reasoning effort, self-correction}}
+\urlstyle{same}
+\input{results.tex}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\sql}[1]{\texttt{#1}}
+\definecolor{deepblue}{RGB}{27,60,89}
+\definecolor{bluegray}{RGB}{158,183,199}
+\begin{document}
+\title{Reasoning Effort and Self-Correction in Text-to-SQL\\
+with GPT-6 Luna and DIN-SQL}
+\author{
+\IEEEauthorblockN{A N M Maliha Akhter}
+\IEEEauthorblockA{2026-1-96-010}
+\and
+\IEEEauthorblockN{Hasan Zohirul Islam}
+\IEEEauthorblockA{2026-1-96-023}
+\and
+\IEEEauthorblockN{Safayet Khan}
+\IEEEauthorblockA{2026-1-96-024}
+\and
+\IEEEauthorblockN{Pronobesh Barua}
+\IEEEauthorblockA{2026-1-96-017}}
+\maketitle
+
+\begin{abstract}
+A model that reviews its own SQL can correct an error or introduce one. We examine how this trade-off affects a comparison of low and medium reasoning effort in GPT-6 Luna. We implemented the four stages of DIN-SQL and evaluated both settings on the same 100 Spider development questions across 19 databases. Before review, low effort matched 72 reference results and medium effort matched 70. Self-correction improved these totals by one and four, respectively, yielding final execution accuracies of \LowEX\% and \MediumEX\%. The two settings differed on only five final outcomes. Medium effort used 53.3\% more reasoning tokens, with most of the increase in query classification and SQL generation. A separate database check exposed an incorrect join that passed the original execution test at both settings. These findings show why an evaluation of reasoning effort should track changes to individual queries and examine the database results behind aggregate scores.
+\end{abstract}
+
+\begin{IEEEkeywords}
+text-to-SQL, DIN-SQL, reasoning effort, self-correction, execution accuracy, Spider
+\end{IEEEkeywords}
+
+\section{Introduction}
+Text-to-SQL systems translate natural language questions into queries over relational databases. A single word can determine the structure of the answer. For example, a request for the \emph{number} of cars above a horsepower threshold requires an aggregate. A query that lists the identifiers of all qualifying cars uses the correct table and filter, yet returns a different answer. Both statements execute successfully.
+
+The distinction matters when evaluating language models on Spider, a benchmark that covers many database schemas~\cite{spider}. A model must connect the question to unfamiliar tables, identify relationships between them, and decide how to aggregate or filter records. These decisions interact. An incorrect join can change the number of rows before a correctly written aggregate is applied.
+
+DIN-SQL separates this process into schema linking, classification, SQL generation, and self-correction~\cite{dinsql}. The final stage gives the model a second opportunity to check the proposed query against the question. This structure also makes it possible to study whether a change in reasoning effort affects the initial solution, the review, or both.
+
+We compare the low and medium reasoning settings of GPT-6 Luna~\cite{luna} using the same questions, schema descriptions, and prompt templates. Our analysis addresses three questions. How often does increasing effort change the execution outcome? How many incorrect drafts does review repair, and how many correct drafts does it disrupt? Which stages account for the additional reasoning tokens?
+
+We record both SQL versions for each question and compare them against a common reference. This paired design reveals a change in the ordering of the two settings after review. We also examine every question on which their final outcomes differ and investigate an instance where both settings pass despite an incorrect join.
+
+\section{Related Work}
+\subsection{Schema Linking and Database Values}
+RAT-SQL represents relationships among question tokens, columns, and tables to help a parser identify the relevant parts of a schema~\cite{ratsql}. BRIDGE extends this idea by matching words in the question to candidate values stored in the database~\cite{bridge}. These approaches address related but distinct problems. The column name may indicate where a country is stored, while the spelling or abbreviation needed for a filter depends on the contents of that column. Our experiment supplies schema information without exposing stored values.
+
+\subsection{Query Generation and Revision}
+PICARD checks partial queries during decoding and rejects continuations that violate SQL constraints~\cite{picard}. Prompt-based approaches can also guide the choice of an appropriate SQL structure. Gao \emph{et al.} studied how question representation and the selection and organization of examples affect text-to-SQL performance~\cite{dail}. We keep the examples fixed across reasoning settings to control this source of variation.
+
+DIN-SQL uses a predicted query class to choose a generation strategy and then asks the model to check its answer~\cite{dinsql}. MAC-SQL incorporates an execution tool into its refinement stage~\cite{mac}. Our implementation reviews the draft using the question and schema alone. This design allows us to observe which mistakes the model can identify without database feedback.
+
+\subsection{Evaluating SQL Equivalence}
+Different SQL statements may return the same answer. Conversely, queries that agree on one database can diverge when its contents change. Zhong \emph{et al.} address this problem by evaluating candidate queries on a set of database instances~\cite{suite}. We use the original SQLite instances for the main comparison and examine the limits of that choice in a separate diagnostic experiment.
+
+\input{method.tex}
+\input{findings.tex}
+\input{discussion.tex}
+\input{references.tex}
+\end{document}

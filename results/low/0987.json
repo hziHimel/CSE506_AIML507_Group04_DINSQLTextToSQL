@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "2779c30764f481b9313517cd337f21c1411ed789b729070b2d0311822d2fb96e",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084033,
+    "seconds": 5.39,
+    "attempts": 1,
+    "input_tokens": 494,
+    "output_tokens": 20,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Dogs.age"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "c2d6d7882203a54eab9a1ce7afd0b1427e2955b4d1f5ffdeed597e024fee219b"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "ad5badbf80158b7f33239af41a7e3882e504def5f1f5d7e5d7961278974fde4d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084038,
+    "seconds": 5.734,
+    "attempts": 1,
+    "input_tokens": 552,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "2460fd0923731df0e10fb6da1f28aa028564cd219d8575b09971bb44eb0ebded"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "00a68dd21ac70db64a2658d36c7e66d2e6c9bec34116ef84acf70e25d99357e3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084044,
+    "seconds": 5.878,
+    "attempts": 1,
+    "input_tokens": 475,
+    "output_tokens": 17,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT AVG(age) FROM Dogs"
+    },
+    "response_sha256": "606cda1d28fb76b345ed55fa118685c6e06f49f1bf7ff3c5df84fbf1decf7350"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "b85c9123e5cbb8d0eb061314b4aa3253d159b394858144f02c5f46d4e0066293",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084051,
+    "seconds": 6.215,
+    "attempts": 1,
+    "input_tokens": 482,
+    "output_tokens": 17,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT AVG(age) FROM Dogs"
+    },
+    "response_sha256": "3af4adde305bce899a90361ce85e0e34e3f9ee31bb86d5d217eff8c2221b95c4"
+  }
+]

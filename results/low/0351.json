@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "de805376896b9b216c78b3f5c035caea2b6d340bb278faefc036bac4d90a26be",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083854,
+    "seconds": 5.463,
+    "attempts": 1,
+    "input_tokens": 343,
+    "output_tokens": 36,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Ref_Template_Types.Template_Type_Code",
+        "Ref_Template_Types.Template_Type_Description"
+      ],
+      "joins": [],
+      "values": [
+        "Book"
+      ]
+    },
+    "response_sha256": "90da98236488fe5d4d78c9718832d1c4c2b94a7dc7a3a6722be3fe52e914a24b"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "0cade683b19817655fdac228a2414c69048003a27e94158682bd561d26ccb62e",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083860,
+    "seconds": 5.908,
+    "attempts": 1,
+    "input_tokens": 418,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "1626d701aa8ead82e9c5101917d8ed14e816692d897b8a2b5ecc8afb413ecd24"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "94e872f9bf3c4b0a15ce549049d07382880bf8ac403c23a4b88317d1fb5dcc90",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083865,
+    "seconds": 5.583,
+    "attempts": 1,
+    "input_tokens": 340,
+    "output_tokens": 29,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book'"
+    },
+    "response_sha256": "1f2705771e924999d779f9f7426a7f13c9be47567d8378188a2ed84206dd9705"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "dcc1fdbac1a6bee056246206c5f16468535ddf512cb0dd7aaed0bdf37cff8af1",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083871,
+    "seconds": 5.282,
+    "attempts": 1,
+    "input_tokens": 342,
+    "output_tokens": 51,
+    "reasoning_tokens": 20,
+    "output": {
+      "sql": "SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book'"
+    },
+    "response_sha256": "e3d6ae5efa0757ba90afa9f35b19512de882c830e892b49e46ba20d3c2501100"
+  }
+]

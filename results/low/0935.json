@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "366f9e69feacd9b8ecd87232e8164134e471b208e33292ca1c5775f325e3e6a4",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084033,
+    "seconds": 6.285,
+    "attempts": 1,
+    "input_tokens": 499,
+    "output_tokens": 70,
+    "reasoning_tokens": 23,
+    "output": {
+      "columns": [
+        "Dogs.breed_code",
+        "Breeds.breed_code",
+        "Breeds.breed_name"
+      ],
+      "joins": [
+        "Dogs.breed_code = Breeds.breed_code"
+      ],
+      "values": []
+    },
+    "response_sha256": "0812700a5e4383b047d4e6f2944e154b6770bb84fc9e70e1632772729e9a94d1"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "d38cff9cbd0dfede5340223bc982f11568cec38d2bc7ce38a0d645a5cda6b733",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084038,
+    "seconds": 5.699,
+    "attempts": 1,
+    "input_tokens": 584,
+    "output_tokens": 72,
+    "reasoning_tokens": 49,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "05c7f842b8e6a04d40c14d2470d635b917764e3ec129b48df69d165201d47340"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "936bf20ef5cd8b3cc5fe7c174cf44c0d450a85e4d06214bc1c87e649f68d717c",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084044,
+    "seconds": 6.49,
+    "attempts": 1,
+    "input_tokens": 537,
+    "output_tokens": 163,
+    "reasoning_tokens": 101,
+    "output": {
+      "sql": "SELECT b.breed_name\nFROM Dogs AS d\nJOIN Breeds AS b ON d.breed_code = b.breed_code\nGROUP BY b.breed_code, b.breed_name\nORDER BY COUNT(*) DESC\nLIMIT 1;"
+    },
+    "response_sha256": "8023c1b0289a85e58e3d01d028f6aa9fda83a1e57691c636423466d9cd2357e9"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "9819efbdbe29169f4768a47f3c26dd86805254897bcf849782f7bfde5e95c55f",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084051,
+    "seconds": 5.703,
+    "attempts": 1,
+    "input_tokens": 529,
+    "output_tokens": 116,
+    "reasoning_tokens": 54,
+    "output": {
+      "sql": "SELECT b.breed_name\nFROM Dogs AS d\nJOIN Breeds AS b ON d.breed_code = b.breed_code\nGROUP BY b.breed_code, b.breed_name\nORDER BY COUNT(*) DESC\nLIMIT 1;"
+    },
+    "response_sha256": "eb28cf479465d4691ab99c303b6696c69f2d692005e5efb9153e69729145ba18"
+  }
+]

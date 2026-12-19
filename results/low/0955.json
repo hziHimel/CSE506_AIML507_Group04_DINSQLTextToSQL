@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "a879f2d9f388c4503af9b9acb7c06d7e8e1c1800ea6874c093b08e18647cefad",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084033,
+    "seconds": 6.693,
+    "attempts": 1,
+    "input_tokens": 501,
+    "output_tokens": 203,
+    "reasoning_tokens": 135,
+    "output": {
+      "columns": [
+        "Dogs.name",
+        "Dogs.breed_code",
+        "Breeds.breed_code",
+        "Treatments.dog_id",
+        "Treatments.date_of_treatment"
+      ],
+      "joins": [
+        "Dogs.breed_code = Breeds.breed_code",
+        "Treatments.dog_id = Dogs.dog_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "838060f114cfc9f4d95e566d2360ee4b846e2ad8b81e0b84ed7ad25bc62bac27"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "0ec30a674441123e825b5124f3d3f72645917e1d15fd4e851b575e7e6f93cb91",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084038,
+    "seconds": 5.003,
+    "attempts": 1,
+    "input_tokens": 610,
+    "output_tokens": 91,
+    "reasoning_tokens": 61,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "How many dogs are there of each breed?"
+    },
+    "response_sha256": "8d1c1ce6d5235c72e260a268af1e4d2a7773b63471bc297e12256e210fdd58bb"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "9cf015a5bf66994684fc4e93038c4b4326377776e8e3a05e93f49e9d4cf351fe",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084044,
+    "seconds": 7.378,
+    "attempts": 1,
+    "input_tokens": 579,
+    "output_tokens": 324,
+    "reasoning_tokens": 227,
+    "output": {
+      "sql": "SELECT Dogs.name, Treatments.date_of_treatment FROM Dogs JOIN Treatments ON Treatments.dog_id = Dogs.dog_id WHERE (SELECT COUNT(*) FROM Dogs AS d2 WHERE d2.breed_code = Dogs.breed_code OR (d2.breed_code IS NULL AND Dogs.breed_code IS NULL)) = (SELECT MIN(breed_count) FROM (SELECT COUNT(*) AS breed_count FROM Dogs GROUP BY breed_code))"
+    },
+    "response_sha256": "33bf7886765e7f64d90469a7c3a6c45c4b153cfcae97db5af556aaad1452de79"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "57a81bc0c8556e5dd1e7df9dc9534ea99c1222533b05a44de5f4fb18b70768e3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084051,
+    "seconds": 5.694,
+    "attempts": 1,
+    "input_tokens": 566,
+    "output_tokens": 289,
+    "reasoning_tokens": 194,
+    "output": {
+      "sql": "SELECT Dogs.name, Treatments.date_of_treatment FROM Dogs JOIN Treatments ON Treatments.dog_id = Dogs.dog_id WHERE Dogs.breed_code IS NOT NULL AND (SELECT COUNT(*) FROM Dogs AS d2 WHERE d2.breed_code = Dogs.breed_code) = (SELECT MIN(breed_count) FROM (SELECT COUNT(*) AS breed_count FROM Dogs WHERE breed_code IS NOT NULL GROUP BY breed_code))"
+    },
+    "response_sha256": "0233a22ff1d110ff939229764877b1c0b35138b19569d24e11d3d8f3f80eba97"
+  }
+]

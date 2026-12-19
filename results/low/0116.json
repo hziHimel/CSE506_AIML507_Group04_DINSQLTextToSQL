@@ -1,0 +1,81 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "6c84580c4708e524d0a65ff5de17dd204532d18817172d022171cadf85283c02",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083810,
+    "seconds": 6.034,
+    "attempts": 1,
+    "input_tokens": 366,
+    "output_tokens": 185,
+    "reasoning_tokens": 116,
+    "output": {
+      "columns": [
+        "model_list.ModelId",
+        "model_list.Maker",
+        "car_makers.Id",
+        "car_makers.Country",
+        "countries.CountryId",
+        "countries.CountryName"
+      ],
+      "joins": [
+        "model_list.Maker = car_makers.Id",
+        "car_makers.Country = countries.CountryId"
+      ],
+      "values": [
+        "United States"
+      ]
+    },
+    "response_sha256": "8bc4780542c671a850c9c9d9efed5e8364fad0504e62155fb5a6ffd8098d91e7"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "448e126662b63cc0b80febaf048071c9707f0f1fb30741528292debd77ead562",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083816,
+    "seconds": 4.685,
+    "attempts": 1,
+    "input_tokens": 477,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "563ffefe91f2b0ed1461cb1b02c1be0d443b309d56cfd7f3c6dfbc9ab5ba1f5b"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "c9515707e2218cbfbca081554c854100295359451ff22addb6e29d1f33e6dc02",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083821,
+    "seconds": 5.398,
+    "attempts": 1,
+    "input_tokens": 429,
+    "output_tokens": 99,
+    "reasoning_tokens": 45,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM model_list AS m JOIN car_makers AS cm ON m.Maker = cm.Id JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'United States'"
+    },
+    "response_sha256": "f6658aac07f524765831bcfa5eaf3dcce276a09549caafc1106b008743fa008d"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "008f287bd77ec8b84e8ce691f2931f8404dadb42faa797839a89b4ec17a57707",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083826,
+    "seconds": 5.392,
+    "attempts": 1,
+    "input_tokens": 388,
+    "output_tokens": 127,
+    "reasoning_tokens": 73,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM model_list AS m JOIN car_makers AS cm ON m.Maker = cm.Id JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'United States'"
+    },
+    "response_sha256": "d4292667420fd27bac12b7ab40f1bd6fecd4a4351751f5b68c091310dfee5168"
+  }
+]

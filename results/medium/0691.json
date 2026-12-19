@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "1fdbcef65fffb5fc72307a74c19ff21a5e762badf0f84a8a53350adcaab02e05",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083941,
+    "seconds": 5.88,
+    "attempts": 1,
+    "input_tokens": 295,
+    "output_tokens": 60,
+    "reasoning_tokens": 31,
+    "output": {
+      "columns": [
+        "VOTES.created",
+        "VOTES.state"
+      ],
+      "joins": [],
+      "values": [
+        "CA"
+      ]
+    },
+    "response_sha256": "bc10f6313f197a3ef44ed186ef7cdd4addb7e6735e9f1042a6cf071fa77bbce9"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "c9d3ee67e4445c6e7d85f08bb88fa4a4c5796ff65c48f9f6b06ac50f66e5d44f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083948,
+    "seconds": 6.2,
+    "attempts": 1,
+    "input_tokens": 361,
+    "output_tokens": 44,
+    "reasoning_tokens": 23,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "9793b8f07a46f5918e6b6d4cc2fc939d1cee238604224b8b4f5eecd6e37499a8"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "cadb91fe8f0891a6448a51b87a7afb6789fc91b4f77a254a87a5f01debdba5ad",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083953,
+    "seconds": 5.58,
+    "attempts": 1,
+    "input_tokens": 283,
+    "output_tokens": 81,
+    "reasoning_tokens": 55,
+    "output": {
+      "sql": "SELECT MAX(created) FROM VOTES WHERE state = 'CA'"
+    },
+    "response_sha256": "77269aa73909a0347823324ad592a1a4834317d1ecc6d55abb368645eaa66bfe"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "184ae25690bd3105e7ca41c4dd74330d99c6bec2d2b8044b8c20173308969cd4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083959,
+    "seconds": 5.54,
+    "attempts": 1,
+    "input_tokens": 289,
+    "output_tokens": 57,
+    "reasoning_tokens": 31,
+    "output": {
+      "sql": "SELECT MAX(created) FROM VOTES WHERE state = 'CA'"
+    },
+    "response_sha256": "6320de2bfc0c51b7c2c154f7e7d1979a12c695f1c192b43231267b9f359d8f65"
+  }
+]

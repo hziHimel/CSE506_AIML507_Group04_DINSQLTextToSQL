@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "f927e36307c30ab2788c0a700ff6ef23b0f30f6ac7ab1643f0ca2c5c40b9a66e",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083964,
+    "seconds": 5.864,
+    "attempts": 1,
+    "input_tokens": 319,
+    "output_tokens": 96,
+    "reasoning_tokens": 54,
+    "output": {
+      "columns": [
+        "country.Name",
+        "country.Code",
+        "countrylanguage.CountryCode",
+        "countrylanguage.Language"
+      ],
+      "joins": [
+        "country.Code = countrylanguage.CountryCode"
+      ],
+      "values": []
+    },
+    "response_sha256": "c1c1f18fb544517ba23d0d7c93ed23f652b5192fa008924a6f0d2568dcec9636"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "bf1d33cad1a4cb2299f3d4e2bbccecc2a239ae256a6d92948ee66f294b31a795",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083970,
+    "seconds": 5.125,
+    "attempts": 1,
+    "input_tokens": 400,
+    "output_tokens": 86,
+    "reasoning_tokens": 57,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "How many languages does each country speak?"
+    },
+    "response_sha256": "88a96eaf0f1fa832ee5fc5ed1a42ee3e151c044703c43131580e0aa97804022f"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "e3f74d9bffed0591c6c20f68ae175fb71a80537bd5118d201555b331552b8620",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083975,
+    "seconds": 6.431,
+    "attempts": 1,
+    "input_tokens": 368,
+    "output_tokens": 245,
+    "reasoning_tokens": 198,
+    "output": {
+      "sql": "SELECT country.Name FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode GROUP BY country.Code, country.Name ORDER BY COUNT(countrylanguage.Language) DESC LIMIT 1"
+    },
+    "response_sha256": "3ae1cf293bb644db5dc709c095fec7562ff76f9b6f3c337a681e79afd3071c64"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "e4fadd58a0d53638e64dc69a90d3d185c7d61bd1b4ee017664447f7c19f49335",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083981,
+    "seconds": 5.374,
+    "attempts": 1,
+    "input_tokens": 335,
+    "output_tokens": 179,
+    "reasoning_tokens": 129,
+    "output": {
+      "sql": "SELECT country.Name FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode GROUP BY country.Code, country.Name ORDER BY COUNT(DISTINCT countrylanguage.Language) DESC LIMIT 1"
+    },
+    "response_sha256": "56d3fe7d797c8d2320cf51abd4cdc9fe95a74996520fffab67ac774f8fe0e1f3"
+  }
+]

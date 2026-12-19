@@ -1,0 +1,72 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "dcec0a44682a41f87890e1c7ffabfa10d6c76d53c2f2b26e12e151a9a1882a26",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084008,
+    "seconds": 5.691,
+    "attempts": 1,
+    "input_tokens": 289,
+    "output_tokens": 73,
+    "reasoning_tokens": 46,
+    "output": {
+      "columns": [
+        "Friend.student_id",
+        "Friend.friend_id"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "e3a4e7e712fb4f11e1e47343b92006100449ddd80a6d2abeb40fcd6ec7a21c19"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "2c54abbfa950b0250d3985c0ed59901fa6d4fab3a54b8f2d9fc6e7da4274ec08",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084013,
+    "seconds": 4.906,
+    "attempts": 1,
+    "input_tokens": 353,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "80585a151f12abf8a1837382685915ad9fda6903e4cc65098f205b9978ac4bc1"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "3ca40ef9b89005383704db6acbadf711eefc42f60f5120fca5d729ab94433ff4",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084019,
+    "seconds": 7.209,
+    "attempts": 1,
+    "input_tokens": 306,
+    "output_tokens": 236,
+    "reasoning_tokens": 208,
+    "output": {
+      "sql": "SELECT student_id, COUNT(friend_id) FROM Friend GROUP BY student_id;"
+    },
+    "response_sha256": "917e372c4f4c6b0f8b13c2feb66b8e0d12e290bed82f0632569f429a4f627f9a"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "4d4c491f23c3e94e18f52baf9b2fdccb646eb788fb3f24a814473cd11b7e3466",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084026,
+    "seconds": 6.625,
+    "attempts": 1,
+    "input_tokens": 285,
+    "output_tokens": 199,
+    "reasoning_tokens": 171,
+    "output": {
+      "sql": "SELECT student_id, COUNT(friend_id) FROM Friend GROUP BY student_id;"
+    },
+    "response_sha256": "7e17a34a1f406c4673e8e47811b961635986c6d9e4e59c191205a0ef203b9035"
+  }
+]

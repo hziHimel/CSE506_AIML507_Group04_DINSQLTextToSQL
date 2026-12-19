@@ -1,0 +1,73 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "9541b536fa3f5f590386e53d400f149ae2190eb87f6c7e72d0e2ba506aaf1771",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083831,
+    "seconds": 4.802,
+    "attempts": 1,
+    "input_tokens": 314,
+    "output_tokens": 53,
+    "reasoning_tokens": 22,
+    "output": {
+      "columns": [
+        "shop.Manager_name",
+        "shop.District",
+        "shop.Number_products"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "ca349a60e161ddedadfffe16871a95715b0b17399e8f90db485f424e35f061f0"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "bae6780f154c1bf4eed8c3655de2ecdaa68478ee16bac1780e636be18aca9d8a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083837,
+    "seconds": 5.678,
+    "attempts": 1,
+    "input_tokens": 383,
+    "output_tokens": 98,
+    "reasoning_tokens": 75,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "bf6a4d46e9a88d786604c97d7f9152dde0a55a671bd219cea3f9ed0bb02f7ecb"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "2d48507fe61619704cf53f9f70b773b8d16876614d0b942bc5f200f897d32c02",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083842,
+    "seconds": 5.583,
+    "attempts": 1,
+    "input_tokens": 336,
+    "output_tokens": 91,
+    "reasoning_tokens": 58,
+    "output": {
+      "sql": "SELECT Manager_name, District FROM shop WHERE Number_products = (SELECT MAX(Number_products) FROM shop);"
+    },
+    "response_sha256": "f349d6944bcc8165bd8b11dac2dc11743c889b8c4b43f4b63591b4edc99ad09c"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "6352f8443994315e68595d8f2996ec27b8159f751c9cbf01fed7900145ab5c13",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083848,
+    "seconds": 5.257,
+    "attempts": 1,
+    "input_tokens": 315,
+    "output_tokens": 71,
+    "reasoning_tokens": 38,
+    "output": {
+      "sql": "SELECT Manager_name, District FROM shop WHERE Number_products = (SELECT MAX(Number_products) FROM shop);"
+    },
+    "response_sha256": "ed96f3ebca91515aed655d64b28f0dcc07944a128e80672b12adf94db792eb65"
+  }
+]

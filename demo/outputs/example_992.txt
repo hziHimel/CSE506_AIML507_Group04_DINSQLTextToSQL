@@ -1,0 +1,24 @@
+Spider #992 | dog_kennels | EASY
+How much does the most expensive charge type costs?
+
+Reference: SELECT max(charge_amount) FROM Charges
+Result: 1 row(s), 1 column(s)
+   (640,)
+
+GPT-6 Luna / low
+1. Schema links: {"columns": ["Charges.charge_type", "Charges.charge_amount"], "joins": [], "values": []}
+2. Route: NON-NESTED 
+3. Draft: SELECT charge_type, charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1;
+4. Final: SELECT MAX(charge_amount) AS charge_amount FROM Charges;
+Result: 1 row(s), 1 column(s)
+   (640,)
+Matches the reference result: yes
+
+GPT-6 Luna / medium
+1. Schema links: {"columns": ["Charges.charge_type", "Charges.charge_amount"], "joins": [], "values": []}
+2. Route: EASY 
+3. Draft: SELECT charge_type, charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1
+4. Final: SELECT charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1
+Result: 1 row(s), 1 column(s)
+   (640,)
+Matches the reference result: yes

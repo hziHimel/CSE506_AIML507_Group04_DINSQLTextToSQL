@@ -1,0 +1,80 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "80a071c434ae94df9299abee9548e428666602f2472722583557dc9bd923eb99",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083919,
+    "seconds": 5.677,
+    "attempts": 1,
+    "input_tokens": 344,
+    "output_tokens": 111,
+    "reasoning_tokens": 56,
+    "output": {
+      "columns": [
+        "TV_Channel.series_name",
+        "TV_Channel.Country",
+        "TV_Channel.id",
+        "Cartoon.Directed_by",
+        "Cartoon.Channel"
+      ],
+      "joins": [
+        "TV_Channel.id = Cartoon.Channel"
+      ],
+      "values": [
+        "Ben Jones",
+        "Michael Chang"
+      ]
+    },
+    "response_sha256": "7f2072c4bcc55a143c9fad5c8bc8a57cab03fd72ef948e5ed7db16c7463736dd"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "89f4a323a65a29a483b079174f53332d73a000db14dd6b43600a59dd7f7a73b7",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083924,
+    "seconds": 4.883,
+    "attempts": 1,
+    "input_tokens": 440,
+    "output_tokens": 39,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which TV channels play cartoons directed by Ben Jones? Which TV channels play cartoons directed by Michael Chang?"
+    },
+    "response_sha256": "478ae601ed848be4dfa17b23f90b46dd466753ad0537154e292d2ec0ea8d5eb0"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "d3fcb2f44e9c20feb33f24f8a41501c50e5899fbd10bfc36701d65cdc9c9c29e",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083930,
+    "seconds": 6.803,
+    "attempts": 1,
+    "input_tokens": 419,
+    "output_tokens": 138,
+    "reasoning_tokens": 60,
+    "output": {
+      "sql": "SELECT DISTINCT tc.series_name, tc.Country FROM TV_Channel AS tc WHERE EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel = tc.id AND c.Directed_by = 'Ben Jones') AND EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel = tc.id AND c.Directed_by = 'Michael Chang')"
+    },
+    "response_sha256": "12fa27f64c19afa254b682ac77e86486c2d775600ac4b2a96f4f2718a5ea5625"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "6f068e3937fe3c8019e0c1121d0d85854f5c8288f74474892417b7d8fff3545b",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083936,
+    "seconds": 5.232,
+    "attempts": 1,
+    "input_tokens": 390,
+    "output_tokens": 123,
+    "reasoning_tokens": 45,
+    "output": {
+      "sql": "SELECT DISTINCT tc.series_name, tc.Country FROM TV_Channel AS tc WHERE EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel = tc.id AND c.Directed_by = 'Ben Jones') AND EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel = tc.id AND c.Directed_by = 'Michael Chang')"
+    },
+    "response_sha256": "21c7a0375d042473fe1c57c09cd8bdf15325fa51dec2b44bcdca651279057a40"
+  }
+]

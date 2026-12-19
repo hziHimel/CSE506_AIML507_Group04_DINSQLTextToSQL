@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "4df0487112cfbef0687a0c4849972f50d062ac2cb8bca88dadee7bd1dc1f880f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083919,
+    "seconds": 4.88,
+    "attempts": 1,
+    "input_tokens": 280,
+    "output_tokens": 60,
+    "reasoning_tokens": 31,
+    "output": {
+      "columns": [
+        "people.Name",
+        "people.Nationality"
+      ],
+      "joins": [],
+      "values": [
+        "Russia"
+      ]
+    },
+    "response_sha256": "c32d979b69d37920da9103ebba6736de28ddec02d12dcc59b159de9bce9d0297"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "dc3a8ba38517787f6fa263337b163e9d98257cc8d510a85b094d791b259f3575",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083924,
+    "seconds": 4.797,
+    "attempts": 1,
+    "input_tokens": 346,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "4a0ccdc1a363790224acaa90b0e0153d239a609ad04baf8973dbd154c8f505f5"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "b24259fb409223d4cf3c63182e7556b50a9ff5c214cd4eb82dbdd44cb19decb6",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083930,
+    "seconds": 6.798,
+    "attempts": 1,
+    "input_tokens": 298,
+    "output_tokens": 92,
+    "reasoning_tokens": 65,
+    "output": {
+      "sql": "SELECT Name, Nationality FROM people WHERE Nationality <> 'Russia';"
+    },
+    "response_sha256": "c589b75aaf53ed90b6a388b6012a0b40574c2b58049c0682e891a02ff72657e9"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "b1e879fa83e9d0265ed91feba8bf32b30584d63a7f6308fef494283fc2455227",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083936,
+    "seconds": 5.144,
+    "attempts": 1,
+    "input_tokens": 275,
+    "output_tokens": 68,
+    "reasoning_tokens": 44,
+    "output": {
+      "sql": "SELECT Name FROM people WHERE Nationality <> 'Russia';"
+    },
+    "response_sha256": "d3f006de2e0674433fb6cdf29b59b360618e042b7fb351ca1d0b8116bc412c53"
+  }
+]

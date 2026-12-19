@@ -1,0 +1,81 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "85fb3d6a3ea0464d55b310db8364a5b84a31b5340beb7b2ee8c50553fa114b37",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083964,
+    "seconds": 6.326,
+    "attempts": 1,
+    "input_tokens": 319,
+    "output_tokens": 152,
+    "reasoning_tokens": 99,
+    "output": {
+      "columns": [
+        "country.Name",
+        "country.Code",
+        "countrylanguage.CountryCode",
+        "countrylanguage.Language",
+        "countrylanguage.IsOfficial"
+      ],
+      "joins": [
+        "country.Code = countrylanguage.CountryCode"
+      ],
+      "values": [
+        "English",
+        "Dutch",
+        "T"
+      ]
+    },
+    "response_sha256": "2e390733d5f00d0e4df9fa031c284e1f6c3fdfc14742ae84de374786d0fcb387"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "4ea64ebd10996c8839c0b62cd838cbdbfbe01195520deff4b1752a6d1c60d2b4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083970,
+    "seconds": 4.578,
+    "attempts": 1,
+    "input_tokens": 414,
+    "output_tokens": 91,
+    "reasoning_tokens": 68,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "8b5d96ae84f4678d18191d8eec5c562f2e5a335e52f77bf2eb259f92482777ba"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "c624c86eb6bfebee81827e6a6382965ce8c02d99e2e25dbfc62da44a6044f116",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083975,
+    "seconds": 6.134,
+    "attempts": 1,
+    "input_tokens": 366,
+    "output_tokens": 163,
+    "reasoning_tokens": 106,
+    "output": {
+      "sql": "SELECT DISTINCT c.Name\nFROM country AS c\nJOIN countrylanguage AS cl ON c.Code = cl.CountryCode\nWHERE cl.Language IN ('English', 'Dutch')\n  AND cl.IsOfficial = 'T';"
+    },
+    "response_sha256": "08ffba770ea465fb3b46414b5284fd4cfc1400a1a29855172340b02879197588"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "d45ac1724c3cd60fcc29538e035ea6e775aac78ca5afc0b1bc121e7daf2c2b60",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083981,
+    "seconds": 5.155,
+    "attempts": 1,
+    "input_tokens": 342,
+    "output_tokens": 104,
+    "reasoning_tokens": 47,
+    "output": {
+      "sql": "SELECT DISTINCT c.Name\nFROM country AS c\nJOIN countrylanguage AS cl ON c.Code = cl.CountryCode\nWHERE cl.Language IN ('English', 'Dutch')\n  AND cl.IsOfficial = 'T';"
+    },
+    "response_sha256": "4ea8ebf73b6f26ef6b4ab8ab21ab10f38658c797eb790090655321faac4f5c83"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "0a51bfe31c6abeec1205c078f08957e3f605119e04c87c8e33c2cb1a4b2d8be7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083748,
+    "seconds": 10.448,
+    "attempts": 1,
+    "input_tokens": 342,
+    "output_tokens": 81,
+    "reasoning_tokens": 51,
+    "output": {
+      "columns": [
+        "singer.Song_Name",
+        "singer.Age"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "020acdc30f803ac8ad5f5f6fba88476357f16fcd68beeaee84c6b91efd5257ae"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "0a17111539c2f847396557341badae0d7071b92523d5b10066769d730ed3e11b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083754,
+    "seconds": 5.655,
+    "attempts": 1,
+    "input_tokens": 409,
+    "output_tokens": 52,
+    "reasoning_tokens": 23,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "What is the average age of singers?"
+    },
+    "response_sha256": "e886128b54a073d5f07d3da36976744f22235b7050fbbbc6656919944f14da63"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "addecf512e556816f1a2bd83902686aef44ed3ea3149de8a047a7d05b0ee6fca",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083759,
+    "seconds": 5.779,
+    "attempts": 1,
+    "input_tokens": 377,
+    "output_tokens": 56,
+    "reasoning_tokens": 26,
+    "output": {
+      "sql": "SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer)"
+    },
+    "response_sha256": "39a24018aa7820405fd91eb08a14ee57421043c278c47cb91b01994f728e94d8"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "c803b6bc89321ab2b5c37a56bea76750e5231004fdfdecdd7a8b2e43f8042195",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083765,
+    "seconds": 5.57,
+    "attempts": 1,
+    "input_tokens": 340,
+    "output_tokens": 78,
+    "reasoning_tokens": 48,
+    "output": {
+      "sql": "SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer);"
+    },
+    "response_sha256": "cd09906983b7cd5590ef2ecac2919e3dcfebc420db48903925686eda86a9f70d"
+  }
+]

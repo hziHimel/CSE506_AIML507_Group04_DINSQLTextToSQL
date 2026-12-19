@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "fb7698b67857a33b261622eda446c4321d4ec6abd0834ffde9979c3f16cb3cd3",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083986,
+    "seconds": 5.127,
+    "attempts": 1,
+    "input_tokens": 350,
+    "output_tokens": 72,
+    "reasoning_tokens": 36,
+    "output": {
+      "columns": [
+        "orchestra.Orchestra_ID",
+        "orchestra.Major_Record_Format"
+      ],
+      "joins": [],
+      "values": [
+        "CD",
+        "DVD"
+      ]
+    },
+    "response_sha256": "b4631c3bd92c92f92c3b8dc5793bfc5705fed214353be5ca0720e0099082d846"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "2695038cfba8447531f4e109f03daef5dcc5747add16ef313b4db0f404ed8456",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083991,
+    "seconds": 4.936,
+    "attempts": 1,
+    "input_tokens": 424,
+    "output_tokens": 45,
+    "reasoning_tokens": 24,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "c34959c200adf36336deb42777874976623abbc8b3dac4d8d37879e251ae75dd"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "b8140e07bc222227ca4c77109482c0da45f48c0dc7682298ab10c6df4408f06a",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083997,
+    "seconds": 7.449,
+    "attempts": 1,
+    "input_tokens": 346,
+    "output_tokens": 106,
+    "reasoning_tokens": 77,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD')"
+    },
+    "response_sha256": "adc7e13b62dac1c2d5db283a94eccacaf820f469cc622367be6ec823367900da"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "1e43576cdf1a80f854cec8768ec73659536daad0313bd19105c29684c17b0352",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084003,
+    "seconds": 4.072,
+    "attempts": 1,
+    "input_tokens": 347,
+    "output_tokens": 49,
+    "reasoning_tokens": 20,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD')"
+    },
+    "response_sha256": "d822a1083eca5f5e9ebd25a7068618d35cbd2b6b6e52e6b8e7caf6058dc8dd3e"
+  }
+]

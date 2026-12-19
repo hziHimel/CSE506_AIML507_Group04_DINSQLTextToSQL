@@ -1,0 +1,70 @@
+\section{Error Analysis}
+\subsection{Decisions That Changed the Result}
+Table~\ref{tab:cases} lists the five questions on which only one setting matched the reference. Four differences were already present in the drafts. The fifth arose during review, when a revision to question 897 changed how the query interpreted a friendship.
+
+On question 439, both settings selected \sql{loser\_rank} from the same table. Low interpreted the highest rank as the maximum number, 112. Medium selected the best position, rank 1, and matched the reference.
+
+Questions 882 and 897 illustrate two interpretations of the same social network. For question 882, low grouped friendship records by student ID. Medium started with the student table and used a left join. Its result included two students with zero friends, a plausible reading of the request for each student's friend count. The reference omitted both.
+
+For question 897, the low-effort draft returned the two students with no outgoing friendships. It checked only the \sql{student\_id} column. Review excluded students who appeared at either endpoint of a friendship, treating the relationship as undirected. This removed both names. Medium retained the outgoing-link interpretation and matched the reference.
+
+\subsection{When Self-Correction Helps}
+Question 125 asked how many cars had more than 150 horsepower. The medium-effort draft applied the correct filter but listed 281 identifiers. Review changed only the projection.
+\begin{small}
+\begin{verbatim}
+-- Draft
+SELECT Id FROM cars_data
+WHERE Horsepower > 150
+
+-- After review
+SELECT COUNT(*) FROM cars_data
+WHERE Horsepower > 150
+\end{verbatim}
+\end{small}
+The revision returned one row containing 281. The reviewer could detect the missing aggregate from the question alone.
+
+For question 992, both drafts returned the type and amount of the most expensive charge. Review removed the unrequested type. Low used an aliased \sql{MAX} expression. Medium sorted the amounts and took the first row. Both returned 640, although neither matched the reference text.
+
+\subsection{Shared Failures}
+On the 24 questions that both settings missed, the evaluator recorded the same type of mismatch for each pair. Eleven pairs differed from the reference in row count and four in column count. The other nine had the expected dimensions but differed in values or column order.
+
+On question 114, both settings counted car manufacturers using \sql{'France'}. The database stored \sql{'france'}, so both returned zero instead of three. On question 116, using \sql{'United States'} instead of \sql{'usa'} gave zero instead of 13. Retrieving relevant stored values could help resolve such cases~\cite{bridge}.
+
+\section{Discussion}
+\subsection{A Matching Result Can Hide an Incorrect Join}
+At each setting, 48 predictions matched the result despite differing from the normalized reference text. Some of these matches came from alternative ways to express the same calculation. Others depended on the contents of a single database.
+
+Question 239 asks for airlines departing from CVO but never from APG. The reference joined the numeric carrier identifier \sql{flights.Airline} to \sql{airlines.uid}. Both predictions compared that identifier with the airline name, \sql{airlines.Airline}. Yet all three queries returned empty results.
+
+The schema supplied to the model listed two foreign keys linking flights to airports but no key connecting flights to airlines. The shared column name was a misleading cue. The mistake went undetected because the departure codes contained leading spaces. In an in-memory copy, we trimmed only \sql{SourceAirport}. The exact filters for \sql{'CVO'} and \sql{'APG'} then matched 18 and 11 flights, respectively. We reran the three original queries on this copy.
+
+\begin{table}[!t]
+\caption{Airlines Returned in the Question 239 Diagnostic}
+\label{tab:diagnostic}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Condition & Reference & Low & Medium\\
+\midrule
+Original database & 0 & 0 & 0\\
+Trimmed departure codes & 4 & 0 & 0\\
+Trimmed codes and corrected joins & 4 & 4 & 4\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The reference returned four airlines and both predictions still returned none (Table~\ref{tab:diagnostic}). Correcting the join keys in the predictions recovered the same four airlines. The empty results on the original database had concealed both join errors. We used the modified copy only for diagnosis and kept the original scores.
+
+\subsection{Sensitivity to the Database Sample}
+We omitted each database in turn and recomputed~\eqref{eq:delta}. The medium-effort advantage ranged from zero to 2.1 percentage points. Omitting either \sql{car\_1} or \sql{wta\_1} produced a tie. Omitting \sql{voter\_1} gave medium its largest advantage, two additional matches among 95 questions.
+
+\subsection{Reproducibility and Limitations}
+The code includes the fixed sample, databases, prompts, and stage outputs for offline evaluation. Replaying the 200 drafts and 200 final queries on SQLite 3.53.1 and 3.46.1 produced identical match decisions.
+
+The sample overrepresents nested queries and contains 94 distinct pairs of database name and reference SQL text. Some questions test the same query with different wording. A single run per setting cannot establish how often repeated calls would change the ranking.
+
+Token counts alone cannot establish the effect on latency or cost. A follow-up study could isolate the effect of review effort by sending each draft to both reviewers. Testing each query on multiple database instances could also expose accidental matches~\cite{suite}.
+
+\section{Conclusion}
+On 100 Spider questions, GPT-6 Luna achieved \LowEX\% execution accuracy at low effort and \MediumEX\% at medium effort. Low produced more matching drafts, but medium repaired more errors during review. Neither setting repaired a nested query. Medium used 53.3\% more reasoning tokens for one additional final match. Given the small and sample-dependent gain, low effort is a reasonable starting point under a limited token budget. The airline example also shows why checking join keys and stored values matters even when execution results agree.

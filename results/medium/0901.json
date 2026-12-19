@@ -1,0 +1,77 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "2dca212ccddd961d51cf2730781494095a1e6c2cac645307aac22560e5c07479",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084008,
+    "seconds": 6.005,
+    "attempts": 1,
+    "input_tokens": 293,
+    "output_tokens": 198,
+    "reasoning_tokens": 141,
+    "output": {
+      "columns": [
+        "Highschooler.ID",
+        "Highschooler.name",
+        "Friend.student_id",
+        "Likes.liked_id"
+      ],
+      "joins": [
+        "Highschooler.ID = Friend.student_id",
+        "Highschooler.ID = Likes.liked_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "fbef2406503fb81dffc033cc924202a5bae339e9b45baa252bb1f0f58e1e46aa"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "2ed427b4b886fbfe0bfe4c23983f8f656601e4beef9af65757ea724a86523d08",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084013,
+    "seconds": 4.491,
+    "attempts": 1,
+    "input_tokens": 390,
+    "output_tokens": 81,
+    "reasoning_tokens": 58,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "19c76970757359c078bae5a83b06dd9c82a0ed10545684a7d6287e0e0a6c763a"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "5be065288d93a7f79e42d1dabdd37471322cb184352483d8acb2fbb01c56ff86",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084019,
+    "seconds": 7.466,
+    "attempts": 1,
+    "input_tokens": 343,
+    "output_tokens": 311,
+    "reasoning_tokens": 235,
+    "output": {
+      "sql": "SELECT h.name\nFROM Highschooler AS h\nWHERE EXISTS (\n    SELECT 1\n    FROM Friend AS f\n    WHERE f.student_id = h.ID\n)\nAND EXISTS (\n    SELECT 1\n    FROM Likes AS l\n    WHERE l.liked_id = h.ID\n);"
+    },
+    "response_sha256": "381ae6ff25750614e7d976a77519cc10aba4fde2d0c73aac4103036598f1cbb4"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "5239f99edd1e09d34a224a5c3f3818333d6254410c28ec21c6cc91487caa5204",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084026,
+    "seconds": 6.095,
+    "attempts": 1,
+    "input_tokens": 334,
+    "output_tokens": 209,
+    "reasoning_tokens": 133,
+    "output": {
+      "sql": "SELECT h.name\nFROM Highschooler AS h\nWHERE EXISTS (\n    SELECT 1\n    FROM Friend AS f\n    WHERE f.student_id = h.ID\n)\nAND EXISTS (\n    SELECT 1\n    FROM Likes AS l\n    WHERE l.liked_id = h.ID\n);"
+    },
+    "response_sha256": "f558a71d29b3fc2018c2d2ebfeca77490e7f21f27f67480785e3231894bcca2b"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "100be3b5fdd0cb14da8f8a57825bedcb46471ae66b8bff2d1bf20b7e396e5a6d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083941,
+    "seconds": 5.752,
+    "attempts": 1,
+    "input_tokens": 290,
+    "output_tokens": 87,
+    "reasoning_tokens": 38,
+    "output": {
+      "columns": [
+        "CONTESTANTS.contestant_number",
+        "VOTES.contestant_number"
+      ],
+      "joins": [
+        "CONTESTANTS.contestant_number = VOTES.contestant_number"
+      ],
+      "values": []
+    },
+    "response_sha256": "901f5bf09f7b5ea7dbb70100cfe49d1d775379bd7e6fd01637612f1b39827314"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "1d4e119f6cab9f95e796afcaf23a14d69d26b4f7f5c39bc9668541fe39ef802a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083948,
+    "seconds": 7.085,
+    "attempts": 1,
+    "input_tokens": 376,
+    "output_tokens": 147,
+    "reasoning_tokens": 124,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "8af21e642ebe2f2a55623ca76a8660a55ee71d616c209c3a1082acf3b9725741"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "fff3c451f95f33f92a0946070dc824c08274602b50fb0886f93fdded282377d0",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083953,
+    "seconds": 4.655,
+    "attempts": 1,
+    "input_tokens": 329,
+    "output_tokens": 89,
+    "reasoning_tokens": 42,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM CONTESTANTS AS c WHERE NOT EXISTS (SELECT 1 FROM VOTES AS v WHERE v.contestant_number = c.contestant_number);"
+    },
+    "response_sha256": "8a53bed1e2e5a02635e8b8e1069ca088ce41585765508d2dfa245c8f4266322c"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "8664d82eab37840b9651bfcbab3c345c0e53f5044d6cd0f87139125ff595d2c3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083959,
+    "seconds": 5.585,
+    "attempts": 1,
+    "input_tokens": 305,
+    "output_tokens": 76,
+    "reasoning_tokens": 29,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM CONTESTANTS AS c WHERE NOT EXISTS (SELECT 1 FROM VOTES AS v WHERE v.contestant_number = c.contestant_number);"
+    },
+    "response_sha256": "5ac73fbbfb4633cbaccd338677bfe2efaa42ef12ce007a748bd7749af6ab4663"
+  }
+]

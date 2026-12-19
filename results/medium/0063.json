@@ -1,0 +1,80 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "f7fbe4cb7bfef5ea9e55b327b73a1e50a76d502007f983988d158a274c3c4885",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083785,
+    "seconds": 8.268,
+    "attempts": 1,
+    "input_tokens": 296,
+    "output_tokens": 155,
+    "reasoning_tokens": 81,
+    "output": {
+      "columns": [
+        "Student.StuID",
+        "Has_Pet.StuID",
+        "Has_Pet.PetID",
+        "Pets.PetID",
+        "Pets.PetType"
+      ],
+      "joins": [
+        "Has_Pet.StuID = Student.StuID",
+        "Has_Pet.PetID = Pets.PetID"
+      ],
+      "values": [
+        "cat"
+      ]
+    },
+    "response_sha256": "6ab8d32c2141af2461efb4e14d9e0103e33fa6f22f3c7fc5feec4eaaa6e0def6"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "6654ecff48ca69c75a2d3619cef0a2226abc41e5870d3d910b99bff9dcb7ab83",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083792,
+    "seconds": 6.22,
+    "attempts": 1,
+    "input_tokens": 411,
+    "output_tokens": 66,
+    "reasoning_tokens": 38,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which students have a cat pet?"
+    },
+    "response_sha256": "f88ecd9f886cb5eb8ac4a447aab308a41c19d25cb3a5cd351ff90032126407ef"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "e0864de39d46b463f3f6534b1b01e736b292368c3e64229d7ec7391d96936b5d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083799,
+    "seconds": 7.209,
+    "attempts": 1,
+    "input_tokens": 377,
+    "output_tokens": 116,
+    "reasoning_tokens": 52,
+    "output": {
+      "sql": "SELECT StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat')"
+    },
+    "response_sha256": "1a324f317a55b4ea704ac5c7955027af69074776355edc7492b6d9c49b63802b"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "363f37be7ffbfc16dc2923250ee56cd805af9d58780d0572924837a79a3824a0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083805,
+    "seconds": 5.793,
+    "attempts": 1,
+    "input_tokens": 328,
+    "output_tokens": 105,
+    "reasoning_tokens": 41,
+    "output": {
+      "sql": "SELECT StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat')"
+    },
+    "response_sha256": "f85a710e5a876068ba29b13dd56e06c92ef5f0d4ed832e02a295f8678dcd6626"
+  }
+]

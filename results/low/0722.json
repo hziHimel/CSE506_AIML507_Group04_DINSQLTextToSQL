@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "8c04bfd089dd87c4558822552ede757022a6602c0eb7b5016a0d3454df99cb25",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083941,
+    "seconds": 5.371,
+    "attempts": 1,
+    "input_tokens": 317,
+    "output_tokens": 86,
+    "reasoning_tokens": 52,
+    "output": {
+      "columns": [
+        "country.Population",
+        "country.GNP",
+        "country.Continent"
+      ],
+      "joins": [],
+      "values": [
+        "Asia"
+      ]
+    },
+    "response_sha256": "a21997e48ed6fc21df68dc6dc3479b035918626d349f775e47e9eac5599e17ea"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "79e5b534ebcc5bde172eaafbbec18956da2f0dd0c9527b22927e95bf5604a163",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083948,
+    "seconds": 6.102,
+    "attempts": 1,
+    "input_tokens": 389,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "0b9e5148685f62da91d5772f13bb7fde7c8153a380ad3dd3950592ee2101b8ca"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "483343a3f82cf9c3bc1b52ddf59bec8524eb98514d29733f957e8beb821f3bcc",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083953,
+    "seconds": 5.765,
+    "attempts": 1,
+    "input_tokens": 311,
+    "output_tokens": 101,
+    "reasoning_tokens": 69,
+    "output": {
+      "sql": "SELECT SUM(Population), MAX(GNP) FROM country WHERE Continent = 'Asia'"
+    },
+    "response_sha256": "db1b67c7cada9cd672538d2af38ed20273478e0491c4d9249a9aa111a7716f72"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "a677d87019aef310d8fa931b0e811da947260b9b3f2fd7c6381df2a580ee8075",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083959,
+    "seconds": 6.369,
+    "attempts": 1,
+    "input_tokens": 317,
+    "output_tokens": 62,
+    "reasoning_tokens": 30,
+    "output": {
+      "sql": "SELECT SUM(Population), MAX(GNP) FROM country WHERE Continent = 'Asia'"
+    },
+    "response_sha256": "651c4aa7c0410f347bd0922d298d54f058068c2a086669ea418a4b866c9669dd"
+  }
+]

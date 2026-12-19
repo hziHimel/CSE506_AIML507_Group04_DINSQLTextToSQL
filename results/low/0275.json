@@ -1,0 +1,72 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "cb0774f75f9fba285c64506923103ba9aa96f24610748ca9d013f107f809700b",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083831,
+    "seconds": 4.785,
+    "attempts": 1,
+    "input_tokens": 314,
+    "output_tokens": 24,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "shop.Name",
+        "shop.Number_products"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "154f0fb343db66ff2e55a45317cc31f53072944713cc719885bcf26ab60599d4"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "b131a251520dfbabea41d105ab239ea00f4556e3673369ff8308a6f4d6b8df26",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083837,
+    "seconds": 5.205,
+    "attempts": 1,
+    "input_tokens": 377,
+    "output_tokens": 53,
+    "reasoning_tokens": 22,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "What is the average number of products across stores?"
+    },
+    "response_sha256": "0e6926469a92792cfec36c0eb963a6de9f31a3516c779e51551459747e14a2c2"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "3cf798cba4258394d9b835efd05070bbdf98d87abb9943ca891cfe8ac0221d7f",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083842,
+    "seconds": 5.733,
+    "attempts": 1,
+    "input_tokens": 347,
+    "output_tokens": 55,
+    "reasoning_tokens": 25,
+    "output": {
+      "sql": "SELECT Name FROM shop WHERE Number_products > (SELECT AVG(Number_products) FROM shop)"
+    },
+    "response_sha256": "23fe8b8ea857906539e3803ddf6bd61b10e4c523e8c19d6f0b43877dc00d48b5"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "8aabb0199b418d5b8c9fb80ba7d6ecc1c05e70b049a3858c7bd3405ff4e3e128",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083848,
+    "seconds": 5.59,
+    "attempts": 1,
+    "input_tokens": 312,
+    "output_tokens": 65,
+    "reasoning_tokens": 35,
+    "output": {
+      "sql": "SELECT Name FROM shop WHERE Number_products > (SELECT AVG(Number_products) FROM shop);"
+    },
+    "response_sha256": "923a2088f6150513b6143b2a3e85c6c7304a3b8e212808c5ed72eb3314f9b99e"
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "a04b615390d7dc6999895095c51bd7213d2bfeb9a8fa91c711788cb5d5c269aa",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084008,
+    "seconds": 5.797,
+    "attempts": 1,
+    "input_tokens": 293,
+    "output_tokens": 148,
+    "reasoning_tokens": 91,
+    "output": {
+      "columns": [
+        "Highschooler.name",
+        "Highschooler.ID",
+        "Friend.student_id",
+        "Likes.liked_id"
+      ],
+      "joins": [
+        "Highschooler.ID = Friend.student_id",
+        "Highschooler.ID = Likes.liked_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "7e307dc03deb692e41e95d145c51d66907e34fe75ad3f1f5689cc46b743922bf"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "53bcf47c23476bddf3f96e38c38db06757d3ba1abf13c8c7f817aec7935d9a03",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084013,
+    "seconds": 5.355,
+    "attempts": 1,
+    "input_tokens": 390,
+    "output_tokens": 145,
+    "reasoning_tokens": 122,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "43b3ca3e6e1011d425a35fb69d0d3b3f11413a9c7f89a906148558c915d0afc3"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "0345cadabd66150d6398a4e1dddd884760abcc19e06c6dae565c8d62679ced76",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084020,
+    "seconds": 7.144,
+    "attempts": 1,
+    "input_tokens": 343,
+    "output_tokens": 352,
+    "reasoning_tokens": 302,
+    "output": {
+      "sql": "SELECT DISTINCT h.name\nFROM Highschooler AS h\nJOIN Friend AS f ON h.ID = f.student_id\nJOIN Likes AS l ON h.ID = l.liked_id;"
+    },
+    "response_sha256": "aaf5132978055072cb0a91bef66c20a75757fe06c470574886dd235bc72e65a3"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "91655300b8ff1b01e92274df029889833867b9ab51c672b07b75aec9d3f55c22",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084026,
+    "seconds": 6.381,
+    "attempts": 1,
+    "input_tokens": 311,
+    "output_tokens": 277,
+    "reasoning_tokens": 201,
+    "output": {
+      "sql": "SELECT h.name\nFROM Highschooler AS h\nWHERE EXISTS (\n    SELECT 1\n    FROM Friend AS f\n    WHERE f.student_id = h.ID\n)\nAND EXISTS (\n    SELECT 1\n    FROM Likes AS l\n    WHERE l.liked_id = h.ID\n);"
+    },
+    "response_sha256": "2ba6c07bb8e5df189885a17cc02c35beb1ebe3ef5fe73b055dea0339ad4b316e"
+  }
+]

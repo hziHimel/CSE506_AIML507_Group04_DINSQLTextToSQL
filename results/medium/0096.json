@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "a2196939d05aed421f31f1d6a3c262d232aea634f081fe683aa1ab80133d39d0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083810,
+    "seconds": 6.082,
+    "attempts": 1,
+    "input_tokens": 366,
+    "output_tokens": 163,
+    "reasoning_tokens": 104,
+    "output": {
+      "columns": [
+        "model_list.Model",
+        "cars_data.Horsepower",
+        "cars_data.Id",
+        "car_names.MakeId",
+        "car_names.Model"
+      ],
+      "joins": [
+        "cars_data.Id = car_names.MakeId",
+        "car_names.Model = model_list.Model"
+      ],
+      "values": []
+    },
+    "response_sha256": "7c1b7dd218962f60f81601de91e8100847758e46817944887de313e81aaa7a3f"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "03ced54d6c2fae58ac11939caef3a5cef2a1954b40dcaeb18419869f7132ddd2",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083816,
+    "seconds": 5.038,
+    "attempts": 1,
+    "input_tokens": 466,
+    "output_tokens": 95,
+    "reasoning_tokens": 72,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "50b64cd8283d5f5098b34435325d2ea1f845b5b4311004e6341e738a4a77f7e4"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "d114c5e33b2f0e1c7f59f8f1f8c0803de13e1dceac53712832e865a56206ce53",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083821,
+    "seconds": 5.684,
+    "attempts": 1,
+    "input_tokens": 419,
+    "output_tokens": 255,
+    "reasoning_tokens": 192,
+    "output": {
+      "sql": "SELECT ml.Model FROM cars_data AS cd JOIN car_names AS cn ON cd.Id = cn.MakeId JOIN model_list AS ml ON cn.Model = ml.Model WHERE cd.Horsepower IS NOT NULL ORDER BY cd.Horsepower ASC LIMIT 1;"
+    },
+    "response_sha256": "7b47f323690116ac79e0c18819fae989f3563ad0cd7a3240800df3206d109ad4"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "a0412ffa08021176fc7f6e205e3956b51cf9a037357975bccb48c6d8569097ad",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083826,
+    "seconds": 5.677,
+    "attempts": 1,
+    "input_tokens": 397,
+    "output_tokens": 262,
+    "reasoning_tokens": 210,
+    "output": {
+      "sql": "SELECT cn.Model FROM cars_data AS cd JOIN car_names AS cn ON cd.Id = cn.MakeId WHERE cd.Horsepower IS NOT NULL ORDER BY cd.Horsepower ASC LIMIT 1;"
+    },
+    "response_sha256": "261cee3520079f02d7d7d4589895b9e2afdd4f5a4d51b7a2f9ca9dbcbb536a3e"
+  }
+]

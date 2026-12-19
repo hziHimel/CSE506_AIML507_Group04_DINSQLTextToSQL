@@ -1,0 +1,21 @@
+Spider #239 | flight_2 | NESTED
+Find all airlines that have flights from airport 'CVO' but not from 'APG'.
+
+Reference: SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  "CVO" EXCEPT SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  "APG"
+Result: 0 row(s), 1 column(s)
+
+GPT-6 Luna / low
+1. Schema links: {"columns": ["airlines.Airline", "flights.Airline", "flights.SourceAirport"], "joins": ["airlines.Airline = flights.Airline"], "values": ["CVO", "APG"]}
+2. Route: NESTED Which airlines have flights from airport 'CVO'? Which of those also have flights from airport 'APG'?
+3. Draft: SELECT airlines.Airline FROM airlines WHERE EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'CVO') AND NOT EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'APG')
+4. Final: SELECT airlines.Airline FROM airlines WHERE EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'CVO') AND NOT EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'APG')
+Result: 0 row(s), 1 column(s)
+Matches the reference result: yes
+
+GPT-6 Luna / medium
+1. Schema links: {"columns": ["airlines.Airline", "flights.Airline", "flights.SourceAirport"], "joins": ["airlines.Airline = flights.Airline"], "values": ["CVO", "APG"]}
+2. Route: NESTED Which airlines have flights from airport 'APG'?
+3. Draft: SELECT DISTINCT airlines.Airline FROM airlines JOIN flights ON airlines.Airline = flights.Airline WHERE flights.SourceAirport = 'CVO' AND NOT EXISTS (SELECT 1 FROM flights AS other_flights WHERE other_flights.Airline = airlines.Airline AND other_flights.SourceAirport = 'APG')
+4. Final: SELECT DISTINCT airlines.Airline FROM airlines JOIN flights ON airlines.Airline = flights.Airline WHERE flights.SourceAirport = 'CVO' AND NOT EXISTS (SELECT 1 FROM flights AS other_flights WHERE other_flights.Airline = airlines.Airline AND other_flights.SourceAirport = 'APG')
+Result: 0 row(s), 1 column(s)
+Matches the reference result: yes

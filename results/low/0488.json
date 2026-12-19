@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "e4b6d1c6ece852541f70bb87695e5c36518967df3eec1042b0a9b21f8f3f19b1",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083877,
+    "seconds": 5.908,
+    "attempts": 1,
+    "input_tokens": 393,
+    "output_tokens": 115,
+    "reasoning_tokens": 60,
+    "output": {
+      "columns": [
+        "matches.winner_rank_points",
+        "matches.winner_id",
+        "players.player_id",
+        "players.first_name",
+        "players.country_code",
+        "players.birth_date"
+      ],
+      "joins": [
+        "matches.winner_id = players.player_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "32b5f1c5bd444307f7ad2bfba44f825d459305315f6a90bd5782252cc431c572"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "4300713967c728133da000d699fed27b20a66105705d7cdf591e3192dbfb4a6e",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083882,
+    "seconds": 5.178,
+    "attempts": 1,
+    "input_tokens": 489,
+    "output_tokens": 30,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "What is the maximum winner rank points across all matches?"
+    },
+    "response_sha256": "9307219c3d368c2a053c1382984cd3648b06163b34b12d54ffd2bd27a94468a6"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "50abfc57a7b95c5df216d83a909b395caeb3c312c342a2f5f8e0c6e85a23da08",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083887,
+    "seconds": 5.913,
+    "attempts": 1,
+    "input_tokens": 460,
+    "output_tokens": 221,
+    "reasoning_tokens": 165,
+    "output": {
+      "sql": "SELECT players.first_name, players.country_code, players.birth_date FROM matches JOIN players ON matches.winner_id = players.player_id WHERE matches.winner_rank_points = (SELECT MAX(winner_rank_points) FROM matches)"
+    },
+    "response_sha256": "04dc8b592a50dce41dad85ead0f8d1c44e780bc43cca390b224eb4c415536c86"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "a1f6a85dda9a38f929d008d00d5c0ac414559101da67fb5be653671e3d16df45",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083892,
+    "seconds": 4.674,
+    "attempts": 1,
+    "input_tokens": 417,
+    "output_tokens": 181,
+    "reasoning_tokens": 124,
+    "output": {
+      "sql": "SELECT DISTINCT players.first_name, players.country_code, players.birth_date FROM matches JOIN players ON matches.winner_id = players.player_id WHERE matches.winner_rank_points = (SELECT MAX(winner_rank_points) FROM matches);"
+    },
+    "response_sha256": "fcadaafc6a36181030ce709a3c37f1dd066251dd8e823505220534b0194c3642"
+  }
+]

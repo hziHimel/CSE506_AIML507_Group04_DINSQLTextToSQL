@@ -1,0 +1,77 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "43d8992d9e477cebd40cbdc668fb6a11bec9f135beb97b503ede98963c5b7b28",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083964,
+    "seconds": 6.145,
+    "attempts": 1,
+    "input_tokens": 317,
+    "output_tokens": 269,
+    "reasoning_tokens": 228,
+    "output": {
+      "columns": [
+        "country.Code",
+        "countrylanguage.CountryCode",
+        "countrylanguage.Language"
+      ],
+      "joins": [
+        "country.Code = countrylanguage.CountryCode"
+      ],
+      "values": [
+        "English"
+      ]
+    },
+    "response_sha256": "8c4cc5eadad2556e870236fcb2f3e42a4da6b3779370210b7493bc038b4b8214"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "ed00b683e55bf8c4f7d3848629b9cc14ee4da7c86c53351e8f7ef3cbef3d6d06",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083970,
+    "seconds": 4.556,
+    "attempts": 1,
+    "input_tokens": 396,
+    "output_tokens": 83,
+    "reasoning_tokens": 52,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which country codes have English listed as a language?"
+    },
+    "response_sha256": "6e8f3962f0625e9c62ea6a0b7436fac95f399bc87775ffdcf10827b8adbcdccb"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "09de0593d4187d2bea0850806c34ce14d81e3a3bc3177f79aa02f23261461a11",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083975,
+    "seconds": 5.795,
+    "attempts": 1,
+    "input_tokens": 365,
+    "output_tokens": 102,
+    "reasoning_tokens": 59,
+    "output": {
+      "sql": "SELECT Code FROM country WHERE NOT EXISTS (SELECT 1 FROM countrylanguage WHERE countrylanguage.CountryCode = country.Code AND countrylanguage.Language = 'English')"
+    },
+    "response_sha256": "bd24edcd9530a43a28ac5ca1a12678d0c8ef8112ea01071ebdbc797bed1e8b6c"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "ac534c803a7b59690cd0d45eaaa3ad18c809cf0e302a4b18c297e3c77bfd3c92",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083981,
+    "seconds": 5.368,
+    "attempts": 1,
+    "input_tokens": 328,
+    "output_tokens": 92,
+    "reasoning_tokens": 49,
+    "output": {
+      "sql": "SELECT Code FROM country WHERE NOT EXISTS (SELECT 1 FROM countrylanguage WHERE countrylanguage.CountryCode = country.Code AND countrylanguage.Language = 'English')"
+    },
+    "response_sha256": "5405051c495c313052cec876037ffa1a5b7acc9fedcc956db575c21b1403821a"
+  }
+]

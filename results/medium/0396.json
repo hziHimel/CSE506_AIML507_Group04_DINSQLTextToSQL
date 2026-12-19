@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "f86b8ab2dbbc0d19cf8f376d13c33990fdf4e7f50a8b4c0a6858b6bdc0b3cce1",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083854,
+    "seconds": 5.526,
+    "attempts": 1,
+    "input_tokens": 287,
+    "output_tokens": 69,
+    "reasoning_tokens": 46,
+    "output": {
+      "columns": [
+        "teacher.Hometown"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "5c97e46c24428ca0e0a06480b9a5e648e6fed5c15aa5427e25852956cc8864d5"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "66aaed5f86fec682cc68731f10747f616fd987a2826d314601ef0aea7f55bf78",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083860,
+    "seconds": 5.725,
+    "attempts": 1,
+    "input_tokens": 346,
+    "output_tokens": 63,
+    "reasoning_tokens": 40,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "69bcafc42e58cf4f585725f1c35bff6eec8867973049449b4c0b8ce56d8a340d"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "c51a9c68079073a0c3aeddadcdbf13fe4e8403a6294916b3e07e3be3a8cc6ea0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083865,
+    "seconds": 6.938,
+    "attempts": 1,
+    "input_tokens": 299,
+    "output_tokens": 246,
+    "reasoning_tokens": 182,
+    "output": {
+      "sql": "SELECT Hometown\nFROM teacher\nGROUP BY Hometown\nHAVING COUNT(*) = (\n    SELECT MAX(cnt)\n    FROM (\n        SELECT COUNT(*) AS cnt\n        FROM teacher\n        GROUP BY Hometown\n    )\n);"
+    },
+    "response_sha256": "59c315facca6f971124f14a818a6f0950264fcb60cd433fc4008c5da7bcbacc0"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "eb14857f30f1fcc997945304e9e513c4a7eef003306271c1eb00d7649618f29f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083871,
+    "seconds": 4.257,
+    "attempts": 1,
+    "input_tokens": 314,
+    "output_tokens": 127,
+    "reasoning_tokens": 63,
+    "output": {
+      "sql": "SELECT Hometown\nFROM teacher\nGROUP BY Hometown\nHAVING COUNT(*) = (\n    SELECT MAX(cnt)\n    FROM (\n        SELECT COUNT(*) AS cnt\n        FROM teacher\n        GROUP BY Hometown\n    )\n);"
+    },
+    "response_sha256": "a99b442a76e7e32db8c581eea3537c96f3d8d794db50b1b2f6472d87eea5cdf3"
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "195713b08e3c688b7dcc03d5143da3387eccf8ba0450ba2f9ebdfc8b7034edf5",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083898,
+    "seconds": 5.887,
+    "attempts": 1,
+    "input_tokens": 651,
+    "output_tokens": 36,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Students.cell_mobile_number",
+        "Students.first_name",
+        "Students.last_name"
+      ],
+      "joins": [],
+      "values": [
+        "Timmothy",
+        "Ward"
+      ]
+    },
+    "response_sha256": "fc4048967f19899d2a7930df3ef359b4412e7427a96cbb86a8e26facfeb39dc9"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "45ca101662928865a48470f2e9efb9e587f8912c4c0b271b5c87f88f80b96383",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083903,
+    "seconds": 5.292,
+    "attempts": 1,
+    "input_tokens": 728,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "f01ead66ed32e37a4cb731a1bce6d30e42fb9e5cb832cc17ddf2f5c46fe3d400"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "3a5f11215345842cecaaceb56a7eb5783e5c084fdaaee21d47535e589d10b636",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083909,
+    "seconds": 5.159,
+    "attempts": 1,
+    "input_tokens": 650,
+    "output_tokens": 56,
+    "reasoning_tokens": 21,
+    "output": {
+      "sql": "SELECT cell_mobile_number FROM Students WHERE first_name = 'Timmothy' AND last_name = 'Ward'"
+    },
+    "response_sha256": "596e9cb7e8110d9ddb2097f46ad9961462e6582474699ec25a9c5ac7e4c55037"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "d0ad5e2df3d57ff73d8c5e058309cf3f6635f877d47fd226b3fdc28d510c3268",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083913,
+    "seconds": 4.8,
+    "attempts": 1,
+    "input_tokens": 654,
+    "output_tokens": 59,
+    "reasoning_tokens": 24,
+    "output": {
+      "sql": "SELECT cell_mobile_number FROM Students WHERE first_name = 'Timmothy' AND last_name = 'Ward';"
+    },
+    "response_sha256": "4799aa61db1bf8a41470b041806d2231c2105f7f922f36dc52de5e3f526a7640"
+  }
+]

@@ -1,0 +1,66 @@
+\input{pipeline.tex}
+\section{Methodology}
+\subsection{Dataset and Sampling}
+We reconstructed the four stages of our earlier implementation and selected a new, reproducible sample from the Spider 1.0 development split. The split contains 1,034 questions. We used the structure of the reference SQL to define three groups for sampling and analysis. These groups differ from the official Spider difficulty labels.
+
+We first assigned queries with multiple \sql{SELECT} clauses or a set operation to the nested group. Among the remaining queries, we assigned those with joins, grouping, a \sql{HAVING} clause, or sorting to the non-nested group. The easy group contains the remaining single-table queries, including simple aggregates.
+
+\begin{table}[!t]
+\caption{Sampling by Reference SQL Structure}
+\label{tab:sample}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Group & Dev. questions & Dev. share & Selected\\
+\midrule
+Easy & 333 & 32.2\% & 33\\
+Non-nested & 542 & 52.4\% & 33\\
+Nested & 159 & 15.4\% & 34\\
+\midrule
+\textbf{Total} & \textbf{1,034} & \textbf{100.0\%} & \textbf{100}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Within each group, we ranked the zero-based development indices by the SHA-256 hash of the string \sql{2026:ID}, substituting the index for \sql{ID}. We selected the first 33 or 34 entries as shown in Table~\ref{tab:sample}. The resulting sample spans 19 databases. Both settings received the same questions. We withheld the reference SQL and its group label from every prompt.
+
+\subsection{Implementation of DIN-SQL}
+Fig.~\ref{fig:pipeline} shows the four calls for one question. We used a common SQLite instruction and required a structured response at each stage. The schema description listed the original table and column names, primary keys, and foreign key relationships.
+
+\subsubsection{Schema Linking}
+The first call identified relevant columns, equality joins, and literal values mentioned in the question. We retained the complete schema in later prompts so that the model could recover a column omitted from the initial list.
+
+\subsubsection{Classification and Decomposition}
+The second call used the question, schema, and proposed links to select a generation prompt. For a nested query, the model also wrote an English subquestion describing the intermediate result. The predicted class determined the prompt, while the reference group remained fixed for evaluation.
+
+\subsubsection{SQL Generation}
+The easy prompt requested a direct query. The non-nested prompt emphasized join conditions, projection, grouping, and ordering. The nested prompt instructed the model to incorporate the subquestion into a subquery or a set operation. Each template included a short example based on the \sql{college\_2} schema. The output was one read-only SQLite statement.
+
+\subsubsection{Self-Correction}
+The fourth call reviewed the proposed SQL against the original question and schema. It checked selected columns, join keys, filters, grouping, ordering, and subquery scope. The model could retain or revise the statement. We saved both versions before executing either one.
+
+\subsection{Example of Query Decomposition}
+Question 12 asks for song titles by singers older than the average age. Both settings linked \sql{singer.Song\_Name} and \sql{singer.Age}. The classifier identified the intermediate result as the average age across all singers. Both settings generated the following query, which review preserved.
+\begin{small}
+\begin{verbatim}
+SELECT Song_Name
+FROM singer
+WHERE Age > (SELECT AVG(Age) FROM singer);
+\end{verbatim}
+\end{small}
+The inner query computes one threshold across the entire table. The outer query applies that threshold to individual singers and returns three titles, \emph{You}, \emph{Sun}, and \emph{Gentleman}. The choice of scope is important because the average must include singers who do not appear in the final result.
+
+\input{accuracy.tex}
+\subsection{Experimental Controls}
+We used the OpenAI Responses API with model identifier \sql{gpt-6-luna}. We set reasoning effort to \sql{low} or \sql{medium} for all four calls in a run. Each call allowed up to 4,096 output tokens, including reasoning tokens. We left temperature unset. The experiment comprised 800 completed calls across 200 question--setting pairs.
+
+We used identical examples, templates, and output formats at both effort levels. Later calls could receive different intermediate outputs. The comparison therefore measures the combined effect of the setting across the pipeline. It cannot isolate the effect of changing the effort for the review call alone.
+
+\subsection{Evaluation Protocol}
+We ran each reference, draft, and final query against the same read-only SQLite database. We report two metrics.
+
+\emph{Execution accuracy (EX)} is the percentage of queries whose results match the reference. We compared column counts, column order, values, and duplicate counts. We required row order to match for the 17 references with an outer \sql{ORDER BY}. For all other queries, we compared rows as multisets. We ignored column aliases.
+
+\emph{Normalized exact match (EM)} compares SQL tokens after removing comments, differences in spacing, and a trailing semicolon. We ignored case outside quoted text and preserved the contents of quoted values. This local textual metric differs from Spider's structural evaluator.
+
+For each setting, we counted a \emph{repair} when an incorrect draft became a match and a \emph{regression} when a matching draft became a miss. Counting both transitions separates the benefit of review from its potential to introduce errors.

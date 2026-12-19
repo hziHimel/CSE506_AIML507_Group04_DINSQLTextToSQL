@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "2bacdea2b20eeee0fd4ed9b6b99debefd8b59c771abd8fb25ab9e6592593adc2",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083832,
+    "seconds": 5.131,
+    "attempts": 1,
+    "input_tokens": 311,
+    "output_tokens": 70,
+    "reasoning_tokens": 42,
+    "output": {
+      "columns": [
+        "employee.City",
+        "employee.Age"
+      ],
+      "joins": [],
+      "values": [
+        "30"
+      ]
+    },
+    "response_sha256": "b65195ce972b3987ac7a3d33493a374aebae843924d2a664826bececc22b821d"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "ec68c115995ba909a3b9caa4fd9420c6cc982fb13e02b8514717b15e98166e30",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083837,
+    "seconds": 5.077,
+    "attempts": 1,
+    "input_tokens": 376,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "eda3c830ea562951c8594af42d6e4f418754161e738973bbdcd99fd58afeb97c"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "48f54cd8e53345e5c3a44c3694bf4a29d929ead7da2d984d93f107356a948e9a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083842,
+    "seconds": 5.902,
+    "attempts": 1,
+    "input_tokens": 328,
+    "output_tokens": 91,
+    "reasoning_tokens": 58,
+    "output": {
+      "sql": "SELECT City FROM employee WHERE Age < 30 GROUP BY City HAVING COUNT(*) > 1;"
+    },
+    "response_sha256": "27db394313a411cfb5c3bf9b12b60e5bbdc0bd3edc42893099710a22d95fc6ca"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "2b4250f606ee6f5bdcbcfc124f5cc4d30b6c04116264bd06853b9ad0b35dff7d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083848,
+    "seconds": 5.699,
+    "attempts": 1,
+    "input_tokens": 312,
+    "output_tokens": 101,
+    "reasoning_tokens": 68,
+    "output": {
+      "sql": "SELECT City FROM employee WHERE Age < 30 GROUP BY City HAVING COUNT(*) > 1;"
+    },
+    "response_sha256": "e7d770bcd3a4c6aebbee1abfcae9c627b7285095f8a6609c375cec9136e204ed"
+  }
+]

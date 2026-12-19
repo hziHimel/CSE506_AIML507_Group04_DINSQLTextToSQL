@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "cbff0d9fc8547b38d9267a94e7c07463289e464e38d68d59449d29d27117c74e",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083898,
+    "seconds": 5.541,
+    "attempts": 1,
+    "input_tokens": 334,
+    "output_tokens": 70,
+    "reasoning_tokens": 37,
+    "output": {
+      "columns": [
+        "TV_Channel.Package_Option",
+        "TV_Channel.series_name"
+      ],
+      "joins": [],
+      "values": [
+        "Sky Radio"
+      ]
+    },
+    "response_sha256": "1556a72145d3441ab75845eab557011fc3482719ba9a5c5894d7c41e05e559ab"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "bf5da36bd29e5f041ae1f9ac9ef8286f363fc639aba704fdb18a39f8686d27d7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083903,
+    "seconds": 5.007,
+    "attempts": 1,
+    "input_tokens": 404,
+    "output_tokens": 42,
+    "reasoning_tokens": 21,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "e56cd3815c9cd18130222a44b455fb6c8a92ffcbbc96281fcdd6286e7aff4c1e"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "da0ca819043118d2e56569784bc3fd5612100eca5d07fd53b8a534c20d8b2338",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083909,
+    "seconds": 5.161,
+    "attempts": 1,
+    "input_tokens": 326,
+    "output_tokens": 59,
+    "reasoning_tokens": 28,
+    "output": {
+      "sql": "SELECT Package_Option, series_name FROM TV_Channel WHERE series_name = 'Sky Radio'"
+    },
+    "response_sha256": "18c66e72ad22a2ad33cf81b8c6e99e6619bc426a60881813c3304b9514e4d347"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "4da9119547f7cc3133e5071340c26e37e18700be07d75518e07ccaaa0ca9bbc2",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083913,
+    "seconds": 4.95,
+    "attempts": 1,
+    "input_tokens": 333,
+    "output_tokens": 88,
+    "reasoning_tokens": 60,
+    "output": {
+      "sql": "SELECT Package_Option FROM TV_Channel WHERE series_name = 'Sky Radio';"
+    },
+    "response_sha256": "653af202b4aed1453fa59ca12790c5d09639e924346a3f9d0a29dca0b5ad8d1f"
+  }
+]

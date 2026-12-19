@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "9af8d2bcf490e9bf50610c23e07270609dda7ed7c5c8e352c48986c5175134df",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083854,
+    "seconds": 7.172,
+    "attempts": 1,
+    "input_tokens": 346,
+    "output_tokens": 270,
+    "reasoning_tokens": 225,
+    "output": {
+      "columns": [
+        "Paragraphs.Paragraph_ID",
+        "Paragraphs.Document_ID",
+        "Paragraphs.Paragraph_Text",
+        "Paragraphs.Other_Details"
+      ],
+      "joins": [],
+      "values": [
+        "Korea "
+      ]
+    },
+    "response_sha256": "004b1628a2f6f7272838ea11e60405fad7b7be5b9477e01e358f8ab214d3e87b"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "3d312239c70a84c1262726d4f6bdf67725e7eff252c23382a918487cbfeb7ce0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083860,
+    "seconds": 4.055,
+    "attempts": 1,
+    "input_tokens": 430,
+    "output_tokens": 44,
+    "reasoning_tokens": 23,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "45dbfa56d819e42919c661557c7fb87f0fa3d74b38ee7e1d9e648e2fecf38286"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "78ea1b47f432758a39773f59095c384b498a2f89b0ad23473a30aa4e163108ac",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083865,
+    "seconds": 6.382,
+    "attempts": 1,
+    "input_tokens": 353,
+    "output_tokens": 153,
+    "reasoning_tokens": 115,
+    "output": {
+      "sql": "SELECT Paragraph_ID, Document_ID, Paragraph_Text, Other_Details FROM Paragraphs WHERE Paragraph_Text LIKE '%Korea %'"
+    },
+    "response_sha256": "56ded0b20f54d1e29393df0632682fb1253eeb925b7c40cb1e27d35b5ed3221f"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "7c2a21fd2c70a9d120230a40abfc5e683c7e235532ecfe7ad0e7926c83c3cd16",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083871,
+    "seconds": 5.699,
+    "attempts": 1,
+    "input_tokens": 352,
+    "output_tokens": 189,
+    "reasoning_tokens": 151,
+    "output": {
+      "sql": "SELECT Paragraph_ID, Document_ID, Paragraph_Text, Other_Details FROM Paragraphs WHERE Paragraph_Text LIKE '%Korea %'"
+    },
+    "response_sha256": "e686ace851f454525d72d1a2fe59af75d634c10567f8370c6971323dbaaf8716"
+  }
+]

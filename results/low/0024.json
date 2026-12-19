@@ -1,0 +1,79 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "72a9963ea5678dc001ae3dbe3636751ed9362b7fdf657ebccfcd984b375f1a95",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083785,
+    "seconds": 7.694,
+    "attempts": 1,
+    "input_tokens": 350,
+    "output_tokens": 103,
+    "reasoning_tokens": 47,
+    "output": {
+      "columns": [
+        "stadium.Name",
+        "stadium.Capacity",
+        "stadium.Stadium_ID",
+        "concert.Stadium_ID",
+        "concert.Year"
+      ],
+      "joins": [
+        "stadium.Stadium_ID = concert.Stadium_ID"
+      ],
+      "values": [
+        "2014"
+      ]
+    },
+    "response_sha256": "6e089a75970f82b508044d94bca5b0790c4d564b89e3181a3cc481b4aaf08ab0"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "6f568f24ad1757508d6974289ec8c5cd3ed7140953f67877acbe69fb7b99a7e7",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083792,
+    "seconds": 6.913,
+    "attempts": 1,
+    "input_tokens": 446,
+    "output_tokens": 97,
+    "reasoning_tokens": 74,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "b262a4085a294b8eba255076e01f96f1a49bac960aabbb4a26bc0ac47a6f7619"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "26c49b58fbb5a810f71fd6475acc5c3e503e1ff5a2cbdece57a4e8a5af009a78",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083799,
+    "seconds": 7.51,
+    "attempts": 1,
+    "input_tokens": 398,
+    "output_tokens": 176,
+    "reasoning_tokens": 103,
+    "output": {
+      "sql": "SELECT s.Name, s.Capacity\nFROM stadium AS s\nJOIN concert AS c ON c.Stadium_ID = s.Stadium_ID\nWHERE c.Year >= 2014\nGROUP BY s.Stadium_ID, s.Name, s.Capacity\nORDER BY COUNT(*) DESC\nLIMIT 1;"
+    },
+    "response_sha256": "9d25ccfd1b718728b756f0973d574be1145ba5b4ff845aef0b85902242580de5"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "ac954622378a8ea0958f164fbcc2ac6638855717943670023c4d874e8de7963b",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083805,
+    "seconds": 5.783,
+    "attempts": 1,
+    "input_tokens": 391,
+    "output_tokens": 155,
+    "reasoning_tokens": 82,
+    "output": {
+      "sql": "SELECT s.Name, s.Capacity\nFROM stadium AS s\nJOIN concert AS c ON c.Stadium_ID = s.Stadium_ID\nWHERE c.Year >= 2014\nGROUP BY s.Stadium_ID, s.Name, s.Capacity\nORDER BY COUNT(*) DESC\nLIMIT 1;"
+    },
+    "response_sha256": "f461101eea12a88704575126633097a2f1f433baf02dc6f9ad5b0934211f9c6f"
+  }
+]

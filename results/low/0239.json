@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "1da7eb50a730ecd66a1f3f864aafbebe606f6c7e3b04b68cb085f431c129810c",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083831,
+    "seconds": 5.586,
+    "attempts": 1,
+    "input_tokens": 301,
+    "output_tokens": 125,
+    "reasoning_tokens": 72,
+    "output": {
+      "columns": [
+        "airlines.Airline",
+        "flights.Airline",
+        "flights.SourceAirport"
+      ],
+      "joins": [
+        "airlines.Airline = flights.Airline"
+      ],
+      "values": [
+        "CVO",
+        "APG"
+      ]
+    },
+    "response_sha256": "7823a2adde0611fec7b972b34119f339b01ce01525241f9d3852a3b5ba4a1068"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "84549166e55c775eaf8021821bea8277b30f6cf036c6ccbf946ca57f386a4a66",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083837,
+    "seconds": 5.194,
+    "attempts": 1,
+    "input_tokens": 393,
+    "output_tokens": 68,
+    "reasoning_tokens": 24,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which airlines have flights from airport 'CVO'? Which of those also have flights from airport 'APG'?"
+    },
+    "response_sha256": "691d6066f1e26d7b9c25bdbc15e80cfa921a40994f6d68c5c3a3ca9b0a5d3555"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "77920ab1252798404131f4801214c14981eef3559e0af83919d5ac9f56427072",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083842,
+    "seconds": 6.318,
+    "attempts": 1,
+    "input_tokens": 375,
+    "output_tokens": 244,
+    "reasoning_tokens": 169,
+    "output": {
+      "sql": "SELECT airlines.Airline FROM airlines WHERE EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'CVO') AND NOT EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'APG')"
+    },
+    "response_sha256": "b65f3078895ef42069e60aae72ff8b20328a72f18dae53c9c51ec68ba9a9f9a1"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "a7b6768457bf8a22aad439b2b22f2e78bb61073209e0326f78ec9b82451a647a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083848,
+    "seconds": 4.911,
+    "attempts": 1,
+    "input_tokens": 344,
+    "output_tokens": 127,
+    "reasoning_tokens": 52,
+    "output": {
+      "sql": "SELECT airlines.Airline FROM airlines WHERE EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'CVO') AND NOT EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'APG')"
+    },
+    "response_sha256": "fb65a3e5ec8428193c75a5ad4d763740df82ad0912c8f24a57d638b8ee6b2e5e"
+  }
+]

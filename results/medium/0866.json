@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "71118b862315237c18bf142a84c3a8725b40fcdd120acfb4b01200ae8bf23dcf",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083986,
+    "seconds": 4.875,
+    "attempts": 1,
+    "input_tokens": 287,
+    "output_tokens": 45,
+    "reasoning_tokens": 21,
+    "output": {
+      "columns": [
+        "Highschooler.grade"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "38c9688ce4b8865ce4fbe77d3d2767b4e489928525f1bd95edd6613f8a41078d"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "a57a09d7297440b3209977d52d4ed7b867d39f5acbab64bfbf165b00bb7c8974",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083991,
+    "seconds": 4.947,
+    "attempts": 1,
+    "input_tokens": 347,
+    "output_tokens": 40,
+    "reasoning_tokens": 19,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "95770cdc8ed5810a8a52a71d68f58cfe6dbc366450ea41706fdaba22889f272c"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "808b3569b3ad9ae2cbec7e2f2806a5273b7ab0ba1c970252c241769ba26787f7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083997,
+    "seconds": 5.604,
+    "attempts": 1,
+    "input_tokens": 270,
+    "output_tokens": 17,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT grade FROM Highschooler"
+    },
+    "response_sha256": "5a4053ecdd3f61df2d36455fed29cf0a07bf04874ae7a8c00167505c4b8f3041"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "4ab1ef9f62c280d7685ac7e88c32789960209c27f4ec9f0079e8c34116dd216a",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084003,
+    "seconds": 5.933,
+    "attempts": 1,
+    "input_tokens": 275,
+    "output_tokens": 47,
+    "reasoning_tokens": 28,
+    "output": {
+      "sql": "SELECT grade FROM Highschooler"
+    },
+    "response_sha256": "ec68df2a15e92ea2d1da282e2056210cb2644a8121adb3c47dfdf74dcd838c84"
+  }
+]

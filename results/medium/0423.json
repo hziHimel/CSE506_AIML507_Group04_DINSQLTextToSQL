@@ -1,0 +1,77 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "fa4b411fb293c89daf20d0601a8866c2760694afd1e4dab90e78374255e731c0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083877,
+    "seconds": 7.114,
+    "attempts": 1,
+    "input_tokens": 296,
+    "output_tokens": 140,
+    "reasoning_tokens": 92,
+    "output": {
+      "columns": [
+        "visitor.Name",
+        "visitor.Age",
+        "visitor.ID",
+        "visit.visitor_ID",
+        "visit.Num_of_Ticket"
+      ],
+      "joins": [
+        "visit.visitor_ID = visitor.ID"
+      ],
+      "values": []
+    },
+    "response_sha256": "c558e60004f2c167f6c4ef00ae63a8e6d4c602b22d21cccb5ec5f3dfe67444e5"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "9a341406d6bc73a1bc61681ed9e6e6ee07f09bf1714bff266f2f973d8a8522b5",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083882,
+    "seconds": 4.769,
+    "attempts": 1,
+    "input_tokens": 384,
+    "output_tokens": 120,
+    "reasoning_tokens": 97,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "230513b50b26dcebd06fb7ef73dcd7a60546a1e29b379eed9c69a66fb3c1516d"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "d3f7cd2e2afbe9e55450942391b97e9b7c6349f4e8633bbc4bf197a9b0a3a169",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083887,
+    "seconds": 5.21,
+    "attempts": 1,
+    "input_tokens": 337,
+    "output_tokens": 181,
+    "reasoning_tokens": 133,
+    "output": {
+      "sql": "SELECT visitor.Name, visitor.Age\nFROM visitor\nJOIN visit ON visit.visitor_ID = visitor.ID\nORDER BY visit.Num_of_Ticket DESC\nLIMIT 1;"
+    },
+    "response_sha256": "b09b33f1e196d685def82fad14b1d43dd8d35e32f010b024a7b26f75cc2ebe7b"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "2364f86fb2fe107934170299044ea410170ca3e02a09600ec6233b3d9fcdaa5f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083892,
+    "seconds": 4.961,
+    "attempts": 1,
+    "input_tokens": 312,
+    "output_tokens": 159,
+    "reasoning_tokens": 111,
+    "output": {
+      "sql": "SELECT visitor.Name, visitor.Age\nFROM visitor\nJOIN visit ON visit.visitor_ID = visitor.ID\nORDER BY visit.Num_of_Ticket DESC\nLIMIT 1;"
+    },
+    "response_sha256": "87bc32270f4d741199f7ee3ca6651b153cffe4edc239b87b2794d5e68aed9c8c"
+  }
+]

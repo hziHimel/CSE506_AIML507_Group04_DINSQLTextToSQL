@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "469a989f41a49d0bd876c32d4f136efd57bb05680cffb16cd852fc6901245a6c",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083964,
+    "seconds": 4.859,
+    "attempts": 1,
+    "input_tokens": 321,
+    "output_tokens": 75,
+    "reasoning_tokens": 47,
+    "output": {
+      "columns": [
+        "country.Name",
+        "country.SurfaceArea"
+      ],
+      "joins": [],
+      "values": [
+        "5"
+      ]
+    },
+    "response_sha256": "27d0d9a4d8f51ae247bfb3ab8fe11b045c200b504dd832c4151f3845b9830c1a"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "24e40637536968d7fd42610d416b4019ddf48036d79fe8a52d16c3c9a8d4c5fd",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083970,
+    "seconds": 5.025,
+    "attempts": 1,
+    "input_tokens": 386,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "04c13641c73aa841f12ad825d0823f778f6d1b989ec4b1e3628da7cace7cad8c"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "bfab7db2209eb6642967efbe9b8076182965a60b8ebd3a061d51527aa28dd6d5",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083975,
+    "seconds": 6.114,
+    "attempts": 1,
+    "input_tokens": 338,
+    "output_tokens": 76,
+    "reasoning_tokens": 47,
+    "output": {
+      "sql": "SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;"
+    },
+    "response_sha256": "9c913fbca3cca13274de16ac77ddfe7df0e84dbfd934094b38b8472e106613c3"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "9193b35015c763e53a6a365af03a7716ea09c57f0c603f1a0c85e49762d0376f",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083981,
+    "seconds": 5.386,
+    "attempts": 1,
+    "input_tokens": 318,
+    "output_tokens": 56,
+    "reasoning_tokens": 27,
+    "output": {
+      "sql": "SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;"
+    },
+    "response_sha256": "b13e7de1a764559bf218b7276c33f9a6a9d0afc1440222fc7972a9057435c641"
+  }
+]

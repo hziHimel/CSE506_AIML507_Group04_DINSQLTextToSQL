@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "2cbdb182137e381bb27aeec8f2ce2be9812e4da6e13097fdaa8d4155f9fdfb33",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083831,
+    "seconds": 5.461,
+    "attempts": 1,
+    "input_tokens": 295,
+    "output_tokens": 34,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "flights.Airline",
+        "flights.SourceAirport"
+      ],
+      "joins": [],
+      "values": [
+        "United Airlines",
+        "AHD"
+      ]
+    },
+    "response_sha256": "6827e30786a805310f71844666a2a8bbbcfb707591b64fc74d32e71e05a2ba4a"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "17751f4a8ea7dd86c8889d6f56edb1232381a1ab76f82c8b71bb5e53eae69ef9",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083837,
+    "seconds": 5.317,
+    "attempts": 1,
+    "input_tokens": 369,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "a9f4516b2cf61d43ac09b3e91bacb8e7fb667cd25321633c6426835766381b9a"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "8522f3b5b3438127066ec8d8f670ad7e07954841906b3a6624668e04f6b51e68",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083842,
+    "seconds": 5.832,
+    "attempts": 1,
+    "input_tokens": 291,
+    "output_tokens": 94,
+    "reasoning_tokens": 61,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD'"
+    },
+    "response_sha256": "3ee4f030c5281a4c5bc5ab3f095ed9c5e815304a17c32067dfb3b5ab20253cb9"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "8cd1a014412f07f73c1b0e9786bff1092a227cff94408f65d4de71db0de55758",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083848,
+    "seconds": 5.408,
+    "attempts": 1,
+    "input_tokens": 296,
+    "output_tokens": 91,
+    "reasoning_tokens": 58,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD'"
+    },
+    "response_sha256": "7ed887b42a7396eebd4c19567d6e64d834e33880de6f28c9750c8e2e7fb38758"
+  }
+]

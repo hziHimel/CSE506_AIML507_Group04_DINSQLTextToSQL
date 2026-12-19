@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "714f385796647b1949963293d420d7c24c5b362e18d62e16374b7a11c9ab7e55",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083785,
+    "seconds": 7.824,
+    "attempts": 1,
+    "input_tokens": 291,
+    "output_tokens": 78,
+    "reasoning_tokens": 45,
+    "output": {
+      "columns": [
+        "Pets.weight",
+        "Pets.pet_age",
+        "Pets.PetType"
+      ],
+      "joins": [],
+      "values": [
+        "dog"
+      ]
+    },
+    "response_sha256": "250daa902fe5f84ba6656441e99766c98bc301403ea7cfa71f1cbf65faae790e"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "ea099c5e631226548b5c9b8d41a36044c7b02b03125f67c69ad8e12f97646715",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083792,
+    "seconds": 6.541,
+    "attempts": 1,
+    "input_tokens": 362,
+    "output_tokens": 27,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "What is the youngest age among dogs?"
+    },
+    "response_sha256": "dd4be5be8e40082594ffd8471662c0a429088ca6a046349c0cf93bf4052c6e86"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "aacfbec4af29624e658a8e82f56f3db042b31788ee9e7e1bb3d1b326b3bc20dc",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083799,
+    "seconds": 7.481,
+    "attempts": 1,
+    "input_tokens": 329,
+    "output_tokens": 120,
+    "reasoning_tokens": 76,
+    "output": {
+      "sql": "SELECT weight FROM Pets WHERE PetType = 'dog' AND pet_age = (SELECT MIN(pet_age) FROM Pets WHERE PetType = 'dog')"
+    },
+    "response_sha256": "bedeac6ad13c13c7be6f5cd16ce1b08dacbe7ddd9847d53016e0a5ab82b68206"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "44fe39f78cf8d03645d815117d14662a012f0f7662f052b6b4a76d5b8f53f1b8",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083805,
+    "seconds": 5.857,
+    "attempts": 1,
+    "input_tokens": 303,
+    "output_tokens": 92,
+    "reasoning_tokens": 48,
+    "output": {
+      "sql": "SELECT weight FROM Pets WHERE PetType = 'dog' AND pet_age = (SELECT MIN(pet_age) FROM Pets WHERE PetType = 'dog');"
+    },
+    "response_sha256": "8cd28ee7c2ae0c5e3c50b111d111e2967cb22d2e301845a5a6844ec005369d10"
+  }
+]

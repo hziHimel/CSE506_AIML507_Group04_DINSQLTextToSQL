@@ -1,0 +1,70 @@
+\section{Results}
+\subsection{Overall Accuracy and Paired Outcomes}
+All 200 final queries ran successfully. As shown in Table~\ref{tab:accuracy}, low effort matched \LowEX{} reference results and medium effort matched \MediumEX{}. Both settings achieved their lowest execution accuracy in the non-nested group, with 22 matches out of 33. Each matched 26 of 34 nested queries. Normalized EM was \LowEM\% for low and \MediumEM\% for medium.
+
+Table~\ref{tab:paired} compares the execution outcomes for the same question at the two effort levels. Both settings matched on \BothPass{} questions and both missed on \BothFail{}. Only five questions distinguished the settings.
+
+\begin{table}[!t]
+\caption{Paired Outcomes for Final Queries}
+\label{tab:paired}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Group & Both match & Low only & Medium only & Neither\\
+\midrule
+\PairedRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For $N$ questions, let $n_M$ and $n_L$ count the matches unique to medium and low. The difference in percentage points is
+\begin{equation}
+\Delta_{\mathrm{EX}}=100\frac{n_M-n_L}{N}
+                  =100\frac{3-2}{100}=1.
+\label{eq:delta}
+\end{equation}
+In both the non-nested and nested groups, medium gained one match and lost another. Only the easy group contributed to the net difference.
+
+\subsection{How Review Changed the Comparison}
+The draft results favored low effort by two questions. Review reversed this ordering. Both settings changed the normalized SQL of 11 drafts, but the consequences differed. At low effort, three changes repaired a miss and two turned a match into a miss. At medium effort, five changes repaired a miss and one introduced a new error. The remaining edits left the execution outcome unchanged.
+
+\begin{table}[!t]
+\caption{Changes in Execution Outcome After Self-Correction}
+\label{tab:review}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Effort & Group & Draft & Repairs & Losses & Final\\
+\midrule
+Low & Easy & 25 & 1 & 1 & 25\\
+ & Non-nested & 20 & 2 & 0 & 22\\
+ & Nested & 27 & 0 & 1 & 26\\
+ & \textbf{All} & \LowDraft & \LowGains & \LowLosses & \textbf{\LowEX}\\
+\midrule
+Medium & Easy & 23 & 4 & 1 & 26\\
+ & Non-nested & 21 & 1 & 0 & 22\\
+ & Nested & 26 & 0 & 0 & 26\\
+ & \textbf{All} & \MediumDraft & \MediumGains & \MediumLosses & \textbf{\MediumEX}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:review} shows where the gains occurred. Four of the five medium-effort repairs came from the easy group. Neither setting repaired any nested query. Review reduced the low-effort nested score from 27 to 26 matches. Improvements on simpler drafts account for the overall advantage of medium effort.
+
+The settings also became more similar after review. Ten draft pairs had different execution outcomes, compared with five final pairs. The number of questions both settings matched increased from 66 to 71. The number both missed remained at 24, although the membership of that group changed.
+
+\input{cases.tex}
+\input{tokens.tex}
+\subsection{Reasoning Token Use}
+Low effort used \LowTokens{} reasoning tokens across all stages, compared with \MediumTokens{} for medium effort. The difference was 10,511 tokens, or 53.3\%. The per-question medians were 166 and 248 tokens, respectively. Medium consumed more reasoning tokens on 87 of the 100 questions.
+
+Fig.~\ref{fig:tokens} breaks down token use by stage. Medium used 3,721 more tokens for SQL generation and 3,390 more for classification. Together, these stages accounted for 67.7\% of the increase. Self-correction accounted for only 753 additional reasoning tokens.
+
+Self-correction showed the smallest token increase, yet the ranking changed after this stage. The draft queries already differed in content and accuracy, so this comparison cannot establish which reviewer would perform better on identical drafts.
+
+\subsection{Prompt Selection and Reference Structure}
+Each setting selected the reference class for 81 of 100 questions. The settings chose different prompts for 14 questions. Among the 34 nested references, low selected the nested prompt 25 times and medium selected it 20 times. Both obtained 26 execution matches in that group. The additional reasoning tokens spent on classification therefore did not translate into closer agreement with the reference groups overall.
+
+The prompt guides the model without restricting which SQL operators it can use. For question 32, low chose the non-nested prompt and medium chose the nested prompt. Both ultimately used \sql{NOT EXISTS} to identify stadiums without a concert in 2014. The reference used \sql{EXCEPT}. All three returned the same six stadium names. Across the 19 questions per setting where the prompt differed from the reference class, 13 low-effort queries and 14 medium-effort queries still matched the reference result.

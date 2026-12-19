@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "c1eec42e3f59aec1965c53d600d13f2bc7902faf41bce21698ef112ab1ca5b30",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083854,
+    "seconds": 4.699,
+    "attempts": 1,
+    "input_tokens": 308,
+    "output_tokens": 65,
+    "reasoning_tokens": 31,
+    "output": {
+      "columns": [
+        "visitor.Name",
+        "visitor.Level_of_membership",
+        "visitor.Age"
+      ],
+      "joins": [],
+      "values": [
+        "4"
+      ]
+    },
+    "response_sha256": "323adb9cc9a58889f57ef486fec04d122e49ea3ebca28d9f343a3b1b9f7c33e2"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "02bf5b2504cb3b01f0a64441b4379d5a3878ebc340972ed1becc848b0abf19f4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083860,
+    "seconds": 5.747,
+    "attempts": 1,
+    "input_tokens": 380,
+    "output_tokens": 54,
+    "reasoning_tokens": 31,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "e013a787efee0fe40d05970a17d33a9e7e34c41f2871968aaa9278f4517e32bf"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "4636cf5232ddb0bbeae3cb09dbe5098b0f54c45855e73781baf25bd4c177f913",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083865,
+    "seconds": 5.937,
+    "attempts": 1,
+    "input_tokens": 332,
+    "output_tokens": 104,
+    "reasoning_tokens": 69,
+    "output": {
+      "sql": "SELECT Name, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC;"
+    },
+    "response_sha256": "ac056b2b157b676103f75c7ce7f8cc914b4682bed0f06c5a27122a5840fa0760"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "22994dfb0402eaef55796a0b179b6c61e5792c04c4fb8f36272220a4739a69a8",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083871,
+    "seconds": 4.959,
+    "attempts": 1,
+    "input_tokens": 311,
+    "output_tokens": 65,
+    "reasoning_tokens": 30,
+    "output": {
+      "sql": "SELECT Name, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC;"
+    },
+    "response_sha256": "456827ac2817c9fd7f4f5a60c504aadc8092ecf5d44eaa5ab8686c57eb55c79b"
+  }
+]

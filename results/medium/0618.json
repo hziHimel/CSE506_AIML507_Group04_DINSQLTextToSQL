@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "baa88c21afc1cc4984e1683069b4d98729e4762e8c421e11e602a8167b79606a",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083919,
+    "seconds": 5.777,
+    "attempts": 1,
+    "input_tokens": 330,
+    "output_tokens": 59,
+    "reasoning_tokens": 36,
+    "output": {
+      "columns": [
+        "TV_series.Share"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "8293391483697edc5f24d1ffaa947615c2ce495eedafb7896e65f63d22b38a9c"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "4a8d5e8a0dccfa01e5fcfc50380cefc8cf199c730d2d48fc9219643de32e4f02",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083924,
+    "seconds": 4.881,
+    "attempts": 1,
+    "input_tokens": 389,
+    "output_tokens": 49,
+    "reasoning_tokens": 28,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "8eeb68c257afd02bf93a98bde89111a6c2039e053be4706c299f883be1c327af"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "ebc14d575528a98092880c2bdec90ff5b012da01eddd183ed1532c29e13a8197",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083930,
+    "seconds": 6.649,
+    "attempts": 1,
+    "input_tokens": 312,
+    "output_tokens": 93,
+    "reasoning_tokens": 68,
+    "output": {
+      "sql": "SELECT MAX(Share), MIN(Share) FROM TV_series"
+    },
+    "response_sha256": "d6b4afe5beb139f3edc490e9661343158873fc23fec6474b36740d81c080474d"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "911af8e443cf167b4bace3a8c7cda4adbdfdcda3f5e4f7f35311f5d13ec73905",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083936,
+    "seconds": 5.0,
+    "attempts": 1,
+    "input_tokens": 324,
+    "output_tokens": 56,
+    "reasoning_tokens": 31,
+    "output": {
+      "sql": "SELECT MAX(Share), MIN(Share) FROM TV_series"
+    },
+    "response_sha256": "c63027d8ea8bd5013ddc49eb958e2a3f1fb7d74556b05c6bc6540d2d8bc31dfc"
+  }
+]

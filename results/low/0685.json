@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "1f63fc7afa1aa967c2b4f993c32fbb1676e09fa7ddb2d04f919908fb7de82ad6",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083941,
+    "seconds": 5.672,
+    "attempts": 1,
+    "input_tokens": 277,
+    "output_tokens": 44,
+    "reasoning_tokens": 20,
+    "output": {
+      "columns": [
+        "people.Nationality"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "b916f04cfc137130716dec1fa6eebd75ef2181a3eafa36ab079759177617c757"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "0a89f88fdfca91a01191310794a65ab8acbd16ecff18a458f0bfbaf5da0f3b5b",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083948,
+    "seconds": 6.508,
+    "attempts": 1,
+    "input_tokens": 337,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "1eaa94184f919e1377d137745c14dd995b9857c975f19ebec60718a1dab4831d"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "9947b5a41bcd3a7491cc1eb77a05879e032f7a2eecdb2837cc18c791c86d3603",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083953,
+    "seconds": 5.176,
+    "attempts": 1,
+    "input_tokens": 260,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT COUNT(DISTINCT Nationality) FROM people"
+    },
+    "response_sha256": "c1077ea787b8a5aa1765fa773b5c8e72cd1bcf49468d8faea3cded5280d54750"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "9bdc99537e29400388728882a36d0907b55ebf8d6741c2713b67c2e8651e3bcb",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083959,
+    "seconds": 5.815,
+    "attempts": 1,
+    "input_tokens": 269,
+    "output_tokens": 49,
+    "reasoning_tokens": 26,
+    "output": {
+      "sql": "SELECT COUNT(DISTINCT Nationality) FROM people"
+    },
+    "response_sha256": "b383cb7876b64f96e2bf96aad190539e1093dfd933f62b98b848e01fa6c63aa3"
+  }
+]

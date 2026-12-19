@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "568ccdab9c61b4124817d16db3d82f998e4fe0b04cd186ea6522beb5a61b1157",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083831,
+    "seconds": 6.213,
+    "attempts": 1,
+    "input_tokens": 295,
+    "output_tokens": 143,
+    "reasoning_tokens": 90,
+    "output": {
+      "columns": [
+        "flights.Airline",
+        "flights.SourceAirport",
+        "airlines.Airline"
+      ],
+      "joins": [
+        "flights.Airline = airlines.Airline"
+      ],
+      "values": [
+        "United Airlines",
+        "AHD"
+      ]
+    },
+    "response_sha256": "ef6dffcfb4b027bd60674e498f284b5fe49a58da75121e00ca845329cef37970"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "81b38ace87d4eb09ec48496417e5915b67fb46c4fd4974b72900b6b5d69950b7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083837,
+    "seconds": 4.527,
+    "attempts": 1,
+    "input_tokens": 387,
+    "output_tokens": 50,
+    "reasoning_tokens": 29,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "633355c627359c366cc64f94111d94ac18216e0339bf67c9ca38cefb66e20c2b"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "03fcdf02bf6d62bfba3d0acc8dc2023f202e914d7e52303916988c21a85b2c7b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083842,
+    "seconds": 6.073,
+    "attempts": 1,
+    "input_tokens": 309,
+    "output_tokens": 134,
+    "reasoning_tokens": 101,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD'"
+    },
+    "response_sha256": "e4055046ed2550cb30945e44137a8e0f2a23abc78d7b73456bb91f704478a2fb"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "8a1a12526cef8fb3c056b0a8f838cabb5f48d81ee66560965f8dfa7a7ee059e5",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083848,
+    "seconds": 5.186,
+    "attempts": 1,
+    "input_tokens": 296,
+    "output_tokens": 80,
+    "reasoning_tokens": 47,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD'"
+    },
+    "response_sha256": "d833ee0e7552489516f1bf49bc7f61f196d0deb5a7f24b0f88751812944e9561"
+  }
+]

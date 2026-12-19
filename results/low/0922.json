@@ -1,0 +1,81 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "704c71f65f71fa9159645c907621b9b2b9d379ac29438c8d34f1d50082130448",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084008,
+    "seconds": 5.372,
+    "attempts": 1,
+    "input_tokens": 516,
+    "output_tokens": 117,
+    "reasoning_tokens": 51,
+    "output": {
+      "columns": [
+        "Professionals.professional_id",
+        "Professionals.last_name",
+        "Professionals.cell_number",
+        "Professionals.state",
+        "Treatments.professional_id",
+        "Treatments.treatment_id"
+      ],
+      "joins": [
+        "Professionals.professional_id = Treatments.professional_id"
+      ],
+      "values": [
+        "Indiana",
+        "2"
+      ]
+    },
+    "response_sha256": "72b00b610cf359033559457e84d1d831e1771a3b66a22bb0f3d02b7912ce05e7"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "a451e4b6e9658535fc54fbdb75ed9a7927989face540bc7df2161e4fbbc9d8b1",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084013,
+    "seconds": 5.325,
+    "attempts": 1,
+    "input_tokens": 624,
+    "output_tokens": 88,
+    "reasoning_tokens": 65,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "f8b30b1b66e1c5b1dc94a430ceb3c651dacc074128aae54bc816453be04926d3"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "4072a1593fe192a4c9863705331fbd45d1b6213d5f869a5f07ee07dfc6d02ab3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084019,
+    "seconds": 6.15,
+    "attempts": 1,
+    "input_tokens": 576,
+    "output_tokens": 125,
+    "reasoning_tokens": 64,
+    "output": {
+      "sql": "SELECT p.professional_id, p.last_name, p.cell_number FROM Professionals AS p WHERE p.state = 'Indiana' OR (SELECT COUNT(*) FROM Treatments AS t WHERE t.professional_id = p.professional_id) > 2;"
+    },
+    "response_sha256": "5a2381953e54bda7c3b54684557f5cd86ea494a42777f803b339d37323211b39"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "5af22c2a672c6f1ef2f26e2e88cbdb8c219e5fff18c2131c9844d13b87a21a17",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084026,
+    "seconds": 6.54,
+    "attempts": 1,
+    "input_tokens": 545,
+    "output_tokens": 114,
+    "reasoning_tokens": 53,
+    "output": {
+      "sql": "SELECT p.professional_id, p.last_name, p.cell_number FROM Professionals AS p WHERE p.state = 'Indiana' OR (SELECT COUNT(*) FROM Treatments AS t WHERE t.professional_id = p.professional_id) > 2;"
+    },
+    "response_sha256": "d57cdfda8f625f579a5b00be518695aac090b80b8bdf629608d32a1a87a35b40"
+  }
+]

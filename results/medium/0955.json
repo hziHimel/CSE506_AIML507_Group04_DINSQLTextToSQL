@@ -1,0 +1,77 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "fe68ed259b69fb76c598932be680a3f6afa052b3b223cd9b58b887a976e4c4aa",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084033,
+    "seconds": 7.21,
+    "attempts": 1,
+    "input_tokens": 501,
+    "output_tokens": 216,
+    "reasoning_tokens": 161,
+    "output": {
+      "columns": [
+        "Dogs.name",
+        "Dogs.breed_code",
+        "Dogs.dog_id",
+        "Treatments.dog_id",
+        "Treatments.date_of_treatment"
+      ],
+      "joins": [
+        "Dogs.dog_id = Treatments.dog_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "30e335ecd50facd5447ec79f5604e52b5033f78d484632e4d25a802d406715bb"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "f04f15ff0474f178dd644761cd278aff2fec90279b6130d0b5832c0ff2027c2d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084038,
+    "seconds": 4.371,
+    "attempts": 1,
+    "input_tokens": 596,
+    "output_tokens": 76,
+    "reasoning_tokens": 47,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which breed has the fewest dogs?"
+    },
+    "response_sha256": "ef2fa7273706d0444370927d30888bf0448a2548664c79812317b79deec54bdb"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "7f9634baa07cb5b58fd5b6f5b77172a7719b6d9022efdc38a4424636198a85d8",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084044,
+    "seconds": 7.158,
+    "attempts": 1,
+    "input_tokens": 564,
+    "output_tokens": 302,
+    "reasoning_tokens": 223,
+    "output": {
+      "sql": "SELECT Dogs.name, Treatments.date_of_treatment FROM Dogs JOIN Treatments ON Dogs.dog_id = Treatments.dog_id WHERE Dogs.breed_code IN (SELECT breed_code FROM Dogs GROUP BY breed_code HAVING COUNT(*) = (SELECT MIN(dog_count) FROM (SELECT COUNT(*) AS dog_count FROM Dogs GROUP BY breed_code)))"
+    },
+    "response_sha256": "6c32f3733320deff2232b3de6dd6b7ed72780070f95115a46c4259c5d6b4e961"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "579a22f312d45b5ff361cfd46ea090d19790cad1a97554d85233656e50488ba5",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084050,
+    "seconds": 5.093,
+    "attempts": 1,
+    "input_tokens": 548,
+    "output_tokens": 155,
+    "reasoning_tokens": 76,
+    "output": {
+      "sql": "SELECT Dogs.name, Treatments.date_of_treatment FROM Dogs JOIN Treatments ON Dogs.dog_id = Treatments.dog_id WHERE Dogs.breed_code IN (SELECT breed_code FROM Dogs GROUP BY breed_code HAVING COUNT(*) = (SELECT MIN(dog_count) FROM (SELECT COUNT(*) AS dog_count FROM Dogs GROUP BY breed_code)))"
+    },
+    "response_sha256": "33660d1e7a63f5bfa79d7d59a68058a99756898a9e6eaee5482f026662b20b77"
+  }
+]

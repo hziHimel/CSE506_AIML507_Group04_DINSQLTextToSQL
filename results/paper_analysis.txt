@@ -1,0 +1,86 @@
+Pool: {'EASY': 333, 'NON-NESTED': 542, 'NESTED': 159}
+Sample: {'NESTED': 34, 'NON-NESTED': 33, 'EASY': 33}
+Databases: 19
+
+LOW   N   Draft EX   Repairs   Losses   Final EX   EM
+EASY         33    25          1        1         25    15
+NON-NESTED   33    20          2        0         22     5
+NESTED       34    27          0        1         26     5
+All         100    72          3        2         73    25
+Edited drafts: 11
+Prompt group agrees with reference: 81
+Execution matches among other prompts: 13
+Nested prompt for nested reference: 25
+Median reasoning tokens: 166.0
+All reasoning tokens: 19704
+
+MEDIUM   N   Draft EX   Repairs   Losses   Final EX   EM
+EASY         33    23          4        1         26    16
+NON-NESTED   33    21          1        0         22     5
+NESTED       34    26          0        0         26     5
+All         100    70          5        1         74    26
+Edited drafts: 11
+Prompt group agrees with reference: 81
+Execution matches among other prompts: 14
+Nested prompt for nested reference: 20
+Median reasoning tokens: 248.0
+All reasoning tokens: 30215
+
+Reasoning tokens       Low    Medium   Difference
+link                  4923      7570       2647
+classify              2151      5541       3390
+draft                 6536     10257       3721
+correct               6094      6847        753
+Extra tokens: 10,511 (53.3%)
+Share of increase from classification and generation: 67.7%
+
+Paired execution outcomes
+Version      Group         Both     Low only   Medium only    Neither
+draft_ex     EASY            22            3             1          7
+draft_ex     NON-NESTED      18            2             3         10
+draft_ex     NESTED          26            1             0          7
+draft_ex     All             66            6             4         24
+ex           EASY            25            0             1          7
+ex           NON-NESTED      21            1             1         10
+ex           NESTED          25            1             1          7
+ex           All             71            2             3         24
+Distinct (database, reference SQL) pairs: 94
+Ordered references: 17
+Different prompts: 14
+Higher token use at medium: 87
+Shared errors by (low, medium) mismatch category: {('column count', 'column count'): 4, ('values or column order', 'values or column order'): 9, ('row count', 'row count'): 11}
+
+Different final outcomes, with draft and final EX flags (low, medium)
+96 car_1 (0, 1) -> (0, 1) What is the model of the car with the smallest amount of horsepower?
+439 wta_1 (0, 1) -> (0, 1) Find the highest rank of losers in all matches.
+700 voter_1 (1, 0) -> (1, 0) List the area codes in which voters voted both for the contestant 'Tabatha Gehling' and the contestant 'Kelly Clauss'.
+882 network_1 (1, 0) -> (1, 0) Show the student IDs and numbers of friends corresponding to each.
+897 network_1 (1, 1) -> (0, 1) What are the names of students who have no friends?
+
+Omitted database          Remaining N    Medium minus low (points)
+battle_death                     98              1.020
+car_1                            93              0.000
+concert_singer                   97              1.031
+course_teach                     98              1.020
+cre_Doc_Template_Mgt             96              1.042
+dog_kennels                      89              1.124
+employee_hire_evaluation         96              1.042
+flight_2                         94              1.064
+museum_visit                     98              1.020
+network_1                        90              1.111
+orchestra                        96              1.042
+pets_1                           94              1.064
+poker_player                     95              1.053
+singer                           99              1.010
+student_transcripts_tracking      92              1.087
+tvshow                           95              1.053
+voter_1                          95              2.105
+world_1                          89              1.124
+wta_1                            96              0.000
+
+Question 239 (reference, low, medium)
+Original                          0 0 0
+Flights after trimming: {'APG': 11, 'CVO': 18}
+Trimmed departure codes           4 0 0
+Trimmed codes and corrected joins 4 4 4
+Recovered airlines: ['American Airlines', 'Frontier Airlines', 'JetBlue Airways', 'Virgin America']

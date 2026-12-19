@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "54dec2228f40d960f55c16f86d5baf948c340d2481d7e9ae76117caa9f938aca",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083964,
+    "seconds": 4.853,
+    "attempts": 1,
+    "input_tokens": 318,
+    "output_tokens": 115,
+    "reasoning_tokens": 87,
+    "output": {
+      "columns": [
+        "country.Name",
+        "country.Population"
+      ],
+      "joins": [],
+      "values": [
+        "3"
+      ]
+    },
+    "response_sha256": "2e0e5b74522e453f75fcc3434b18712b93066104504a383a2db59532122fd2c4"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "3925ed3c8326051c2da51c42b6a689cca685cf9c9b579dba1003ab58572c5c8e",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083970,
+    "seconds": 4.564,
+    "attempts": 1,
+    "input_tokens": 383,
+    "output_tokens": 50,
+    "reasoning_tokens": 27,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "a5499f04ef70b9fdc9a8e3c1b3fcf984a6c364bb952835794467b7d26ba361a8"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "44838b734a4d52b43b0c23127f55669370dbd52bb39a4b7723a7a008e34a091d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083975,
+    "seconds": 6.155,
+    "attempts": 1,
+    "input_tokens": 335,
+    "output_tokens": 72,
+    "reasoning_tokens": 47,
+    "output": {
+      "sql": "SELECT Name FROM country ORDER BY Population DESC LIMIT 3;"
+    },
+    "response_sha256": "362a85fc24624670779d8565d00c1cab639f41760babee5f1e918bb81e92fdea"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "f51141dba6d93b39bb69b2791ccda2db627dfe7698cbea75da9c25f89d5254a7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083981,
+    "seconds": 5.102,
+    "attempts": 1,
+    "input_tokens": 311,
+    "output_tokens": 55,
+    "reasoning_tokens": 30,
+    "output": {
+      "sql": "SELECT Name FROM country ORDER BY Population DESC LIMIT 3;"
+    },
+    "response_sha256": "0d35172bf22d367590a287707b3cf9855464498a924f4bc7279de11d340575d6"
+  }
+]

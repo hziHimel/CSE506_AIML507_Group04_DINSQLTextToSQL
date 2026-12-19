@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "3b8fcb2903a0e5be3db16d719f82e560d268a0a6f8d083f779961666f85fb1b9",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083898,
+    "seconds": 6.106,
+    "attempts": 1,
+    "input_tokens": 653,
+    "output_tokens": 82,
+    "reasoning_tokens": 46,
+    "output": {
+      "columns": [
+        "Students.first_name",
+        "Students.middle_name",
+        "Students.last_name",
+        "Students.date_first_registered"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "12e2886a69decbd9a643ca7c26690e0d353997c31901885d488566476c59c8d8"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "c3ea987d87f7a9393a35b187a7666ab27785f1f0bda9b0abdea05ee67c0acf09",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083903,
+    "seconds": 4.815,
+    "attempts": 1,
+    "input_tokens": 728,
+    "output_tokens": 65,
+    "reasoning_tokens": 42,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "5dfa8805f6c2d32b13fbb0a777b726a83ca2191207f2a7c3f1736a01c7d55001"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "371db78c68ab3d362d43c28177dd9eef62ba901b2fc70591b1a08667a84bc78a",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083909,
+    "seconds": 5.136,
+    "attempts": 1,
+    "input_tokens": 681,
+    "output_tokens": 76,
+    "reasoning_tokens": 39,
+    "output": {
+      "sql": "SELECT first_name, middle_name, last_name\nFROM Students\nORDER BY date_first_registered ASC\nLIMIT 1;"
+    },
+    "response_sha256": "b5b6f842710fedeb1a3f55725490ff3ca8c01561af621b54d45323de15a8980a"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "66be71d2249a58c69b37e5f26554f8e359d8ad4672bf13ccc69ee07aad826404",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083913,
+    "seconds": 5.012,
+    "attempts": 1,
+    "input_tokens": 658,
+    "output_tokens": 92,
+    "reasoning_tokens": 55,
+    "output": {
+      "sql": "SELECT first_name, middle_name, last_name\nFROM Students\nORDER BY date_first_registered ASC\nLIMIT 1;"
+    },
+    "response_sha256": "27f0098aa54c60102c39fd77d31a4b2c96ab843675ea504fa07f7d229a1a98cc"
+  }
+]

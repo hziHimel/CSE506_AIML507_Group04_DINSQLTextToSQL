@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "97c216a80a105decde4f18917bba3c58e5f23e41195a7722ede318163f0a504e",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083919,
+    "seconds": 4.163,
+    "attempts": 1,
+    "input_tokens": 281,
+    "output_tokens": 97,
+    "reasoning_tokens": 52,
+    "output": {
+      "columns": [
+        "people.Name",
+        "people.People_ID",
+        "poker_player.People_ID"
+      ],
+      "joins": [
+        "people.People_ID = poker_player.People_ID"
+      ],
+      "values": []
+    },
+    "response_sha256": "0da80274ab530fb6396d7d94cd0d7259ff5b677eba0952e7e58fd8ed136bf420"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "30e074298cd9162bace665104ee4c6ee3329583cb6a31cf5523f5f872c36b5f3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083924,
+    "seconds": 5.047,
+    "attempts": 1,
+    "input_tokens": 364,
+    "output_tokens": 30,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which people have a matching People_ID in poker_player?"
+    },
+    "response_sha256": "cacd15136036aeb72e22f0f5df54b3f684f802fcc5f37b9c09aedad4e14dc159"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "ec61d55153f66211e048fd54bc39997b84b5b2a849d999b08ae6c6a72999234f",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083930,
+    "seconds": 6.392,
+    "attempts": 1,
+    "input_tokens": 335,
+    "output_tokens": 60,
+    "reasoning_tokens": 21,
+    "output": {
+      "sql": "SELECT Name FROM people WHERE NOT EXISTS (SELECT 1 FROM poker_player WHERE poker_player.People_ID = people.People_ID)"
+    },
+    "response_sha256": "1505ce828f37dfd29e2191f008f851d67030606c3b150dd2367831133ad6c252"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "ef743be5ef4a5365e73e0a1a2c482ae4513b0620cabcb0a50c10076c8f307378",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083936,
+    "seconds": 5.398,
+    "attempts": 1,
+    "input_tokens": 288,
+    "output_tokens": 71,
+    "reasoning_tokens": 32,
+    "output": {
+      "sql": "SELECT Name FROM people WHERE NOT EXISTS (SELECT 1 FROM poker_player WHERE poker_player.People_ID = people.People_ID);"
+    },
+    "response_sha256": "c4b1f13c95662a75576133d519a6597603efadb06194884bd4f1a4e5a106fb6e"
+  }
+]

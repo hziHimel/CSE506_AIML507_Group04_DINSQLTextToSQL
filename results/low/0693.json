@@ -1,0 +1,72 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "70e3b79606a3b6c3b5320c2e560cbd08daac6d0c567417c22b7b3f3ddff4b737",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083941,
+    "seconds": 5.572,
+    "attempts": 1,
+    "input_tokens": 294,
+    "output_tokens": 60,
+    "reasoning_tokens": 33,
+    "output": {
+      "columns": [
+        "VOTES.state",
+        "VOTES.created"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "ff36f9f2f00409a807e335f49fb29f600e26f504f071208b48b7430471b99347"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "9480ada88150e9c78c3ec2b15aa3d32e6df02d0a661015c5c18f37ba7e0e36dd",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083948,
+    "seconds": 6.359,
+    "attempts": 1,
+    "input_tokens": 358,
+    "output_tokens": 50,
+    "reasoning_tokens": 29,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "3d68a7198b243d366598cdaacb8c68dfef5839fc3942b637fdf02203b8e982f0"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "447333559f20c8b5f5da5a92e6b36ab6b2dad7a2e3b06df080f29b85aca57cd1",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083953,
+    "seconds": 5.445,
+    "attempts": 1,
+    "input_tokens": 281,
+    "output_tokens": 56,
+    "reasoning_tokens": 35,
+    "output": {
+      "sql": "SELECT DISTINCT state, created FROM VOTES"
+    },
+    "response_sha256": "6d7017725d93b22be1d077e54528613902a9fb01194a2bd384449452ebeece97"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "f49e481b6cdf87078bfb7434f2641c90b43d659b4689526df4d9f2f648c721d8",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083959,
+    "seconds": 5.649,
+    "attempts": 1,
+    "input_tokens": 284,
+    "output_tokens": 72,
+    "reasoning_tokens": 50,
+    "output": {
+      "sql": "SELECT DISTINCT state, created FROM VOTES;"
+    },
+    "response_sha256": "2030fe43812a884dc7a68adeba850d8994f2f04e9a2c69736b5a23b2a8c01f87"
+  }
+]

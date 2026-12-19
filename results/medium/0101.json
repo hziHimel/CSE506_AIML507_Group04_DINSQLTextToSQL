@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "0b5a5500f1aa725d2b928b7ae6c3bda7a01093296598c4f17d3687f879720e4a",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083811,
+    "seconds": 6.219,
+    "attempts": 1,
+    "input_tokens": 369,
+    "output_tokens": 122,
+    "reasoning_tokens": 86,
+    "output": {
+      "columns": [
+        "car_names.Make",
+        "cars_data.Year"
+      ],
+      "joins": [
+        "cars_data.Id = car_names.MakeId"
+      ],
+      "values": []
+    },
+    "response_sha256": "e3b31db4ab34b38078f1401d12fdf499af701176da087d5c1ea6b105446845a9"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "3ed0d832a7803fa3d79ab905a91827f6c6fd79dd561a35f5d8891f1eff058dcb",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083816,
+    "seconds": 5.054,
+    "attempts": 1,
+    "input_tokens": 442,
+    "output_tokens": 104,
+    "reasoning_tokens": 76,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "What is the earliest production year?"
+    },
+    "response_sha256": "2086dc74c4595d44a2b322c09ad6c857f72cddfca0e657a0458ab53f7499ef03"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "2f5f482898b7a9f29e2cad93bd388e1d009843089dd5ed9f381b49155880a76a",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083821,
+    "seconds": 4.936,
+    "attempts": 1,
+    "input_tokens": 409,
+    "output_tokens": 126,
+    "reasoning_tokens": 75,
+    "output": {
+      "sql": "SELECT car_names.Make, cars_data.Year FROM car_names JOIN cars_data ON cars_data.Id = car_names.MakeId WHERE cars_data.Year = (SELECT MIN(Year) FROM cars_data)"
+    },
+    "response_sha256": "1cd4706a30a49d4f7ff79e464ab923ecd913a8d0aa31e4e779daf1c4dc6fa4d3"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "30ea37d96e5f5a36324df245786841654a33b5edfdee2e9db24c063dc2a3b86a",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083826,
+    "seconds": 5.342,
+    "attempts": 1,
+    "input_tokens": 388,
+    "output_tokens": 123,
+    "reasoning_tokens": 72,
+    "output": {
+      "sql": "SELECT car_names.Make, cars_data.Year FROM car_names JOIN cars_data ON cars_data.Id = car_names.MakeId WHERE cars_data.Year = (SELECT MIN(Year) FROM cars_data)"
+    },
+    "response_sha256": "ffc08a8b6383f3fab56bc24cdfd52584279cfdf2d2a52922dbc0d6ba223efdd7"
+  }
+]

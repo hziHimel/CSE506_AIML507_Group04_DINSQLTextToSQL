@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "b289781bae1f70e56837c091484f09c38f37fe366d8bba98ed7cbc58e28d2622",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083964,
+    "seconds": 6.661,
+    "attempts": 1,
+    "input_tokens": 317,
+    "output_tokens": 251,
+    "reasoning_tokens": 204,
+    "output": {
+      "columns": [
+        "countrylanguage.Language",
+        "countrylanguage.CountryCode",
+        "country.Code",
+        "country.GovernmentForm"
+      ],
+      "joins": [
+        "countrylanguage.CountryCode = country.Code"
+      ],
+      "values": [
+        "Republic"
+      ]
+    },
+    "response_sha256": "d8929d8a2c3ae71d9998ae7c63afcca2d77354bf4a54d56a68ae3dee54491b66"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "c49af7f5cafc8415cb62f0c931ce2d786ed59005047c21e6e54deb7535dbc60c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083970,
+    "seconds": 4.654,
+    "attempts": 1,
+    "input_tokens": 403,
+    "output_tokens": 148,
+    "reasoning_tokens": 125,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "a07aafd6822a7e79dc67753d3d9edacf6c73d5777145142df6f7631ae87382c7"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "2d1b93d2279b28fca161f3c074534bd6b22cc6a89c7e5e27c6ed2ced2ca7787b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083975,
+    "seconds": 5.834,
+    "attempts": 1,
+    "input_tokens": 355,
+    "output_tokens": 203,
+    "reasoning_tokens": 137,
+    "output": {
+      "sql": "SELECT cl.Language\nFROM countrylanguage AS cl\nJOIN country AS c ON cl.CountryCode = c.Code\nWHERE c.GovernmentForm LIKE '%Republic%'\nGROUP BY cl.Language\nHAVING COUNT(DISTINCT cl.CountryCode) = 1;"
+    },
+    "response_sha256": "8bc186ea664fc07cc14412afad15f3cc6ef7cd9780312140c1847a9a0d6fb2bc"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "97dba136c8d1e70e6b2811505c51e3b4714fffa135947359db960de39d3a5e26",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083981,
+    "seconds": 5.42,
+    "attempts": 1,
+    "input_tokens": 349,
+    "output_tokens": 170,
+    "reasoning_tokens": 104,
+    "output": {
+      "sql": "SELECT cl.Language\nFROM countrylanguage AS cl\nJOIN country AS c ON cl.CountryCode = c.Code\nWHERE c.GovernmentForm LIKE '%Republic%'\nGROUP BY cl.Language\nHAVING COUNT(DISTINCT cl.CountryCode) = 1;"
+    },
+    "response_sha256": "c0933c6f226f84c1b544e79ae3153dfd876a785bde2b1a5e6880125ad1b07b7f"
+  }
+]

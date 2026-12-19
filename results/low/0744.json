@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "1009931e6878cd7369416b1ca186d7caf44b4acc0287e58599f0ae8cac97a968",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083964,
+    "seconds": 5.426,
+    "attempts": 1,
+    "input_tokens": 314,
+    "output_tokens": 88,
+    "reasoning_tokens": 56,
+    "output": {
+      "columns": [
+        "countrylanguage.CountryCode",
+        "countrylanguage.Language"
+      ],
+      "joins": [],
+      "values": [
+        "English",
+        "Dutch"
+      ]
+    },
+    "response_sha256": "17ba00b8ba156be09e18f1c68ee828fdd5a858127f26b808063858315753b924"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "e1b1db075dee9b238f24311da930a7fe42b3b13c2664aa4624d9baf999606d37",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083970,
+    "seconds": 5.529,
+    "attempts": 1,
+    "input_tokens": 384,
+    "output_tokens": 79,
+    "reasoning_tokens": 56,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "7f9bb17712f9480d659ab3b0f00a56555e541e307aa343c02471fd30b7b375d5"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "c927b8559a6e5a6101ba47ce58dc7339532dcffc51adfc1dba3d8fe7e8f965d3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083975,
+    "seconds": 6.566,
+    "attempts": 1,
+    "input_tokens": 336,
+    "output_tokens": 120,
+    "reasoning_tokens": 66,
+    "output": {
+      "sql": "SELECT COUNT(DISTINCT e.CountryCode) FROM countrylanguage AS e JOIN countrylanguage AS d ON d.CountryCode = e.CountryCode WHERE e.Language = 'English' AND d.Language = 'Dutch';"
+    },
+    "response_sha256": "41f8523df50e52654c84ee0fea6679a2e7e2ab77d23e162fc4d2e8b3ef3e7ab3"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "511fc0773fba9b08ba0321b32b7aeac430280f271bbdd837a46cc3ff96c86d7d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083981,
+    "seconds": 5.23,
+    "attempts": 1,
+    "input_tokens": 336,
+    "output_tokens": 185,
+    "reasoning_tokens": 131,
+    "output": {
+      "sql": "SELECT COUNT(DISTINCT e.CountryCode) FROM countrylanguage AS e JOIN countrylanguage AS d ON d.CountryCode = e.CountryCode WHERE e.Language = 'English' AND d.Language = 'Dutch';"
+    },
+    "response_sha256": "2a352f7e5ec30da37b5c02e2788e229e223ccd530ee34e67148c3f3649d9575e"
+  }
+]

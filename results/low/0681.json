@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "4b86af5e532ec5bae38ca4b46a91876c0074d0688832a2ae5d5f90f8640bfd10",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083919,
+    "seconds": 4.877,
+    "attempts": 1,
+    "input_tokens": 280,
+    "output_tokens": 67,
+    "reasoning_tokens": 38,
+    "output": {
+      "columns": [
+        "people.Name",
+        "people.Nationality"
+      ],
+      "joins": [],
+      "values": [
+        "Russia"
+      ]
+    },
+    "response_sha256": "f12ea38bf5e16aa3b3d4e19c06af46d7cb2d0696c4cd32cf91a04b4fb3ccb091"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "72b3925ee4c0cb56d1f69c08a27fba2ce2b00232f98ac7fbe89969fb64ca75d6",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083924,
+    "seconds": 5.052,
+    "attempts": 1,
+    "input_tokens": 346,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "0a112d773702cc5ec3eab9582beb1cddf50d36f0f0ba652ef72452c1624b480d"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "0e5593a29e40985ba466911310f61872e28f816044529950f046c36b99df2d0a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083930,
+    "seconds": 6.698,
+    "attempts": 1,
+    "input_tokens": 298,
+    "output_tokens": 103,
+    "reasoning_tokens": 79,
+    "output": {
+      "sql": "SELECT Name FROM people WHERE Nationality <> 'Russia';"
+    },
+    "response_sha256": "84f26aee2779e702825283acd98134845506aecfa0a430952b14e70fad9c8257"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "d765b581bae73506e39935b2d7a4d5a77c2ef0725f08c18ce8be6da5266630f5",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083936,
+    "seconds": 5.128,
+    "attempts": 1,
+    "input_tokens": 272,
+    "output_tokens": 62,
+    "reasoning_tokens": 38,
+    "output": {
+      "sql": "SELECT Name FROM people WHERE Nationality <> 'Russia';"
+    },
+    "response_sha256": "a7171f7f93ffe940548455af66de3458ed157e1dd305dce0c56905c57fba139c"
+  }
+]

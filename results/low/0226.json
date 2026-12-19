@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "da94d2914f2afc0d7351a45915b14c5512b5a12f0ccaff7ebd114a21e57044d5",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083832,
+    "seconds": 5.364,
+    "attempts": 1,
+    "input_tokens": 295,
+    "output_tokens": 58,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "airports.AirportCode",
+        "flights.SourceAirport",
+        "flights.DestAirport"
+      ],
+      "joins": [
+        "flights.SourceAirport = airports.AirportCode",
+        "flights.DestAirport = airports.AirportCode"
+      ],
+      "values": []
+    },
+    "response_sha256": "40c71f02c32aafd57662166990f40d22e70957b46a1200eafb968639cbf54dd6"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "4f14831e6360df6d7ed86a471683f24f964ed5e84aa73d5379bcb11093a97c8d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083837,
+    "seconds": 5.175,
+    "attempts": 1,
+    "input_tokens": 394,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "4efd61c3eed0c8a690dadec05664049ec29a59147b18757cce20bd2fd40e7a44"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "a5924a0be6a8fc9ed023a82bebd99ac6d5d87b5ede1b4f8d142f9c8de3d285a9",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083842,
+    "seconds": 6.688,
+    "attempts": 1,
+    "input_tokens": 347,
+    "output_tokens": 201,
+    "reasoning_tokens": 143,
+    "output": {
+      "sql": "WITH airport_flights AS (SELECT SourceAirport AS AirportCode FROM flights UNION ALL SELECT DestAirport AS AirportCode FROM flights) SELECT AirportCode FROM airport_flights GROUP BY AirportCode ORDER BY COUNT(*) DESC LIMIT 1;"
+    },
+    "response_sha256": "2768864be8b6843f807bdd94a56aa3e4e41ffc7bc3423412b59be0327a88a4b6"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "943f7e61e7396191617e5335b74749476c78096bd41e372412846098c43a6ad8",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083848,
+    "seconds": 5.114,
+    "attempts": 1,
+    "input_tokens": 321,
+    "output_tokens": 159,
+    "reasoning_tokens": 101,
+    "output": {
+      "sql": "WITH airport_flights AS (SELECT SourceAirport AS AirportCode FROM flights UNION ALL SELECT DestAirport AS AirportCode FROM flights) SELECT AirportCode FROM airport_flights GROUP BY AirportCode ORDER BY COUNT(*) DESC LIMIT 1;"
+    },
+    "response_sha256": "e4b2f5d043c62d5206667e7bcfb395faf3c0c57f018eb76fc495028275e5f340"
+  }
+]

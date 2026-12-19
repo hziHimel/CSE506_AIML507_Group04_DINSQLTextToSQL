@@ -1,0 +1,81 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "9833be13484f635f04c78e3d6306d56505b14e2f308687e6e6ca178a8f09b609",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083898,
+    "seconds": 8.178,
+    "attempts": 1,
+    "input_tokens": 649,
+    "output_tokens": 323,
+    "reasoning_tokens": 200,
+    "output": {
+      "columns": [
+        "Courses.course_id",
+        "Courses.course_name",
+        "Student_Enrolment_Courses.course_id",
+        "Student_Enrolment_Courses.student_enrolment_id",
+        "Student_Enrolment.student_enrolment_id",
+        "Student_Enrolment.student_id",
+        "Students.student_id"
+      ],
+      "joins": [
+        "Courses.course_id = Student_Enrolment_Courses.course_id",
+        "Student_Enrolment_Courses.student_enrolment_id = Student_Enrolment.student_enrolment_id",
+        "Student_Enrolment.student_id = Students.student_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "9bee38bc92af5cdb8a554193eb88b4a14de14c01603482099257d9e37c7452ce"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "b5f43ded55c956df368fe1468d7de813c466a30eddf455aa27acb3b764ddd613",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083903,
+    "seconds": 3.493,
+    "attempts": 1,
+    "input_tokens": 816,
+    "output_tokens": 70,
+    "reasoning_tokens": 47,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "dfceb545767a5c4bc5849d371b86509c5bfb72d27230f3bf5ed1635f691b1860"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "30697379ce52aa57d953809b9385ef699e464b82a81184063893a88f1a4a479e",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083909,
+    "seconds": 6.204,
+    "attempts": 1,
+    "input_tokens": 769,
+    "output_tokens": 306,
+    "reasoning_tokens": 213,
+    "output": {
+      "sql": "SELECT c.course_name\nFROM Courses AS c\nWHERE EXISTS (\n  SELECT 1\n  FROM Student_Enrolment_Courses AS sec\n  JOIN Student_Enrolment AS se ON se.student_enrolment_id = sec.student_enrolment_id\n  JOIN Students AS s ON s.student_id = se.student_id\n  WHERE sec.course_id = c.course_id\n);"
+    },
+    "response_sha256": "833bb69a7549c4b75e3165749f224f00d020344a25f369e337d4f0aea88565dc"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "67474a37c10615e4706e9ecccb0758cdac920e8683e227b4ba42cffe16462dd1",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083913,
+    "seconds": 4.127,
+    "attempts": 1,
+    "input_tokens": 709,
+    "output_tokens": 158,
+    "reasoning_tokens": 65,
+    "output": {
+      "sql": "SELECT c.course_name\nFROM Courses AS c\nWHERE EXISTS (\n  SELECT 1\n  FROM Student_Enrolment_Courses AS sec\n  JOIN Student_Enrolment AS se ON se.student_enrolment_id = sec.student_enrolment_id\n  JOIN Students AS s ON s.student_id = se.student_id\n  WHERE sec.course_id = c.course_id\n);"
+    },
+    "response_sha256": "c35a45af0514f3fd8c32ab0f67e837f574bf97b6648fe924dde84ca8940afd25"
+  }
+]

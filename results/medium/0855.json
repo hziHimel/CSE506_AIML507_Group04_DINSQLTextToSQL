@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "fc59cad7775c080ab4c283aae202b999130b587c0f68ed86d71d0457b13a0ff9",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083986,
+    "seconds": 5.408,
+    "attempts": 1,
+    "input_tokens": 345,
+    "output_tokens": 96,
+    "reasoning_tokens": 50,
+    "output": {
+      "columns": [
+        "orchestra.Orchestra",
+        "orchestra.Orchestra_ID",
+        "performance.Orchestra_ID"
+      ],
+      "joins": [
+        "orchestra.Orchestra_ID = performance.Orchestra_ID"
+      ],
+      "values": []
+    },
+    "response_sha256": "bb3b585a6299353f5474962baa1f843fbc2827c45fba0d11fd0fe196ae9b0cb9"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "9f4194dd0cf636d92e13e00fcb6a075d06c16fc106d91f755acb2aabe00facde",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083991,
+    "seconds": 4.79,
+    "attempts": 1,
+    "input_tokens": 429,
+    "output_tokens": 75,
+    "reasoning_tokens": 48,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which orchestras have performances?"
+    },
+    "response_sha256": "2ecb81d5e0f8e56044d785b9ca8f017066bd9f5fd30c5815b79b82226591ccaf"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "9ec5403aa4fb315b6709926e6c0024ff301a35299d7901397b55e45dcc4809fc",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083997,
+    "seconds": 5.576,
+    "attempts": 1,
+    "input_tokens": 395,
+    "output_tokens": 82,
+    "reasoning_tokens": 45,
+    "output": {
+      "sql": "SELECT Orchestra FROM orchestra WHERE NOT EXISTS (SELECT 1 FROM performance WHERE performance.Orchestra_ID = orchestra.Orchestra_ID)"
+    },
+    "response_sha256": "1c0533297c2cdda35f734ab33ee936703aa63431f1b96d33559d4c2feb713f1c"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "1ecbb72adbca6bbfbffb57047c65347149906d2f32b999c202e729fcbc9b7517",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084003,
+    "seconds": 5.988,
+    "attempts": 1,
+    "input_tokens": 350,
+    "output_tokens": 65,
+    "reasoning_tokens": 28,
+    "output": {
+      "sql": "SELECT Orchestra FROM orchestra WHERE NOT EXISTS (SELECT 1 FROM performance WHERE performance.Orchestra_ID = orchestra.Orchestra_ID);"
+    },
+    "response_sha256": "b5139a735192dfad7321abffc55490bedec6cca61ceae87d5bf0429346f51693"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "9d67a8c4326779e3d7d04e8726984c92bf6c707a2b95ed01457c6e2259461fdf",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084033,
+    "seconds": 5.574,
+    "attempts": 1,
+    "input_tokens": 495,
+    "output_tokens": 99,
+    "reasoning_tokens": 70,
+    "output": {
+      "columns": [
+        "Charges.charge_type",
+        "Charges.charge_amount"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "6a61f3a9fffcf0690db9c76334dd2e97df82c016664a74640445a9324d285cd1"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "c3b0ab5b6dcc6a467f740abea61d8c919624b132cf182e5461a83add6b6aa378",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084038,
+    "seconds": 5.383,
+    "attempts": 1,
+    "input_tokens": 561,
+    "output_tokens": 57,
+    "reasoning_tokens": 36,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "0adb5109797bfc9b111d9be7a5754e429562806264ef144c11fcbc4c38e5fdea"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "76e9dc7120bad522f13005d178beb40bc971256911fa095a6e6694a7418d25ff",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084044,
+    "seconds": 6.289,
+    "attempts": 1,
+    "input_tokens": 484,
+    "output_tokens": 107,
+    "reasoning_tokens": 78,
+    "output": {
+      "sql": "SELECT charge_type, charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1"
+    },
+    "response_sha256": "4d63167175212b561a50bbd1a5690204156a22148ea33cae00521bd739b77368"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "674c1f7e77aa28f36544216a08fbfe71f012822e9d4231b61bb4689360be96a7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084051,
+    "seconds": 6.01,
+    "attempts": 1,
+    "input_tokens": 493,
+    "output_tokens": 121,
+    "reasoning_tokens": 95,
+    "output": {
+      "sql": "SELECT charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1"
+    },
+    "response_sha256": "f10344ad2df5d30818a122e1fdb758b9ab4ac2c46f76bec4c0717e7c41a16577"
+  }
+]

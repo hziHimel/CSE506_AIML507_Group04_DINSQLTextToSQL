@@ -1,0 +1,211 @@
+{
+  "model": "gpt-6-luna",
+  "sqlite": "3.53.1",
+  "databases": 19,
+  "groups": {
+    "EASY": {
+      "low": {
+        "ex": 25,
+        "em": 15,
+        "draft_ex": 25,
+        "changed": 3,
+        "input_tokens": 51538,
+        "output_tokens": 6454,
+        "reasoning_tokens": 3109,
+        "attempts": 132,
+        "n": 33,
+        "ex_percent": 75.8,
+        "em_percent": 45.5,
+        "gained": 1,
+        "lost": 1,
+        "both_empty": 0,
+        "outcomes": {
+          "match": 25,
+          "column count": 2,
+          "values or column order": 5,
+          "row count": 1
+        }
+      },
+      "medium": {
+        "ex": 26,
+        "em": 16,
+        "draft_ex": 23,
+        "changed": 5,
+        "input_tokens": 51599,
+        "output_tokens": 8881,
+        "reasoning_tokens": 5377,
+        "attempts": 132,
+        "n": 33,
+        "ex_percent": 78.8,
+        "em_percent": 48.5,
+        "gained": 4,
+        "lost": 1,
+        "both_empty": 0,
+        "outcomes": {
+          "match": 26,
+          "column count": 2,
+          "row count": 1,
+          "values or column order": 4
+        }
+      },
+      "paired": {
+        "both": 25,
+        "low_only": 0,
+        "medium_only": 1,
+        "neither": 7
+      }
+    },
+    "NON-NESTED": {
+      "low": {
+        "ex": 22,
+        "em": 5,
+        "draft_ex": 20,
+        "changed": 4,
+        "input_tokens": 51496,
+        "output_tokens": 12959,
+        "reasoning_tokens": 7516,
+        "attempts": 132,
+        "n": 33,
+        "ex_percent": 66.7,
+        "em_percent": 15.2,
+        "gained": 2,
+        "lost": 0,
+        "both_empty": 1,
+        "outcomes": {
+          "match": 22,
+          "row count": 6,
+          "values or column order": 5
+        }
+      },
+      "medium": {
+        "ex": 22,
+        "em": 5,
+        "draft_ex": 21,
+        "changed": 4,
+        "input_tokens": 51865,
+        "output_tokens": 16497,
+        "reasoning_tokens": 10749,
+        "attempts": 132,
+        "n": 33,
+        "ex_percent": 66.7,
+        "em_percent": 15.2,
+        "gained": 1,
+        "lost": 0,
+        "both_empty": 1,
+        "outcomes": {
+          "match": 22,
+          "values or column order": 5,
+          "row count": 6
+        }
+      },
+      "paired": {
+        "both": 21,
+        "low_only": 1,
+        "medium_only": 1,
+        "neither": 10
+      }
+    },
+    "NESTED": {
+      "low": {
+        "ex": 26,
+        "em": 5,
+        "draft_ex": 27,
+        "changed": 4,
+        "input_tokens": 55169,
+        "output_tokens": 15719,
+        "reasoning_tokens": 9079,
+        "attempts": 136,
+        "n": 34,
+        "ex_percent": 76.5,
+        "em_percent": 14.7,
+        "gained": 0,
+        "lost": 1,
+        "both_empty": 1,
+        "outcomes": {
+          "match": 26,
+          "column count": 2,
+          "row count": 6
+        }
+      },
+      "medium": {
+        "ex": 26,
+        "em": 5,
+        "draft_ex": 26,
+        "changed": 2,
+        "input_tokens": 55037,
+        "output_tokens": 20766,
+        "reasoning_tokens": 14089,
+        "attempts": 136,
+        "n": 34,
+        "ex_percent": 76.5,
+        "em_percent": 14.7,
+        "gained": 0,
+        "lost": 0,
+        "both_empty": 1,
+        "outcomes": {
+          "match": 26,
+          "column count": 2,
+          "row count": 6
+        }
+      },
+      "paired": {
+        "both": 25,
+        "low_only": 1,
+        "medium_only": 1,
+        "neither": 7
+      }
+    },
+    "Overall": {
+      "low": {
+        "ex": 73,
+        "em": 25,
+        "draft_ex": 72,
+        "changed": 11,
+        "input_tokens": 158203,
+        "output_tokens": 35132,
+        "reasoning_tokens": 19704,
+        "attempts": 400,
+        "n": 100,
+        "ex_percent": 73.0,
+        "em_percent": 25.0,
+        "gained": 3,
+        "lost": 2,
+        "both_empty": 2,
+        "outcomes": {
+          "match": 73,
+          "column count": 4,
+          "row count": 13,
+          "values or column order": 10
+        }
+      },
+      "medium": {
+        "ex": 74,
+        "em": 26,
+        "draft_ex": 70,
+        "changed": 11,
+        "input_tokens": 158501,
+        "output_tokens": 46144,
+        "reasoning_tokens": 30215,
+        "attempts": 400,
+        "n": 100,
+        "ex_percent": 74.0,
+        "em_percent": 26.0,
+        "gained": 5,
+        "lost": 1,
+        "both_empty": 2,
+        "outcomes": {
+          "match": 74,
+          "column count": 4,
+          "values or column order": 9,
+          "row count": 13
+        }
+      },
+      "paired": {
+        "both": 71,
+        "low_only": 2,
+        "medium_only": 3,
+        "neither": 24
+      }
+    }
+  }
+}

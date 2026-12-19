@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "51bb1bb8456f360caa8595982bd35b5d7ac1c4686aff0088af91522ef97943b6",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083785,
+    "seconds": 7.621,
+    "attempts": 1,
+    "input_tokens": 350,
+    "output_tokens": 88,
+    "reasoning_tokens": 37,
+    "output": {
+      "columns": [
+        "stadium.Name",
+        "stadium.Stadium_ID",
+        "concert.Stadium_ID",
+        "concert.Year"
+      ],
+      "joins": [
+        "stadium.Stadium_ID = concert.Stadium_ID"
+      ],
+      "values": [
+        "2014"
+      ]
+    },
+    "response_sha256": "8171b037ed5c83b0541152b424a45345116478e55ba447b0b702298026fc129b"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "e649357c761d1d51d8b417741daf69bbe65f96518ddb50c2781c9040c0a9e555",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083792,
+    "seconds": 7.15,
+    "attempts": 1,
+    "input_tokens": 440,
+    "output_tokens": 87,
+    "reasoning_tokens": 64,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "65b07bf53d000078f226889c9a3802737c1cb4dae2ea29b554342c53615c6f9e"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "4e0fc7469660da2efaa79ce6cb5c33a3fe1fa2097a645edd1c9f4b1ad423da0c",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083799,
+    "seconds": 7.076,
+    "attempts": 1,
+    "input_tokens": 392,
+    "output_tokens": 144,
+    "reasoning_tokens": 84,
+    "output": {
+      "sql": "SELECT s.Name\nFROM stadium AS s\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM concert AS c\n    WHERE c.Stadium_ID = s.Stadium_ID\n      AND c.Year = 2014\n);"
+    },
+    "response_sha256": "54a2a38fbfcad603fe5c9926a3ee38dc168a34c4b31ef0cecbf4a15865f5a873"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "eeb3c9155fc50a65129fb9727289e84ca0720ed68cf7aca266b5320cc18a7480",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083805,
+    "seconds": 5.591,
+    "attempts": 1,
+    "input_tokens": 377,
+    "output_tokens": 58,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT s.Name\nFROM stadium AS s\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM concert AS c\n    WHERE c.Stadium_ID = s.Stadium_ID\n      AND c.Year = 2014\n);"
+    },
+    "response_sha256": "41d0ed569d87dced43d7f1ea194a71f2daa461c32a7d3025667a385e7bff12e8"
+  }
+]

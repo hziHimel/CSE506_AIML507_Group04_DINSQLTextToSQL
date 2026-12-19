@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "a39e642badfedc49e88a7317ba22e23f43715144bd24df1a0e733cc6f906bef4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083854,
+    "seconds": 5.878,
+    "attempts": 1,
+    "input_tokens": 349,
+    "output_tokens": 76,
+    "reasoning_tokens": 36,
+    "output": {
+      "columns": [
+        "Templates.Template_ID",
+        "Templates.Template_Type_Code",
+        "Documents.Template_ID"
+      ],
+      "joins": [
+        "Templates.Template_ID = Documents.Template_ID"
+      ],
+      "values": []
+    },
+    "response_sha256": "c617e197db1a320279e3699a7b1e70f6d7f652c0458debaadcf2fd8e97a5fd46"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "33deac35db2ddf94c7ae3c21d28100f47436edf721eb128f822c6e0eab225b7c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083860,
+    "seconds": 6.272,
+    "attempts": 1,
+    "input_tokens": 427,
+    "output_tokens": 119,
+    "reasoning_tokens": 96,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "71269e080545fb95421dd8e65badc07c972c7bbafb10f71412f395c4518773ca"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "2271a4836772da5f212c01320727ea869322e74058493b1d218572423ca6cb07",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083865,
+    "seconds": 5.848,
+    "attempts": 1,
+    "input_tokens": 380,
+    "output_tokens": 166,
+    "reasoning_tokens": 104,
+    "output": {
+      "sql": "SELECT t.Template_ID, t.Template_Type_Code\nFROM Templates AS t\nJOIN Documents AS d ON d.Template_ID = t.Template_ID\nGROUP BY t.Template_ID, t.Template_Type_Code\nORDER BY COUNT(*) DESC\nLIMIT 1;"
+    },
+    "response_sha256": "2b2db3b43cdbc90568baccc4fdc739920855ca01aefee453de3173ff819dcebe"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "1992a12a16d5f85a5cc0edc32140ae1f47674385036133ecd8a9570038c28fb3",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083871,
+    "seconds": 4.979,
+    "attempts": 1,
+    "input_tokens": 379,
+    "output_tokens": 139,
+    "reasoning_tokens": 77,
+    "output": {
+      "sql": "SELECT t.Template_ID, t.Template_Type_Code\nFROM Templates AS t\nJOIN Documents AS d ON d.Template_ID = t.Template_ID\nGROUP BY t.Template_ID, t.Template_Type_Code\nORDER BY COUNT(*) DESC\nLIMIT 1;"
+    },
+    "response_sha256": "1a2c1fbeb5b6e0d2657443223a6d2b34c46e567223b908b8b1cfb877d6c88158"
+  }
+]

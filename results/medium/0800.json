@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "0bee0bb91e6cf976c5e5044815611f426ba5cd8c1106aafdc2258250b2183890",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083964,
+    "seconds": 4.613,
+    "attempts": 1,
+    "input_tokens": 321,
+    "output_tokens": 81,
+    "reasoning_tokens": 53,
+    "output": {
+      "columns": [
+        "country.Name",
+        "country.SurfaceArea"
+      ],
+      "joins": [],
+      "values": [
+        "5"
+      ]
+    },
+    "response_sha256": "1bce395a93bc3a252405b1aca522fffab76521b840467cf8c5557663973736ce"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "bddc350a445b7921b9f5e32e1ce3e2dc6f7c2194b1165a0f0b5cbe2ef6144f8b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083970,
+    "seconds": 5.001,
+    "attempts": 1,
+    "input_tokens": 386,
+    "output_tokens": 47,
+    "reasoning_tokens": 24,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "3e800377cbe0cbad8ebe616abd4a57634aa6cd7bb29e5aac6a49005cf3249d5f"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "c845982d5231d25bd608b652b72ea3880a03a3c3b8015c76a1fd2879ab329f6f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083975,
+    "seconds": 5.82,
+    "attempts": 1,
+    "input_tokens": 338,
+    "output_tokens": 61,
+    "reasoning_tokens": 32,
+    "output": {
+      "sql": "SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;"
+    },
+    "response_sha256": "d913eaca566a70ab45a1740cc83ff7042a73c0e29165c38012f413887dcd6f5a"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "282e158ca523f5de3fc6faef43a80fc2a5ea40203f5eab742f2421ce8878069f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083981,
+    "seconds": 5.747,
+    "attempts": 1,
+    "input_tokens": 318,
+    "output_tokens": 83,
+    "reasoning_tokens": 54,
+    "output": {
+      "sql": "SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;"
+    },
+    "response_sha256": "8ed3d40f1eadffff31a824c582dca3f85521e69dbdd777a56f3c4831d45c50ff"
+  }
+]

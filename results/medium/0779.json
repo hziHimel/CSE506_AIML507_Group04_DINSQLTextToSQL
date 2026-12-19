@@ -1,0 +1,77 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "6b9d6cdc3d4b03b95221a3c61f23f1a56db56de170b85a8eb2087219ae6b6d2c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083964,
+    "seconds": 5.523,
+    "attempts": 1,
+    "input_tokens": 317,
+    "output_tokens": 137,
+    "reasoning_tokens": 96,
+    "output": {
+      "columns": [
+        "country.Code",
+        "countrylanguage.CountryCode",
+        "countrylanguage.Language"
+      ],
+      "joins": [
+        "country.Code = countrylanguage.CountryCode"
+      ],
+      "values": [
+        "English"
+      ]
+    },
+    "response_sha256": "85469e51a7f5b6540be1e8b203b5dbb78e4196784961862a373682f54bc24007"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "f29308faa11b6539189d5b2181e4df13b7b0bd7433f3a7a5946f8a18bf617315",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083970,
+    "seconds": 5.319,
+    "attempts": 1,
+    "input_tokens": 396,
+    "output_tokens": 85,
+    "reasoning_tokens": 59,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which countries speak English?"
+    },
+    "response_sha256": "64292d6e87e50c71bfd9d870acc13dfd11d79c59c17d6a0d7bec75c1f1e0ae4e"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "5fca62a8f39c33d5869e393d465c857ecc53f0e72825b39db3a5cedcb14d24bc",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083975,
+    "seconds": 5.651,
+    "attempts": 1,
+    "input_tokens": 360,
+    "output_tokens": 136,
+    "reasoning_tokens": 93,
+    "output": {
+      "sql": "SELECT Code FROM country WHERE NOT EXISTS (SELECT 1 FROM countrylanguage WHERE countrylanguage.CountryCode = country.Code AND countrylanguage.Language = 'English')"
+    },
+    "response_sha256": "5b6fa927c255e7a4014d7f705fd15cfedcb6a6e539a0b4159dc7386400eb5419"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "176c0fdb24349414a6b1b04d892365eb6a849eb097af6bf27ed6b8449bd70221",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083981,
+    "seconds": 5.348,
+    "attempts": 1,
+    "input_tokens": 328,
+    "output_tokens": 81,
+    "reasoning_tokens": 38,
+    "output": {
+      "sql": "SELECT Code FROM country WHERE NOT EXISTS (SELECT 1 FROM countrylanguage WHERE countrylanguage.CountryCode = country.Code AND countrylanguage.Language = 'English')"
+    },
+    "response_sha256": "376857d16ec2f4071e37520f0e470329c7d95ae9b6300a9973be03e277b9350c"
+  }
+]

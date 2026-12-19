@@ -1,0 +1,81 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "ffad869a41dbf9337127732ea6263db3cbc6172ff9c9540a7dfcb7160e7280f0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083854,
+    "seconds": 5.55,
+    "attempts": 1,
+    "input_tokens": 287,
+    "output_tokens": 108,
+    "reasoning_tokens": 37,
+    "output": {
+      "columns": [
+        "teacher.Name",
+        "teacher.Teacher_ID",
+        "course_arrange.Teacher_ID",
+        "course_arrange.Course_ID",
+        "course.Course_ID",
+        "course.Course"
+      ],
+      "joins": [
+        "teacher.Teacher_ID = course_arrange.Teacher_ID",
+        "course_arrange.Course_ID = course.Course_ID"
+      ],
+      "values": [
+        "math"
+      ]
+    },
+    "response_sha256": "8fda50ab40b0afedf973b8163c12423b0c852f8bca4a7b1ac8beaf3750c96784"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "9b43b3e5eb1edcf91caffaad5eabe49ee14f3080d7a8e334b55a5e0a187b79c7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083860,
+    "seconds": 5.506,
+    "attempts": 1,
+    "input_tokens": 400,
+    "output_tokens": 50,
+    "reasoning_tokens": 27,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "3c58f47d9323735663fcec12ffa6704137b3c8a26b3074aa10a9cb0d480ece5b"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "dea97414f0bba935d5d56392390f5ab21e1ed295cdc2698b72653096f871385b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083865,
+    "seconds": 5.741,
+    "attempts": 1,
+    "input_tokens": 352,
+    "output_tokens": 97,
+    "reasoning_tokens": 40,
+    "output": {
+      "sql": "SELECT teacher.Name\nFROM teacher\nJOIN course_arrange ON teacher.Teacher_ID = course_arrange.Teacher_ID\nJOIN course ON course_arrange.Course_ID = course.Course_ID\nWHERE course.Course = 'math';"
+    },
+    "response_sha256": "1fc6b1ac19579bc4921adc738a0ef81572e1a8f2dd2560a9397254604499704d"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "3593278882e0eddccf780d9e6ddd375f0afce23c6ba931041b087a36d0ad7e56",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083871,
+    "seconds": 5.709,
+    "attempts": 1,
+    "input_tokens": 312,
+    "output_tokens": 161,
+    "reasoning_tokens": 104,
+    "output": {
+      "sql": "SELECT teacher.Name\nFROM teacher\nJOIN course_arrange ON teacher.Teacher_ID = course_arrange.Teacher_ID\nJOIN course ON course_arrange.Course_ID = course.Course_ID\nWHERE course.Course = 'math';"
+    },
+    "response_sha256": "b6e4280e5fb5ea3df8530ce3bff8c44e9f57d4c24e8c9f1ede2a0046e59fa315"
+  }
+]

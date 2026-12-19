@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "b2ca0d282d56ba27c26efa945e844db849525201dd41e79dbe798e75820006e8",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083854,
+    "seconds": 5.476,
+    "attempts": 1,
+    "input_tokens": 340,
+    "output_tokens": 28,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Templates.Template_ID",
+        "Templates.Template_Type_Code"
+      ],
+      "joins": [],
+      "values": [
+        "CV"
+      ]
+    },
+    "response_sha256": "ca432136bd42fa11b24da412fd52dfc9633ceaf0daa5ee96e83fbee7f81f6129"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "bb441131be500ea601605a41c92c4c99bace2345cb54d1a1228810eb3e9e1703",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083860,
+    "seconds": 6.174,
+    "attempts": 1,
+    "input_tokens": 407,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "53af58b590196ec7997a708fd468b9a95deadadbad44fce91754313df4f980c1"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "46b29f4abd6d50c0d954ba05e5c2e4c23dce47e6d4e2d71468874994dd651e19",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083865,
+    "seconds": 5.61,
+    "attempts": 1,
+    "input_tokens": 329,
+    "output_tokens": 51,
+    "reasoning_tokens": 25,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV'"
+    },
+    "response_sha256": "0794ffd698c8b6135ad7d995c9fa9ae270f0308689150907b09ac02ab9ffc73e"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "cc02f6418e2f6bec3b256ff02162ebeace0c84fd036c084fe8625be3717650c3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083871,
+    "seconds": 5.192,
+    "attempts": 1,
+    "input_tokens": 334,
+    "output_tokens": 24,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV';"
+    },
+    "response_sha256": "43a38f7c9bef66a7b8fd1f78b7e7ba174d1d163b2c8d727950dc389c017d83ad"
+  }
+]

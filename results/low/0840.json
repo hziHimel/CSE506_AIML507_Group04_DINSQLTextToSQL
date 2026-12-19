@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "984493049a546d982c86d360ecb6d03a5cf610abbc224b56545022413ff4a01a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083986,
+    "seconds": 5.243,
+    "attempts": 1,
+    "input_tokens": 347,
+    "output_tokens": 37,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "conductor.Name",
+        "orchestra.Orchestra"
+      ],
+      "joins": [
+        "orchestra.Conductor_ID = conductor.Conductor_ID"
+      ],
+      "values": []
+    },
+    "response_sha256": "70c935513f6b070153fc192a2c0df0befbcfdc05419a5145fbc813ff50fd1907"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "cca9b58c7a0b297d37e4a52fbc6a4057a12ee871296a350fd443c235e81487cf",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083991,
+    "seconds": 4.904,
+    "attempts": 1,
+    "input_tokens": 423,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "8f2108ce0d1ebfd694cbbef7aed39312f146e980293924a78195fd21352d0ab8"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "570a50892c2eda1be9f246bd38fdb2ae2fa081c1acad6fc516192dad47414f25",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083997,
+    "seconds": 5.97,
+    "attempts": 1,
+    "input_tokens": 376,
+    "output_tokens": 108,
+    "reasoning_tokens": 69,
+    "output": {
+      "sql": "SELECT c.Name, o.Orchestra FROM conductor AS c JOIN orchestra AS o ON o.Conductor_ID = c.Conductor_ID;"
+    },
+    "response_sha256": "821ce97019013fa0c717df59172106b73430fabc0ec29026a04dc336c5f689a5"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "c32aceba09251420769906dc91adf31ce398778b8a2c4b055a97e35f28ba36e7",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084003,
+    "seconds": 5.981,
+    "attempts": 1,
+    "input_tokens": 354,
+    "output_tokens": 89,
+    "reasoning_tokens": 50,
+    "output": {
+      "sql": "SELECT c.Name, o.Orchestra FROM conductor AS c JOIN orchestra AS o ON o.Conductor_ID = c.Conductor_ID;"
+    },
+    "response_sha256": "17efda82238659e9facbb3ae5e9cfeef4d8e026493ce427e174025ebcb66d952"
+  }
+]

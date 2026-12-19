@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "4348172223739bc197775eb931fbb22980d4d7dfc90bee01d4b00278d3710bd0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083854,
+    "seconds": 7.23,
+    "attempts": 1,
+    "input_tokens": 340,
+    "output_tokens": 236,
+    "reasoning_tokens": 176,
+    "output": {
+      "columns": [
+        "Templates.Template_ID",
+        "Templates.Template_Type_Code",
+        "Ref_Template_Types.Template_Type_Code",
+        "Ref_Template_Types.Template_Type_Description"
+      ],
+      "joins": [
+        "Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code"
+      ],
+      "values": [
+        "CV"
+      ]
+    },
+    "response_sha256": "3fcbaf025512030e746904559da359c3197fc2e12b621d57eccda4882a3e6d13"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "1152593c5ccc6058627e8134d6bb21ccd2f13f1793d6f39d64b8632d9d1dc451",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083860,
+    "seconds": 4.444,
+    "attempts": 1,
+    "input_tokens": 439,
+    "output_tokens": 45,
+    "reasoning_tokens": 24,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "5e66de419d1eee5e6b39480d9f6493d3c46ca6e2c2c3362bff95dcafed846c53"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "9f50d916948216814b3baff4bc5cb19caf3bd32bc7ecd710cdea848104057bb1",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083866,
+    "seconds": 5.668,
+    "attempts": 1,
+    "input_tokens": 361,
+    "output_tokens": 62,
+    "reasoning_tokens": 36,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV'"
+    },
+    "response_sha256": "82a7c69b57a0ec25f7b8e7142e97cf5658801635b386ca5fe3bf7859d2344618"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "d564cf129de11606984474c4612fec5b508823040017b9366c135865ed445f8f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083871,
+    "seconds": 5.042,
+    "attempts": 1,
+    "input_tokens": 334,
+    "output_tokens": 49,
+    "reasoning_tokens": 23,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV';"
+    },
+    "response_sha256": "45d6452da66486f26701317104967ecf622e828d54f7ddb8f1c969bf9281c341"
+  }
+]

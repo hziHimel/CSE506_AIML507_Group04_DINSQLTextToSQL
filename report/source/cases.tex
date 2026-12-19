@@ -1,0 +1,18 @@
+\begin{table*}[!t]
+\caption{Five Questions with Different Execution Outcomes, Identified by Their Zero-Based Spider Development Indices}
+\label{tab:cases}
+\centering
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{.22\textwidth}LLl@{}}
+\toprule
+ID & Requested result & Low effort & Medium effort & Match\\
+\midrule
+96 & Model with the least horsepower & Selected 17 rows using a minimum-value filter and an extra join & Sorted by horsepower and returned one model & Medium\\
+439 & Highest rank among losing players & Chose the largest rank number, 112 & Chose the best rank, 1 & Medium\\
+700 & Area codes shared by two candidates' voters & Used the state-to-area-code table and returned 14 codes & Extracted telephone prefixes and returned no rows & Low\\
+882 & Friend count for each student & Counted 14 students in the friendship table & Included two additional students with zero friends & Low\\
+897 & Students without friends & Checked both endpoints of each friendship and returned no rows & Checked outgoing links only and returned two names & Medium\\
+\bottomrule
+\end{tabularx}
+\end{table*}

@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "8bb60e71c5b3e03e877135fee19a0e50ca5479cfe409f967472b6a2d2f5c3dbe",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083811,
+    "seconds": 6.482,
+    "attempts": 1,
+    "input_tokens": 366,
+    "output_tokens": 198,
+    "reasoning_tokens": 139,
+    "output": {
+      "columns": [
+        "model_list.Model",
+        "car_names.Model",
+        "cars_data.Horsepower",
+        "cars_data.Id",
+        "car_names.MakeId"
+      ],
+      "joins": [
+        "cars_data.Id = car_names.MakeId",
+        "car_names.Model = model_list.Model"
+      ],
+      "values": []
+    },
+    "response_sha256": "650d12d0c34ab0fc78571f5a7887b178a7506f4adcb554e0a19bb66db1fa52a2"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "518b6f8df7f383cb69b55eacd6ae7951a25a6a39a140cfeb9e3249f465f656a3",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083816,
+    "seconds": 4.438,
+    "attempts": 1,
+    "input_tokens": 466,
+    "output_tokens": 25,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "What is the minimum horsepower?"
+    },
+    "response_sha256": "dee0208580e4d809b89d1544ab3cf8e6d697ec6072b6604039cb90dd836f215c"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "eaf76be1f521e5712734b5d5c74801616949f148f0ea562803f6b2d9e24cd2c9",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083821,
+    "seconds": 5.609,
+    "attempts": 1,
+    "input_tokens": 432,
+    "output_tokens": 153,
+    "reasoning_tokens": 92,
+    "output": {
+      "sql": "SELECT model_list.Model FROM model_list JOIN car_names ON car_names.Model = model_list.Model JOIN cars_data ON cars_data.Id = car_names.MakeId WHERE cars_data.Horsepower = (SELECT MIN(Horsepower) FROM cars_data)"
+    },
+    "response_sha256": "a94e18004dcbc1bf898544f4b3981c48ff93b5407c82d6e74d018cf24ed556cc"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "bf5c87dfe52ee10437d3f82397693469fef8728cd57062667064034994da0e24",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083826,
+    "seconds": 5.157,
+    "attempts": 1,
+    "input_tokens": 395,
+    "output_tokens": 142,
+    "reasoning_tokens": 81,
+    "output": {
+      "sql": "SELECT model_list.Model FROM model_list JOIN car_names ON car_names.Model = model_list.Model JOIN cars_data ON cars_data.Id = car_names.MakeId WHERE cars_data.Horsepower = (SELECT MIN(Horsepower) FROM cars_data);"
+    },
+    "response_sha256": "63983f2dbe80bd32336b9b3d4bf31950513598b02fb85255d8a00883c5a41157"
+  }
+]

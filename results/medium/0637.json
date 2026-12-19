@@ -1,0 +1,80 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "55417dd2f0a1e7a701d3c12fd8f8e46aef7cca8f5817845bf5f4ac4896b5bb36",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083919,
+    "seconds": 6.649,
+    "attempts": 1,
+    "input_tokens": 341,
+    "output_tokens": 220,
+    "reasoning_tokens": 164,
+    "output": {
+      "columns": [
+        "TV_Channel.series_name",
+        "TV_Channel.Country",
+        "TV_Channel.id",
+        "Cartoon.Channel",
+        "Cartoon.Directed_by"
+      ],
+      "joins": [
+        "Cartoon.Channel = TV_Channel.id"
+      ],
+      "values": [
+        "Ben Jones",
+        "Michael Chang"
+      ]
+    },
+    "response_sha256": "22b0a53f545f90034db5c49ca2c5714c8144d350b997532ea1f9ca9835c8b28a"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "ff347d05e827d6062b09665cc5570080c57b75974449490a1571f14fe9efec9b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083924,
+    "seconds": 4.798,
+    "attempts": 1,
+    "input_tokens": 438,
+    "output_tokens": 188,
+    "reasoning_tokens": 165,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "5a3f6f35920efe5d639c3001468f381e4dc16ccd3876a71800053036a4a84079"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "9f63922f891bd12b48c10dde994d8904e101c8be3b1ccc7325180ffdec792871",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083930,
+    "seconds": 6.45,
+    "attempts": 1,
+    "input_tokens": 390,
+    "output_tokens": 230,
+    "reasoning_tokens": 149,
+    "output": {
+      "sql": "SELECT tc.series_name, tc.Country\nFROM TV_Channel AS tc\nJOIN Cartoon AS c ON c.Channel = tc.id\nWHERE c.Directed_by IN ('Ben Jones', 'Michael Chang')\nGROUP BY tc.id, tc.series_name, tc.Country\nHAVING COUNT(DISTINCT c.Directed_by) = 2;"
+    },
+    "response_sha256": "5742141ebab1485dd7118ca0c703e4955af3021e38059fc1096912218c8d6cf9"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "f8c5651c3167d863dcd8078611bb069d3b506f085469d81faa251281f9e872e5",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083936,
+    "seconds": 4.861,
+    "attempts": 1,
+    "input_tokens": 388,
+    "output_tokens": 178,
+    "reasoning_tokens": 97,
+    "output": {
+      "sql": "SELECT tc.series_name, tc.Country\nFROM TV_Channel AS tc\nJOIN Cartoon AS c ON c.Channel = tc.id\nWHERE c.Directed_by IN ('Ben Jones', 'Michael Chang')\nGROUP BY tc.id, tc.series_name, tc.Country\nHAVING COUNT(DISTINCT c.Directed_by) = 2;"
+    },
+    "response_sha256": "cf25bd0a963bddcf42b223b8ae45f9598bb8662c59455d6c2a1eef771cafa832"
+  }
+]

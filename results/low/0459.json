@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "032b895d720e55b1da2e1033f82a67892d3fbaec0b780d23506c8cfea5fcde1b",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083876,
+    "seconds": 5.873,
+    "attempts": 1,
+    "input_tokens": 386,
+    "output_tokens": 44,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "players.first_name",
+        "players.country_code",
+        "rankings.tours",
+        "rankings.player_id"
+      ],
+      "joins": [
+        "rankings.player_id = players.player_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "a2fd9d4ba7eb7679693f51f09e63097dbd72a321cf03fed68bd46d10f0102619"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "6870e88b78ee50ed5614e949468d9d9a68699c49c53ef90f12a3c993aaabbdb0",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083882,
+    "seconds": 5.779,
+    "attempts": 1,
+    "input_tokens": 471,
+    "output_tokens": 114,
+    "reasoning_tokens": 91,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "0e7a50658dba5bf1b56abcfd8a7f4f90f4e824a116d405e7f54fb1817039af73"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "ec3a85e67f1e431481a3bc0e833dade4db825b75f7000ed3f9ac7c90ad760d6d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083887,
+    "seconds": 5.567,
+    "attempts": 1,
+    "input_tokens": 424,
+    "output_tokens": 231,
+    "reasoning_tokens": 180,
+    "output": {
+      "sql": "SELECT p.first_name, p.country_code\nFROM players AS p\nJOIN rankings AS r ON r.player_id = p.player_id\nORDER BY r.tours DESC\nLIMIT 1;"
+    },
+    "response_sha256": "9ffff26d297859f132d39cd39dd6aa412a6c17688f58b9d5642fd56929290f75"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "66f428d37202ff3febe6540ae0e49f8faa7200d8c684619fe96e35fc13195585",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083892,
+    "seconds": 4.897,
+    "attempts": 1,
+    "input_tokens": 405,
+    "output_tokens": 228,
+    "reasoning_tokens": 177,
+    "output": {
+      "sql": "SELECT p.first_name, p.country_code\nFROM players AS p\nJOIN rankings AS r ON r.player_id = p.player_id\nORDER BY r.tours DESC\nLIMIT 1;"
+    },
+    "response_sha256": "5178fb6e3b0677f0b9550ad871f8e5d0d84eb315c25d722ef75f7407ce836294"
+  }
+]

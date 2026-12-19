@@ -1,0 +1,37 @@
+Spider #897 | network_1 | NESTED
+What are the names of students who have no friends?
+
+Reference: SELECT name FROM Highschooler EXCEPT SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id
+Result: 2 row(s), 1 column(s)
+   ('Brittany',)
+   ('John',)
+
+GPT-6 Luna / low
+1. Schema links: {"columns": ["Highschooler.name", "Highschooler.ID", "Friend.student_id"], "joins": ["Friend.student_id = Highschooler.ID"], "values": []}
+2. Route: NESTED Which students do not appear as a student_id in Friend?
+3. Draft: SELECT name FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend)
+4. Final: SELECT name FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend UNION SELECT friend_id FROM Friend)
+Result: 0 row(s), 1 column(s)
+Matches the reference result: no
+
+GPT-6 Luna / medium
+1. Schema links: {"columns": ["Highschooler.name", "Highschooler.ID", "Friend.student_id"], "joins": ["Highschooler.ID = Friend.student_id"], "values": []}
+2. Route: NON-NESTED 
+3. Draft: SELECT h.name
+FROM Highschooler AS h
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+);
+4. Final: SELECT h.name
+FROM Highschooler AS h
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+);
+Result: 2 row(s), 1 column(s)
+   ('Brittany',)
+   ('John',)
+Matches the reference result: yes

@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "05678244735c7cbe56cedf8e5607da55ca34a5defe401e83aa6ea1979f339bc8",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083986,
+    "seconds": 4.468,
+    "attempts": 1,
+    "input_tokens": 291,
+    "output_tokens": 51,
+    "reasoning_tokens": 20,
+    "output": {
+      "columns": [
+        "Highschooler.name",
+        "Highschooler.grade"
+      ],
+      "joins": [],
+      "values": [
+        "10"
+      ]
+    },
+    "response_sha256": "c169c8c241580b943f088a4dc941a28e1dfc571bc5390cd0149e8d64b88913ab"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "ffb101d066b9e4ee2103e0a7c3adfd7542090ba7f64663c2ebdb0ea33bace275",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083991,
+    "seconds": 5.18,
+    "attempts": 1,
+    "input_tokens": 359,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "d14e05799745c4fd878e95b2e935063e40b5476b3763dd4f14f401b04ffe73c9"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "9487c1ac90e9d61bc2a1a8b3e3eb4d5e75b9999e10e44b0e6c4a7fa8278c3288",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083997,
+    "seconds": 5.564,
+    "attempts": 1,
+    "input_tokens": 281,
+    "output_tokens": 22,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT name FROM Highschooler WHERE grade = 10"
+    },
+    "response_sha256": "cb11e57075289a463592c4ca1dec73d95374b735d27f860ced3b3778a1b71c41"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "5f5cfade37928f253ffcff32ae10f4d7ca75aefed49f8a093a2b600e8daff79a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084003,
+    "seconds": 5.936,
+    "attempts": 1,
+    "input_tokens": 284,
+    "output_tokens": 22,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT name FROM Highschooler WHERE grade = 10"
+    },
+    "response_sha256": "489a5f299cd22ed5cc1979728855935d22909e0d337e7eef19828771b8c1c103"
+  }
+]

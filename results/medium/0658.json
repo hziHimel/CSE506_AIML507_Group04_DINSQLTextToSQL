@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "93430555c083c23206f2832738b482ce4c67c79761238e0c15995c5c8962ccc1",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083919,
+    "seconds": 5.496,
+    "attempts": 1,
+    "input_tokens": 287,
+    "output_tokens": 82,
+    "reasoning_tokens": 46,
+    "output": {
+      "columns": [
+        "poker_player.Final_Table_Made",
+        "poker_player.Earnings"
+      ],
+      "joins": [],
+      "values": [
+        "200000"
+      ]
+    },
+    "response_sha256": "ff9a36191d362a31520561307f9a83cabc78255927473315d05b7dfaa10a7766"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "b0aa7706c0cf742875b8e2604e283bc6bc685d80588300350092d0d45c5ea379",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083924,
+    "seconds": 4.951,
+    "attempts": 1,
+    "input_tokens": 360,
+    "output_tokens": 44,
+    "reasoning_tokens": 23,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "5779f0de59e1049c585a368f9a0fe082d43b9d07f45f54feb6ef576f67ba563c"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "62923f9cb300b969c5c7536456b9b9ae25712f6b66eb7153de866224d11527f0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083930,
+    "seconds": 6.43,
+    "attempts": 1,
+    "input_tokens": 282,
+    "output_tokens": 79,
+    "reasoning_tokens": 49,
+    "output": {
+      "sql": "SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000"
+    },
+    "response_sha256": "b165068e27f4c9c2def0415a9d272d8f890fb42703fa92d3e21445575b4424f2"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "6f9cf30505c1949dca589e855d5d0f04977ffa4072032996789fe236e545e4c4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083936,
+    "seconds": 5.098,
+    "attempts": 1,
+    "input_tokens": 286,
+    "output_tokens": 28,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000"
+    },
+    "response_sha256": "7bffa89a9b3cb6adce82745eac7239b2b65c6a1e46c884f9b2a268dcc931a9ff"
+  }
+]

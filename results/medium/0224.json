@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "04756703cf2e7d6790d5be4b06aa50cd170461e2011e16297a4117f8141ae71d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083831,
+    "seconds": 5.986,
+    "attempts": 1,
+    "input_tokens": 291,
+    "output_tokens": 126,
+    "reasoning_tokens": 80,
+    "output": {
+      "columns": [
+        "flights.SourceAirport",
+        "airports.AirportCode",
+        "airports.City"
+      ],
+      "joins": [
+        "flights.SourceAirport = airports.AirportCode"
+      ],
+      "values": []
+    },
+    "response_sha256": "6e66676b5c8ef3eb34f972dbf1cbc91c099ea21dd16a497d6db1a8789dc439ff"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "66ddbc7271a6d26a3e28a582a39ad21bf57387a126808dbfb044767976299e30",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083837,
+    "seconds": 4.931,
+    "attempts": 1,
+    "input_tokens": 375,
+    "output_tokens": 93,
+    "reasoning_tokens": 70,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "a182741d97413a13cb13b717c694118f94a7ea821c95340ccc4a6a1e3f46bd6d"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "06dfa645b3271c06fef9467ed6a30d8354625f9c1a85000fa3d5865759422ee3",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083842,
+    "seconds": 5.969,
+    "attempts": 1,
+    "input_tokens": 328,
+    "output_tokens": 151,
+    "reasoning_tokens": 104,
+    "output": {
+      "sql": "SELECT a.City FROM flights AS f JOIN airports AS a ON f.SourceAirport = a.AirportCode GROUP BY a.City ORDER BY COUNT(*) DESC LIMIT 1;"
+    },
+    "response_sha256": "e473a75cb1f1e1c8de43fa5604c255d93b88d25d6ac0ce8fece9675d3eeec49f"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "14e82879acca2626018f95d53c82d77f6d4c64bd49be7a3bf6dd79e1019dd7f0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083848,
+    "seconds": 5.432,
+    "attempts": 1,
+    "input_tokens": 306,
+    "output_tokens": 150,
+    "reasoning_tokens": 97,
+    "output": {
+      "sql": "SELECT a.City FROM flights AS f JOIN airports AS a ON f.SourceAirport = a.AirportCode GROUP BY a.AirportCode, a.City ORDER BY COUNT(*) DESC LIMIT 1;"
+    },
+    "response_sha256": "487e20d6cf2919d05a111980ba765f5ec9f9d92e6d37bc468aed763836968300"
+  }
+]

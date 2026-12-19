@@ -1,0 +1,80 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "77d7fcc1c6d280309ace5768e0d03eebfc627e3ca4b9fa2824c0781439142244",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083941,
+    "seconds": 6.202,
+    "attempts": 1,
+    "input_tokens": 308,
+    "output_tokens": 124,
+    "reasoning_tokens": 49,
+    "output": {
+      "columns": [
+        "VOTES.created",
+        "VOTES.state",
+        "VOTES.phone_number",
+        "VOTES.contestant_number",
+        "CONTESTANTS.contestant_number",
+        "CONTESTANTS.contestant_name"
+      ],
+      "joins": [
+        "VOTES.contestant_number = CONTESTANTS.contestant_number"
+      ],
+      "values": [
+        "Tabatha Gehling"
+      ]
+    },
+    "response_sha256": "89e9bea042a252a5373c586f30daa66948ef9241dcaa6f521d0a98b798bd6edd"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "b51dc1fd7bef12e621c67f93c1ecb6528c4480d7abbaeff6099e6e4859ddf7fc",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083948,
+    "seconds": 5.729,
+    "attempts": 1,
+    "input_tokens": 424,
+    "output_tokens": 49,
+    "reasoning_tokens": 26,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "c0d3add74ce0bce27af687401295b974e36b27eba6c06b0d563e0c79507f1e0f"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "4a561f2825c73eee13a4405ef7a80b8544b01e8a13a28bb7986a5dcaab7dfff6",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083953,
+    "seconds": 5.476,
+    "attempts": 1,
+    "input_tokens": 376,
+    "output_tokens": 98,
+    "reasoning_tokens": 32,
+    "output": {
+      "sql": "SELECT VOTES.created, VOTES.state, VOTES.phone_number\nFROM VOTES\nJOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number\nWHERE CONTESTANTS.contestant_name = 'Tabatha Gehling';"
+    },
+    "response_sha256": "b753e55e7ee00804c5abd441e7077baba0cddaf5318b39ac9384b6f997beac5a"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "9fd1734d70be698c9a4d399a4dcf2322bcfaee29cd78cbea07699a96a1368605",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083959,
+    "seconds": 5.771,
+    "attempts": 1,
+    "input_tokens": 342,
+    "output_tokens": 98,
+    "reasoning_tokens": 32,
+    "output": {
+      "sql": "SELECT VOTES.created, VOTES.state, VOTES.phone_number\nFROM VOTES\nJOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number\nWHERE CONTESTANTS.contestant_name = 'Tabatha Gehling';"
+    },
+    "response_sha256": "a8136ff24d4096c0654326d6462211e3400632ea9993c6b212a8fb55083cec66"
+  }
+]

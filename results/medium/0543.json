@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "5d0dca0d36e1d3d9220b1272f4a704d237f63202953716dd871b24fa11eff4d5",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083898,
+    "seconds": 6.963,
+    "attempts": 1,
+    "input_tokens": 650,
+    "output_tokens": 99,
+    "reasoning_tokens": 44,
+    "output": {
+      "columns": [
+        "Semesters.semester_id",
+        "Semesters.semester_name",
+        "Student_Enrolment.semester_id"
+      ],
+      "joins": [
+        "Semesters.semester_id = Student_Enrolment.semester_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "0062e7ebebb9f4ca3fbbaebda190c7ab422e31120fbfd81531fb8c874a3ecadb"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "fb9d9d11958fadd134c7d9c3deae683bdd038dc425745bf7f8f49d791fa05ea4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083903,
+    "seconds": 5.249,
+    "attempts": 1,
+    "input_tokens": 743,
+    "output_tokens": 142,
+    "reasoning_tokens": 119,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "e6fe4f7b80ce727a152d4f3149b2ea692ae2e5a3e85ea4fd196fc01bec6446fe"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "84f9530feee8a19130b0f2c8d5cdc3825147db1e505933b1acac4a83a988980c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083909,
+    "seconds": 4.927,
+    "attempts": 1,
+    "input_tokens": 696,
+    "output_tokens": 122,
+    "reasoning_tokens": 64,
+    "output": {
+      "sql": "SELECT s.semester_name\nFROM Semesters AS s\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM Student_Enrolment AS se\n  WHERE se.semester_id = s.semester_id\n);"
+    },
+    "response_sha256": "e1aa5e2de92b61ef475b1cd88c0fdeffa2511d1ae98b148188b319a39019440b"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "0ab6ce5e01b3ecd94bf2ddead963db9bb5d6a120501ad3e3a94b22722fa47dcd",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083913,
+    "seconds": 4.584,
+    "attempts": 1,
+    "input_tokens": 675,
+    "output_tokens": 88,
+    "reasoning_tokens": 30,
+    "output": {
+      "sql": "SELECT s.semester_name\nFROM Semesters AS s\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM Student_Enrolment AS se\n  WHERE se.semester_id = s.semester_id\n);"
+    },
+    "response_sha256": "880458fe45732518cfc5c85285cf805597857e79b16edec61b3cef630c2f1a48"
+  }
+]

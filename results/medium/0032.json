@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "da990b03ae1ed1f35323e367b7d755c3945adc82d14dc1d10b257257a28adf44",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083785,
+    "seconds": 7.837,
+    "attempts": 1,
+    "input_tokens": 350,
+    "output_tokens": 91,
+    "reasoning_tokens": 40,
+    "output": {
+      "columns": [
+        "stadium.Name",
+        "stadium.Stadium_ID",
+        "concert.Stadium_ID",
+        "concert.Year"
+      ],
+      "joins": [
+        "stadium.Stadium_ID = concert.Stadium_ID"
+      ],
+      "values": [
+        "2014"
+      ]
+    },
+    "response_sha256": "cd3aa1d8bbfe708a55f21b36145f87087f1023bc5a075a3d19ac7d712dbe64c8"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "b040367b9187583f1da882388c8c76fb0b36b6258eb648b377d20c743d84dd89",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083792,
+    "seconds": 6.676,
+    "attempts": 1,
+    "input_tokens": 440,
+    "output_tokens": 74,
+    "reasoning_tokens": 42,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which stadiums had a concert in 2014?"
+    },
+    "response_sha256": "ae2a07748900898edd5cfbb6b2e8e8e81edf0c3e883d871ca7ad7f2b588e6527"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "74b54adccb7e7a7330e91cb85b611f9db98cad2bbf62a40d875fe306a228578b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083799,
+    "seconds": 7.028,
+    "attempts": 1,
+    "input_tokens": 410,
+    "output_tokens": 83,
+    "reasoning_tokens": 39,
+    "output": {
+      "sql": "SELECT Name FROM stadium WHERE NOT EXISTS (SELECT 1 FROM concert WHERE concert.Stadium_ID = stadium.Stadium_ID AND concert.Year = 2014)"
+    },
+    "response_sha256": "f8e0f349ca8c27c150efb8784dc6e9b64256780e79fa5f142ef1a0ef81fbc772"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "9e87850af3ad3173a406c83c111dc41d3e114993afabeb4fc4a404c968636fd4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083805,
+    "seconds": 5.953,
+    "attempts": 1,
+    "input_tokens": 362,
+    "output_tokens": 88,
+    "reasoning_tokens": 44,
+    "output": {
+      "sql": "SELECT Name FROM stadium WHERE NOT EXISTS (SELECT 1 FROM concert WHERE concert.Stadium_ID = stadium.Stadium_ID AND concert.Year = 2014);"
+    },
+    "response_sha256": "03f1f69aa55e58f84e3663c4f772ef6cc4fcce80e18dafd7b196930b79df6937"
+  }
+]

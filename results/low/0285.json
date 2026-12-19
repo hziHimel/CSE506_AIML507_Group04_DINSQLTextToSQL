@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "f749dfec27113d19087c0cd430f9cb635b31fec189c06ea03a6e5b0094ff6009",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083854,
+    "seconds": 5.849,
+    "attempts": 1,
+    "input_tokens": 310,
+    "output_tokens": 70,
+    "reasoning_tokens": 31,
+    "output": {
+      "columns": [
+        "shop.Name",
+        "shop.Shop_ID",
+        "hiring.Shop_ID"
+      ],
+      "joins": [
+        "shop.Shop_ID = hiring.Shop_ID"
+      ],
+      "values": []
+    },
+    "response_sha256": "a467dabc21529bbc3814b5bfd4a7158423364fcb961c2a6db7f9c7ecbdfc8f7b"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "f8eaa90233dbab5be98bdd357164e8cf4b8ae19575de04b8d05ecb30e0b30b6b",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083860,
+    "seconds": 6.497,
+    "attempts": 1,
+    "input_tokens": 387,
+    "output_tokens": 168,
+    "reasoning_tokens": 138,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which shops have at least one hiring record?"
+    },
+    "response_sha256": "2f3e17beafe8a1285ccf366ec6bb476dad5dbed4eaa4fdae0a47b37c260ba508"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "f7d46f15199464ef793e7550b84014cacb903764170ccf345e3913e46628de92",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083865,
+    "seconds": 5.173,
+    "attempts": 1,
+    "input_tokens": 356,
+    "output_tokens": 58,
+    "reasoning_tokens": 23,
+    "output": {
+      "sql": "SELECT Name FROM shop WHERE NOT EXISTS (SELECT 1 FROM hiring WHERE hiring.Shop_ID = shop.Shop_ID)"
+    },
+    "response_sha256": "4bf6533c916175b82a90015e11656d771e32a812209068899184518cb05da495"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "29835fb14d0e57a0e02da8086a797746af9887a8b60f1e55245591078ec47dd8",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083871,
+    "seconds": 4.893,
+    "attempts": 1,
+    "input_tokens": 313,
+    "output_tokens": 33,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT Name FROM shop WHERE NOT EXISTS (SELECT 1 FROM hiring WHERE hiring.Shop_ID = shop.Shop_ID);"
+    },
+    "response_sha256": "b1bbff837cd8ebcd5825309df4674ad0a463cd6155fc760661789e62bf1b188d"
+  }
+]

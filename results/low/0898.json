@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "7de254b295a35eee293a3d620b335ebbf6481d2e966be07cc6dd34e101589ada",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084008,
+    "seconds": 6.347,
+    "attempts": 1,
+    "input_tokens": 295,
+    "output_tokens": 276,
+    "reasoning_tokens": 231,
+    "output": {
+      "columns": [
+        "Friend.student_id",
+        "Friend.friend_id",
+        "Likes.liked_id",
+        "Likes.student_id"
+      ],
+      "joins": [
+        "Friend.student_id = Likes.liked_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "bfbcf2d0c5294cf751e4647de554aafbd7b4035dba2c8da4fa83030a1ad60fa1"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "7be3b88c73f1be6d47a7222fae0dc0b9cade4c367a6321d4485cc4f226e9282c",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084014,
+    "seconds": 4.054,
+    "attempts": 1,
+    "input_tokens": 379,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "438a552ce972e7e2d5690a2e86c635deee3abf3c51afdcf1da3ee515d0c2fd8b"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "8e1e1096eb474c862cd3b9c7fd8f9329a83c3c26d633a62896cf332f8d05d4f6",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084019,
+    "seconds": 7.55,
+    "attempts": 1,
+    "input_tokens": 332,
+    "output_tokens": 281,
+    "reasoning_tokens": 234,
+    "output": {
+      "sql": "SELECT DISTINCT f.student_id\nFROM Friend AS f\nJOIN Likes AS l ON f.student_id = l.liked_id\nWHERE l.student_id <> f.student_id;"
+    },
+    "response_sha256": "e8d19be7854379a5c0d348a3ef057e9609bf71aa6341a838b7fc2b8f5af7493b"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "f36bf957cf9b6586ed7854f6c9e2190874aa8b16909de854d28ad71d95bc20fc",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084026,
+    "seconds": 5.66,
+    "attempts": 1,
+    "input_tokens": 310,
+    "output_tokens": 118,
+    "reasoning_tokens": 71,
+    "output": {
+      "sql": "SELECT DISTINCT f.student_id\nFROM Friend AS f\nJOIN Likes AS l ON f.student_id = l.liked_id\nWHERE l.student_id <> f.student_id;"
+    },
+    "response_sha256": "1c2f8804a954b3eba514d592f1e3619bcfe947be62e291b417847d424b4c6bed"
+  }
+]

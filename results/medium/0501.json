@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "0eeba3ebca451faee958afe23a7cbc20a92713384ae6250ef3a04ed5c1a0a33c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083876,
+    "seconds": 5.604,
+    "attempts": 1,
+    "input_tokens": 318,
+    "output_tokens": 71,
+    "reasoning_tokens": 26,
+    "output": {
+      "columns": [
+        "battle.name",
+        "battle.bulgarian_commander",
+        "battle.latin_commander"
+      ],
+      "joins": [],
+      "values": [
+        "Kaloyan",
+        "Baldwin I"
+      ]
+    },
+    "response_sha256": "b73977659b115b2ade8fd01f9b0b4823c7a6295b1d57f0b048a3717b3d09db9a"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "b88b2188f0547e0ba63092c8512e61f14c06b12afb9aabc975ebe807b9d84301",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083882,
+    "seconds": 5.128,
+    "attempts": 1,
+    "input_tokens": 402,
+    "output_tokens": 41,
+    "reasoning_tokens": 20,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "7ff15236b2cf6161137e715a39a66f163299fc05be7b8c5b39fac473549a365d"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "8948942e3066162829641e9b0411cc56c9fe93a20e6c19e0bf45271e71f33f6f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083887,
+    "seconds": 5.039,
+    "attempts": 1,
+    "input_tokens": 324,
+    "output_tokens": 61,
+    "reasoning_tokens": 20,
+    "output": {
+      "sql": "SELECT DISTINCT name FROM battle WHERE bulgarian_commander = 'Kaloyan' AND latin_commander = 'Baldwin I'"
+    },
+    "response_sha256": "1ed5c24eaa2f907d91c713723398cb8447c2f526e9fd3709d5208b07543e58ee"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "1b5989fd4476706c78d027528e434da5dcf870398bfce9b13df2e1e29e5698c1",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083892,
+    "seconds": 4.873,
+    "attempts": 1,
+    "input_tokens": 327,
+    "output_tokens": 68,
+    "reasoning_tokens": 27,
+    "output": {
+      "sql": "SELECT DISTINCT name FROM battle WHERE bulgarian_commander = 'Kaloyan' AND latin_commander = 'Baldwin I';"
+    },
+    "response_sha256": "e64395dee41f231527720aeda33c7748c491f7a82ad5789715644ad180fa9b62"
+  }
+]

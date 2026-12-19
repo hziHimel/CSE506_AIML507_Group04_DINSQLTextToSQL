@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "d78ae448d528e0f7f0035dd7623f3e10cf9101321ce42b3bdfd995b15dc549b2",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083898,
+    "seconds": 6.365,
+    "attempts": 1,
+    "input_tokens": 650,
+    "output_tokens": 28,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Addresses.zip_postcode",
+        "Addresses.city"
+      ],
+      "joins": [],
+      "values": [
+        "Port Chelsea"
+      ]
+    },
+    "response_sha256": "e6d70b958ea215ea1cb784fd8314b6329a0ba34f8a79aad4eab7273ad3ef6acb"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "d3a35d2816f3dce993ff9a49726a41a35cb747adead37af4daaaf7bab15f9c87",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083903,
+    "seconds": 5.155,
+    "attempts": 1,
+    "input_tokens": 717,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "077b310f78016b4b9053c7722f7cd5b44c604f1bc7382a90f52068794eeba708"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "834a476955aa5eb8480bd9cdedd71060492e8dbef49cbe89c0de20047c6c1d7d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083908,
+    "seconds": 5.269,
+    "attempts": 1,
+    "input_tokens": 639,
+    "output_tokens": 57,
+    "reasoning_tokens": 31,
+    "output": {
+      "sql": "SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea'"
+    },
+    "response_sha256": "bd4f3606467fb80a9dc84695efe98710b636ffa9eb08bfbfa0c40e3a121f308b"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "a9ed0d15993df8d8191feb6799a7de435b7b24cb555c358ec4c5bd219e38425d",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083913,
+    "seconds": 4.781,
+    "attempts": 1,
+    "input_tokens": 644,
+    "output_tokens": 24,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea';"
+    },
+    "response_sha256": "9586ff944f7e14826156774abbcbd1494755fb3bd87ece2f05bb030f180c4699"
+  }
+]

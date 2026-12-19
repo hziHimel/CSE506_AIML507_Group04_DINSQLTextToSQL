@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "a1a91177033c1599a017a97d8c79fd049819167c52841caff92419e710651fbf",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083811,
+    "seconds": 4.807,
+    "attempts": 1,
+    "input_tokens": 289,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "airlines.uid"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "85dbd626fd7c9af6b66de727818412d86b967f002aaf4f9b31c8dc459b1f8155"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "ff257eb4521c94c7fccd54a4dfda453b8bd44e0fce02ded18faa35a064142ada",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083816,
+    "seconds": 5.488,
+    "attempts": 1,
+    "input_tokens": 348,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "4081b81a84a3ed772c61c297c5a0e7a2b366e4cbe79496593ad089b665077679"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "c170160fd99fe44bc56faedd5ec9c42c90bf39c97e8fdf1df02ac7809f94f990",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083821,
+    "seconds": 4.918,
+    "attempts": 1,
+    "input_tokens": 271,
+    "output_tokens": 47,
+    "reasoning_tokens": 29,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM airlines"
+    },
+    "response_sha256": "4eb3f862e5244f1339a55f07508ec299959d592ec50c27683069cdbd25386438"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "39231fab152f51bb388ba5c2c6b61aae08829390224e491b204fa6b3ef8627ee",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083826,
+    "seconds": 5.276,
+    "attempts": 1,
+    "input_tokens": 276,
+    "output_tokens": 16,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM airlines"
+    },
+    "response_sha256": "f267ad947f424172c2915b59fbbfee36185c8a3cd891e266699b0222dc5d1ffe"
+  }
+]

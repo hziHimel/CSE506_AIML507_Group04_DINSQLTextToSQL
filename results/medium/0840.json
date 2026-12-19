@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "4b0d1842d772bd2148d4415fe1115d7f20eb9b6e7d54574b217bb705974551f8",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083986,
+    "seconds": 5.374,
+    "attempts": 1,
+    "input_tokens": 347,
+    "output_tokens": 81,
+    "reasoning_tokens": 30,
+    "output": {
+      "columns": [
+        "conductor.Name",
+        "orchestra.Orchestra",
+        "conductor.Conductor_ID",
+        "orchestra.Conductor_ID"
+      ],
+      "joins": [
+        "orchestra.Conductor_ID = conductor.Conductor_ID"
+      ],
+      "values": []
+    },
+    "response_sha256": "19f3af6305f599124835f2d2b0886cdba536daba8933b1058beb1d633c095bb4"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "6829bbf8fd3b545d40016ad7f1f1b4204e596f8d60d06f7ec12a0b66d038651c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083991,
+    "seconds": 4.629,
+    "attempts": 1,
+    "input_tokens": 437,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "099ab20a544793ad39a3b394b578366ae4624b4707e76d182bc72d42ec46a32a"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "feb01519a0fd2ea256cbb9c2339e712670a14ed6bf17fc14a33f7634e6dc1ab3",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083997,
+    "seconds": 5.712,
+    "attempts": 1,
+    "input_tokens": 390,
+    "output_tokens": 85,
+    "reasoning_tokens": 44,
+    "output": {
+      "sql": "SELECT c.Name, o.Orchestra\nFROM conductor AS c\nJOIN orchestra AS o ON o.Conductor_ID = c.Conductor_ID;"
+    },
+    "response_sha256": "177dde0e2367c3cea1389d7d39bfa7104385ecc790782844ece30273330cdf7c"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "d1294ac4d0cf818b0715663d14db51766f736045c894d08cce108157cf1105ed",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084003,
+    "seconds": 6.276,
+    "attempts": 1,
+    "input_tokens": 356,
+    "output_tokens": 85,
+    "reasoning_tokens": 44,
+    "output": {
+      "sql": "SELECT c.Name, o.Orchestra\nFROM conductor AS c\nJOIN orchestra AS o ON o.Conductor_ID = c.Conductor_ID;"
+    },
+    "response_sha256": "5c09e3fb487ab2fff7dd2eb05e71dd403592f8c9db80cf7c8a321568f72c0c36"
+  }
+]

@@ -1,0 +1,26 @@
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,
+  every node/.style={font=\footnotesize,align=center},
+  stage/.style={draw=deepblue,line width=.55pt,fill=bluegray!13,inner sep=1.1mm,
+                minimum width=37mm,minimum height=12mm},
+  arrow/.style={->,draw=deepblue,line width=.6pt},
+  lab/.style={fill=white,inner sep=1pt,font=\footnotesize\itshape}]
+\node[stage] (link) at (0,0) {\textbf{1. Schema linking}\\Columns, joins, values};
+\node[stage] (route) at (44,0) {\textbf{2. Classification}\\Query type, subquestion};
+\node[stage] (draft) at (88,0) {\textbf{3. SQL generation}\\Class-specific prompt};
+\node[stage] (review) at (132,0) {\textbf{4. Self-correction}\\Review of draft SQL};
+\draw[arrow] (link) -- (route);
+\draw[arrow] (route) -- (draft);
+\draw[arrow] (draft) -- (review);
+\draw[arrow] (link.north) -- (0,11) -- node[lab,above]{Schema links} (88,11) -- (draft.north);
+\node[draw=black!70,dashed,minimum width=37mm,minimum height=10mm,inner sep=1mm] (ref) at (0,-20) {\textbf{Reference SQL}\\Held out from prompts};
+\node[draw=deepblue,fill=bluegray!22,minimum height=10mm,minimum width=81mm] (score) at (110,-20)
+  {\textbf{SQLite evaluation}\\Compare draft and final results with the reference result};
+\draw[arrow] (draft.south) -- node[lab,left]{Draft SQL} (88,-15);
+\draw[arrow] (review.south) -- node[lab,right]{Final SQL} (132,-15);
+\draw[arrow] (ref.east) -- node[lab,above]{Reference query} (score.west);
+\end{tikzpicture}
+\caption{Data flow for one question at one reasoning setting. Every model call receives the question and the full schema. The evaluator runs after review, so no execution result or reference query enters a model prompt.}
+\label{fig:pipeline}
+\end{figure*}

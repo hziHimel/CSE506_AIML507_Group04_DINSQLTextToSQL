@@ -1,0 +1,45 @@
+Spider #882 | network_1 | NON-NESTED
+Show the student IDs and numbers of friends corresponding to each.
+
+Reference: SELECT student_id ,  count(*) FROM Friend GROUP BY student_id
+Result: 14 row(s), 2 column(s)
+   (1101, 1)
+   (1247, 2)
+   (1304, 1)
+   (1316, 1)
+   (1381, 1)
+  ...
+
+GPT-6 Luna / low
+1. Schema links: {"columns": ["Friend.student_id", "Friend.friend_id"], "joins": [], "values": []}
+2. Route: NON-NESTED 
+3. Draft: SELECT student_id, COUNT(friend_id) FROM Friend GROUP BY student_id;
+4. Final: SELECT student_id, COUNT(friend_id) FROM Friend GROUP BY student_id;
+Result: 14 row(s), 2 column(s)
+   (1101, 1)
+   (1247, 2)
+   (1304, 1)
+   (1316, 1)
+   (1381, 1)
+  ...
+Matches the reference result: yes
+
+GPT-6 Luna / medium
+1. Schema links: {"columns": ["Friend.student_id", "Friend.friend_id"], "joins": [], "values": []}
+2. Route: NON-NESTED 
+3. Draft: SELECT h.ID, COUNT(f.friend_id)
+FROM Highschooler AS h
+LEFT JOIN Friend AS f ON f.student_id = h.ID
+GROUP BY h.ID;
+4. Final: SELECT h.ID, COUNT(f.friend_id)
+FROM Highschooler AS h
+LEFT JOIN Friend AS f ON f.student_id = h.ID
+GROUP BY h.ID;
+Result: 16 row(s), 2 column(s)
+   (1025, 0)
+   (1101, 1)
+   (1247, 2)
+   (1304, 1)
+   (1316, 1)
+  ...
+Matches the reference result: no

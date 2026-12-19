@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "2c34c129bad94be209734ec2e2d8340c98a5b8dc5ee1e3ec079536514e46c75b",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084008,
+    "seconds": 5.665,
+    "attempts": 1,
+    "input_tokens": 288,
+    "output_tokens": 103,
+    "reasoning_tokens": 61,
+    "output": {
+      "columns": [
+        "Highschooler.name",
+        "Highschooler.ID",
+        "Friend.student_id"
+      ],
+      "joins": [
+        "Friend.student_id = Highschooler.ID"
+      ],
+      "values": []
+    },
+    "response_sha256": "1b66a5d30aba27e6d24ad8f9170f8fd363d673571494878eb6a1cff7db827bb5"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "189c07f6baec058b2bca18a6decd9262dbb92da7d1d1b348cce8759be5c0f612",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084013,
+    "seconds": 4.886,
+    "attempts": 1,
+    "input_tokens": 368,
+    "output_tokens": 31,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which students do not appear as a student_id in Friend?"
+    },
+    "response_sha256": "1a038fe533027b59dddf0b1883ee5d3e67445a6c87b8c3a0a0e8f4da162d46c1"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "3aedd468bf2433d46a34089a03305f0f11ac5e007728e3be3c8dabc03ab27c3a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084019,
+    "seconds": 6.304,
+    "attempts": 1,
+    "input_tokens": 340,
+    "output_tokens": 71,
+    "reasoning_tokens": 41,
+    "output": {
+      "sql": "SELECT name FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend)"
+    },
+    "response_sha256": "b5ecedb7c2b07584e7130066fcec7c923a2f59d9cafef3bc1b54f097768aaadd"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "c79fdd2fa8acb9d793124124f83dcf7f1966c12d0ef9da9b59032caec455429f",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084026,
+    "seconds": 7.588,
+    "attempts": 1,
+    "input_tokens": 286,
+    "output_tokens": 203,
+    "reasoning_tokens": 167,
+    "output": {
+      "sql": "SELECT name FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend UNION SELECT friend_id FROM Friend)"
+    },
+    "response_sha256": "2f7a1cbff71c68bc0c49ab5713bba467aa9a51a4f555fc54dda88ecc207dc090"
+  }
+]

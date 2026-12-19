@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "5e80fedb80befdeeaf432781c6e23791ee5f66352fb8330ea0cc8a453f3b438c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084033,
+    "seconds": 6.112,
+    "attempts": 1,
+    "input_tokens": 496,
+    "output_tokens": 96,
+    "reasoning_tokens": 54,
+    "output": {
+      "columns": [
+        "Professionals.professional_id",
+        "Treatments.professional_id"
+      ],
+      "joins": [
+        "Professionals.professional_id = Treatments.professional_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "994a432e016991997648f6cd504afdcbdb470e1c044082ba338a75ee8d86c1f0"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "009484fdec664f76c8d120befb3c83faf87f4279b1bc6027e4604eac9629aaf3",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084039,
+    "seconds": 5.287,
+    "attempts": 1,
+    "input_tokens": 575,
+    "output_tokens": 82,
+    "reasoning_tokens": 51,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which professionals did not perform any treatments on dogs?"
+    },
+    "response_sha256": "42b74c3ade4bc45648e61733f33357eac01d1720c4c51bc7c7e0131e0a0b0913"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "04bf0cfe4630e7da58a8d01a55aa716732e4f529de3ba282249c619e82aedb20",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084044,
+    "seconds": 5.954,
+    "attempts": 1,
+    "input_tokens": 545,
+    "output_tokens": 94,
+    "reasoning_tokens": 54,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Professionals p WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.professional_id = p.professional_id)"
+    },
+    "response_sha256": "e159c068a3710db764ed27c31e9f41577f460e0d7d95c016cf41c6ddaccad4ca"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "810cb130de7c87b18b3fe417bfb2675a3714156631c675671d817d4cd61899d6",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084051,
+    "seconds": 6.126,
+    "attempts": 1,
+    "input_tokens": 504,
+    "output_tokens": 90,
+    "reasoning_tokens": 50,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Professionals p WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.professional_id = p.professional_id)"
+    },
+    "response_sha256": "9a972726df0200433d29d5b64274b62bf98055c15c3933caf74339ae1afdacf6"
+  }
+]

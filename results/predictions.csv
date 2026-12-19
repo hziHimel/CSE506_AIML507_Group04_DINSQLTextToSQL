@@ -1,0 +1,719 @@
+id,group,db,question,gold,ordered,effort,route,draft_sql,sql,draft_ex,draft_status,ex,em,gold_rows,predicted_rows,status,changed,input_tokens,output_tokens,reasoning_tokens,seconds,attempts
+12,NESTED,concert_singer,List all song names by singers above the average age.,SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer),False,low,NESTED,SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer),SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer);,1,match,1,1,3,3,match,0,1468,262,145,27.463,4
+12,NESTED,concert_singer,List all song names by singers above the average age.,SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer),False,medium,NESTED,SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer),SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer);,1,match,1,1,3,3,match,0,1468,267,148,27.452,4
+24,NON-NESTED,concert_singer,Show the stadium name and capacity with most number of concerts in year 2014 or after.,"SELECT T2.name ,  T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  >=  2014 GROUP BY T2.stadium_id ORDER BY count(*) DESC LIMIT 1",True,low,NON-NESTED,"SELECT s.Name, s.Capacity
+FROM stadium AS s
+JOIN concert AS c ON c.Stadium_ID = s.Stadium_ID
+WHERE c.Year >= 2014
+GROUP BY s.Stadium_ID, s.Name, s.Capacity
+ORDER BY COUNT(*) DESC
+LIMIT 1;","SELECT s.Name, s.Capacity
+FROM stadium AS s
+JOIN concert AS c ON c.Stadium_ID = s.Stadium_ID
+WHERE c.Year >= 2014
+GROUP BY s.Stadium_ID, s.Name, s.Capacity
+ORDER BY COUNT(*) DESC
+LIMIT 1;",1,match,1,0,1,1,match,0,1585,531,306,27.9,4
+24,NON-NESTED,concert_singer,Show the stadium name and capacity with most number of concerts in year 2014 or after.,"SELECT T2.name ,  T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  >=  2014 GROUP BY T2.stadium_id ORDER BY count(*) DESC LIMIT 1",True,medium,NON-NESTED,"SELECT s.Name, s.Capacity FROM stadium AS s JOIN concert AS c ON c.Stadium_ID = s.Stadium_ID WHERE c.Year >= 2014 GROUP BY s.Stadium_ID, s.Name, s.Capacity ORDER BY COUNT(*) DESC LIMIT 1;","SELECT s.Name, s.Capacity FROM stadium AS s JOIN concert AS c ON c.Stadium_ID = s.Stadium_ID WHERE c.Year >= 2014 GROUP BY s.Stadium_ID, s.Name, s.Capacity ORDER BY COUNT(*) DESC LIMIT 1;",1,match,1,0,1,1,match,0,1577,591,379,28.137,4
+32,NESTED,concert_singer,What are the names of all stadiums that did not have a concert in 2014?,SELECT name FROM stadium EXCEPT SELECT T2.name FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  =  2014,False,low,NON-NESTED,"SELECT s.Name
+FROM stadium AS s
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM concert AS c
+    WHERE c.Stadium_ID = s.Stadium_ID
+      AND c.Year = 2014
+);","SELECT s.Name
+FROM stadium AS s
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM concert AS c
+    WHERE c.Stadium_ID = s.Stadium_ID
+      AND c.Year = 2014
+);",1,match,1,0,6,6,match,0,1559,377,185,27.438,4
+32,NESTED,concert_singer,What are the names of all stadiums that did not have a concert in 2014?,SELECT name FROM stadium EXCEPT SELECT T2.name FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  =  2014,False,medium,NESTED,SELECT Name FROM stadium WHERE NOT EXISTS (SELECT 1 FROM concert WHERE concert.Stadium_ID = stadium.Stadium_ID AND concert.Year = 2014),SELECT Name FROM stadium WHERE NOT EXISTS (SELECT 1 FROM concert WHERE concert.Stadium_ID = stadium.Stadium_ID AND concert.Year = 2014);,1,match,1,0,6,6,match,0,1562,336,165,27.494,4
+47,NON-NESTED,pets_1,Find the weight of the youngest dog.,SELECT weight FROM pets ORDER BY pet_age LIMIT 1,True,low,NESTED,SELECT weight FROM Pets WHERE PetType = 'dog' AND pet_age = (SELECT MIN(pet_age) FROM Pets WHERE PetType = 'dog'),SELECT weight FROM Pets WHERE PetType = 'dog' AND pet_age = (SELECT MIN(pet_age) FROM Pets WHERE PetType = 'dog');,1,match,1,0,1,1,match,0,1285,317,169,27.703,4
+47,NON-NESTED,pets_1,Find the weight of the youngest dog.,SELECT weight FROM pets ORDER BY pet_age LIMIT 1,True,medium,NESTED,SELECT weight FROM Pets WHERE PetType = 'dog' AND pet_age = (SELECT MIN(pet_age) FROM Pets WHERE PetType = 'dog'),SELECT weight FROM Pets WHERE PetType = 'dog' AND pet_age = (SELECT MIN(pet_age) FROM Pets WHERE PetType = 'dog'),1,match,1,0,1,1,match,0,1285,372,222,27.583,4
+52,NON-NESTED,pets_1,How many pets are owned by students that have an age greater than 20?,SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20,False,low,NON-NESTED,SELECT COUNT(*) FROM Student AS s JOIN Has_Pet AS hp ON hp.StuID = s.StuID WHERE s.Age > 20;,SELECT COUNT(*) FROM Student AS s JOIN Has_Pet AS hp ON hp.StuID = s.StuID WHERE s.Age > 20;,1,match,1,0,1,1,match,0,1322,411,256,28.128,4
+52,NON-NESTED,pets_1,How many pets are owned by students that have an age greater than 20?,SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20,False,medium,NON-NESTED,SELECT COUNT(*) FROM Student AS s JOIN Has_Pet AS hp ON s.StuID = hp.StuID WHERE s.Age > 20;,SELECT COUNT(*) FROM Student AS s JOIN Has_Pet AS hp ON s.StuID = hp.StuID WHERE s.Age > 20;,1,match,1,0,1,1,match,0,1350,437,270,27.636,4
+62,NESTED,pets_1,"What major is every student who does not own a cat as a pet, and also how old are they?","SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",False,low,NESTED,"SELECT Student.Major, Student.Age FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat')","SELECT Student.Major, Student.Age FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat')",1,match,1,0,33,33,match,0,1475,419,171,27.963,4
+62,NESTED,pets_1,"What major is every student who does not own a cat as a pet, and also how old are they?","SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",False,medium,NESTED,"SELECT Major, Age FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat')","SELECT Major, Age FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat')",1,match,1,0,33,33,match,0,1471,488,246,27.526,4
+63,NESTED,pets_1,Find the id of students who do not have a cat pet.,SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat',False,low,NESTED,SELECT StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),SELECT StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),1,match,1,0,33,33,match,0,1412,411,181,27.569,4
+63,NESTED,pets_1,Find the id of students who do not have a cat pet.,SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat',False,medium,NESTED,SELECT StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),SELECT StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),1,match,1,0,33,33,match,0,1412,442,212,27.49,4
+64,NESTED,pets_1,What are the ids of the students who do not own cats as pets?,SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat',False,low,NESTED,SELECT Student.StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),SELECT Student.StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),1,match,1,0,33,33,match,0,1422,358,126,27.573,4
+64,NESTED,pets_1,What are the ids of the students who do not own cats as pets?,SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat',False,medium,NESTED,SELECT Student.StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),SELECT Student.StuID FROM Student WHERE NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),1,match,1,0,33,33,match,0,1422,506,272,27.527,4
+66,NESTED,pets_1,What is the first name of every student who has a dog but does not have a cat?,"SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",False,low,NESTED,SELECT Fname FROM Student WHERE EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'dog') AND NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),SELECT Fname FROM Student WHERE EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'dog') AND NOT EXISTS (SELECT 1 FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.StuID = Student.StuID AND Pets.PetType = 'cat'),0,column count,0,0,2,1,column count,0,1503,488,158,27.772,4
+66,NESTED,pets_1,What is the first name of every student who has a dog but does not have a cat?,"SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",False,medium,NESTED,SELECT Fname FROM Student s WHERE EXISTS (SELECT 1 FROM Has_Pet hp JOIN Pets p ON hp.PetID = p.PetID WHERE hp.StuID = s.StuID AND p.PetType = 'dog') AND NOT EXISTS (SELECT 1 FROM Has_Pet hp JOIN Pets p ON hp.PetID = p.PetID WHERE hp.StuID = s.StuID AND p.PetType = 'cat'),SELECT s.Fname FROM Student AS s WHERE EXISTS (SELECT 1 FROM Has_Pet AS hp JOIN Pets AS p ON hp.PetID = p.PetID WHERE hp.StuID = s.StuID AND p.PetType = 'dog') AND NOT EXISTS (SELECT 1 FROM Has_Pet AS hp JOIN Pets AS p ON hp.PetID = p.PetID WHERE hp.StuID = s.StuID AND p.PetType = 'cat');,0,column count,0,0,2,1,column count,1,1493,560,235,27.812,4
+87,EASY,car_1,How many continents are there?,SELECT count(*) FROM CONTINENTS;,False,low,EASY,SELECT COUNT(*) FROM continents,SELECT COUNT(*) FROM continents,1,match,1,1,1,1,match,0,1464,126,48,21.343,4
+87,EASY,car_1,How many continents are there?,SELECT count(*) FROM CONTINENTS;,False,medium,EASY,SELECT COUNT(*) FROM continents,SELECT COUNT(*) FROM continents,1,match,1,1,1,1,match,0,1464,171,91,21.163,4
+96,NON-NESTED,car_1,What is the model of the car with the smallest amount of horsepower?,SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id ORDER BY T2.horsepower ASC LIMIT 1;,True,low,NESTED,SELECT model_list.Model FROM model_list JOIN car_names ON car_names.Model = model_list.Model JOIN cars_data ON cars_data.Id = car_names.MakeId WHERE cars_data.Horsepower = (SELECT MIN(Horsepower) FROM cars_data),SELECT model_list.Model FROM model_list JOIN car_names ON car_names.Model = model_list.Model JOIN cars_data ON cars_data.Id = car_names.MakeId WHERE cars_data.Horsepower = (SELECT MIN(Horsepower) FROM cars_data);,0,row count,0,0,1,17,row count,0,1659,518,312,21.686,4
+96,NON-NESTED,car_1,What is the model of the car with the smallest amount of horsepower?,SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id ORDER BY T2.horsepower ASC LIMIT 1;,True,medium,NON-NESTED,SELECT ml.Model FROM cars_data AS cd JOIN car_names AS cn ON cd.Id = cn.MakeId JOIN model_list AS ml ON cn.Model = ml.Model WHERE cd.Horsepower IS NOT NULL ORDER BY cd.Horsepower ASC LIMIT 1;,SELECT cn.Model FROM cars_data AS cd JOIN car_names AS cn ON cd.Id = cn.MakeId WHERE cd.Horsepower IS NOT NULL ORDER BY cd.Horsepower ASC LIMIT 1;,1,match,1,0,1,1,match,1,1648,775,578,22.481,4
+101,NESTED,car_1,Find the make and production time of the cars that were produced in the earliest year?,"SELECT T2.Make ,  T1.Year FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Year  =  (SELECT min(YEAR) FROM CARS_DATA);",False,low,NESTED,"SELECT car_names.Make, cars_data.Year FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE cars_data.Year = (SELECT MIN(Year) FROM cars_data)","SELECT car_names.Make, cars_data.Year FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE cars_data.Year = (SELECT MIN(Year) FROM cars_data)",1,match,1,0,35,35,match,0,1630,394,221,21.723,4
+101,NESTED,car_1,Find the make and production time of the cars that were produced in the earliest year?,"SELECT T2.Make ,  T1.Year FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Year  =  (SELECT min(YEAR) FROM CARS_DATA);",False,medium,NESTED,"SELECT car_names.Make, cars_data.Year FROM car_names JOIN cars_data ON cars_data.Id = car_names.MakeId WHERE cars_data.Year = (SELECT MIN(Year) FROM cars_data)","SELECT car_names.Make, cars_data.Year FROM car_names JOIN cars_data ON cars_data.Id = car_names.MakeId WHERE cars_data.Year = (SELECT MIN(Year) FROM cars_data)",1,match,1,0,35,35,match,0,1608,475,309,21.551,4
+114,NON-NESTED,car_1,What is the number of makers of care in France?,SELECT count(*) FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId WHERE T2.CountryName  =  'france';,False,low,EASY,SELECT COUNT(*) FROM car_makers JOIN countries ON car_makers.Country = countries.CountryId WHERE countries.CountryName = 'France',SELECT COUNT(*) FROM car_makers JOIN countries ON car_makers.Country = countries.CountryId WHERE countries.CountryName = 'France',0,values or column order,0,0,1,1,values or column order,0,1555,298,153,21.325,4
+114,NON-NESTED,car_1,What is the number of makers of care in France?,SELECT count(*) FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId WHERE T2.CountryName  =  'france';,False,medium,NON-NESTED,SELECT COUNT(*) FROM car_makers AS cm JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'France',SELECT COUNT(*) FROM car_makers AS cm JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'France',0,values or column order,0,0,1,1,values or column order,0,1589,448,294,21.53,4
+116,NON-NESTED,car_1,What is the count of the car models produced in the United States?,SELECT count(*) FROM MODEL_LIST AS T1 JOIN CAR_MAKERS AS T2 ON T1.Maker  =  T2.Id JOIN COUNTRIES AS T3 ON T2.Country  =  T3.CountryId WHERE T3.CountryName  =  'usa';,False,low,NON-NESTED,SELECT COUNT(*) FROM model_list AS m JOIN car_makers AS cm ON m.Maker = cm.Id JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'United States',SELECT COUNT(*) FROM model_list AS m JOIN car_makers AS cm ON m.Maker = cm.Id JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'United States',0,values or column order,0,0,1,1,values or column order,0,1660,432,234,21.509,4
+116,NON-NESTED,car_1,What is the count of the car models produced in the United States?,SELECT count(*) FROM MODEL_LIST AS T1 JOIN CAR_MAKERS AS T2 ON T1.Maker  =  T2.Id JOIN COUNTRIES AS T3 ON T2.Country  =  T3.CountryId WHERE T3.CountryName  =  'usa';,False,medium,NON-NESTED,SELECT COUNT(ml.ModelId) FROM model_list AS ml JOIN car_makers AS cm ON ml.Maker = cm.Id JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'United States';,SELECT COUNT(ml.ModelId) FROM model_list AS ml JOIN car_makers AS cm ON ml.Maker = cm.Id JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'United States';,0,values or column order,0,0,1,1,values or column order,0,1664,458,250,21.456,4
+125,EASY,car_1,What is the number of the cars with horsepower more than 150?,SELECT count(*) FROM CARS_DATA WHERE horsepower  >  150;,False,low,EASY,SELECT COUNT(*) FROM cars_data WHERE Horsepower > 150,SELECT COUNT(*) FROM cars_data WHERE Horsepower > 150,1,match,1,1,1,1,match,0,1516,145,49,20.905,4
+125,EASY,car_1,What is the number of the cars with horsepower more than 150?,SELECT count(*) FROM CARS_DATA WHERE horsepower  >  150;,False,medium,EASY,SELECT Id FROM cars_data WHERE Horsepower > 150,SELECT COUNT(*) FROM cars_data WHERE Horsepower > 150,0,row count,1,1,1,1,match,1,1515,363,262,20.997,4
+163,EASY,car_1,How many cars has over 6 cylinders?,SELECT COUNT(*) FROM CARS_DATA WHERE Cylinders  >  6;,False,low,EASY,SELECT COUNT(*) FROM cars_data WHERE Cylinders > 6,SELECT COUNT(*) FROM cars_data WHERE Cylinders > 6,1,match,1,1,1,1,match,0,1496,292,192,20.782,4
+163,EASY,car_1,How many cars has over 6 cylinders?,SELECT COUNT(*) FROM CARS_DATA WHERE Cylinders  >  6;,False,medium,EASY,SELECT COUNT(*) FROM cars_data WHERE Cylinders > 6,SELECT COUNT(*) FROM cars_data WHERE Cylinders > 6,1,match,1,1,1,1,match,0,1496,273,171,20.753,4
+187,EASY,flight_2,How many airlines do we have?,SELECT count(*) FROM AIRLINES,False,low,EASY,SELECT COUNT(*) FROM airlines,SELECT COUNT(*) FROM airlines,1,match,1,1,1,1,match,0,1184,103,29,20.489,4
+187,EASY,flight_2,How many airlines do we have?,SELECT count(*) FROM AIRLINES,False,medium,EASY,SELECT COUNT(*) FROM airlines,SELECT COUNT(*) FROM airlines;,1,match,1,1,1,1,match,0,1184,180,101,20.424,4
+218,NON-NESTED,flight_2,Return the number of United Airlines flights leaving from AHD Airport.,"SELECT count(*) FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T2.Airline  =  T1.uid WHERE T1.Airline  =  ""United Airlines"" AND T2.SourceAirport  =  ""AHD""",False,low,EASY,SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD',SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD',1,match,1,0,1,1,match,0,1251,238,119,22.018,4
+218,NON-NESTED,flight_2,Return the number of United Airlines flights leaving from AHD Airport.,"SELECT count(*) FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T2.Airline  =  T1.uid WHERE T1.Airline  =  ""United Airlines"" AND T2.SourceAirport  =  ""AHD""",False,medium,EASY,SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD',SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD',1,match,1,0,1,1,match,0,1287,407,267,21.999,4
+224,NON-NESTED,flight_2,Which city is the most frequent source airport?,SELECT T1.City FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.SourceAirport GROUP BY T1.City ORDER BY count(*) DESC LIMIT 1,True,low,NON-NESTED,"SELECT a.City
+FROM airports AS a
+JOIN flights AS f ON f.SourceAirport = a.AirportCode
+GROUP BY a.City
+ORDER BY COUNT(*) DESC
+LIMIT 1;","SELECT a.City
+FROM airports AS a
+JOIN flights AS f ON f.SourceAirport = a.AirportCode
+GROUP BY a.City
+ORDER BY COUNT(*) DESC
+LIMIT 1;",1,match,1,0,0,0,match,0,1305,392,219,22.184,4
+224,NON-NESTED,flight_2,Which city is the most frequent source airport?,SELECT T1.City FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.SourceAirport GROUP BY T1.City ORDER BY count(*) DESC LIMIT 1,True,medium,NON-NESTED,SELECT a.City FROM flights AS f JOIN airports AS a ON f.SourceAirport = a.AirportCode GROUP BY a.City ORDER BY COUNT(*) DESC LIMIT 1;,"SELECT a.City FROM flights AS f JOIN airports AS a ON f.SourceAirport = a.AirportCode GROUP BY a.AirportCode, a.City ORDER BY COUNT(*) DESC LIMIT 1;",1,match,1,0,0,0,match,1,1300,520,351,22.318,4
+226,NON-NESTED,flight_2,What is the airport code of the airport with the most flights?,SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) DESC LIMIT 1,True,low,NON-NESTED,WITH airport_flights AS (SELECT SourceAirport AS AirportCode FROM flights UNION ALL SELECT DestAirport AS AirportCode FROM flights) SELECT AirportCode FROM airport_flights GROUP BY AirportCode ORDER BY COUNT(*) DESC LIMIT 1;,WITH airport_flights AS (SELECT SourceAirport AS AirportCode FROM flights UNION ALL SELECT DestAirport AS AirportCode FROM flights) SELECT AirportCode FROM airport_flights GROUP BY AirportCode ORDER BY COUNT(*) DESC LIMIT 1;,0,row count,0,0,0,1,row count,0,1357,439,244,22.341,4
+226,NON-NESTED,flight_2,What is the airport code of the airport with the most flights?,SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) DESC LIMIT 1,True,medium,NON-NESTED,SELECT airport_code FROM (SELECT SourceAirport AS airport_code FROM flights UNION ALL SELECT DestAirport AS airport_code FROM flights) GROUP BY airport_code ORDER BY COUNT(*) DESC LIMIT 1;,SELECT airport_code FROM (SELECT SourceAirport AS airport_code FROM flights UNION ALL SELECT DestAirport AS airport_code FROM flights) GROUP BY airport_code ORDER BY COUNT(*) DESC LIMIT 1;,0,row count,0,0,0,1,row count,0,1349,875,692,22.155,4
+239,NESTED,flight_2,Find all airlines that have flights from airport 'CVO' but not from 'APG'.,"SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  ""CVO"" EXCEPT SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  ""APG""",False,low,NESTED,SELECT airlines.Airline FROM airlines WHERE EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'CVO') AND NOT EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'APG'),SELECT airlines.Airline FROM airlines WHERE EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'CVO') AND NOT EXISTS (SELECT 1 FROM flights WHERE flights.Airline = airlines.Airline AND flights.SourceAirport = 'APG'),1,match,1,0,0,0,match,0,1413,564,317,22.009,4
+239,NESTED,flight_2,Find all airlines that have flights from airport 'CVO' but not from 'APG'.,"SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  ""CVO"" EXCEPT SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  ""APG""",False,medium,NESTED,SELECT DISTINCT airlines.Airline FROM airlines JOIN flights ON airlines.Airline = flights.Airline WHERE flights.SourceAirport = 'CVO' AND NOT EXISTS (SELECT 1 FROM flights AS other_flights WHERE other_flights.Airline = airlines.Airline AND other_flights.SourceAirport = 'APG'),SELECT DISTINCT airlines.Airline FROM airlines JOIN flights ON airlines.Airline = flights.Airline WHERE flights.SourceAirport = 'CVO' AND NOT EXISTS (SELECT 1 FROM flights AS other_flights WHERE other_flights.Airline = airlines.Airline AND other_flights.SourceAirport = 'APG'),1,match,1,0,0,0,match,0,1404,874,633,22.808,4
+244,NON-NESTED,flight_2,Which airlines have less than 200 flights?,SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline GROUP BY T1.Airline HAVING count(*)  <  200,False,low,NON-NESTED,"SELECT a.Airline
+FROM airlines AS a
+LEFT JOIN flights AS f ON f.Airline = a.Airline
+GROUP BY a.Airline
+HAVING COUNT(f.Airline) < 200","SELECT a.Airline
+FROM airlines AS a
+LEFT JOIN flights AS f ON f.Airline = a.Airline
+GROUP BY a.Airline
+HAVING COUNT(f.Airline) < 200",1,match,1,0,12,12,match,0,1305,568,385,22.338,4
+244,NON-NESTED,flight_2,Which airlines have less than 200 flights?,SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline GROUP BY T1.Airline HAVING count(*)  <  200,False,medium,NON-NESTED,"SELECT a.Airline
+FROM airlines AS a
+JOIN flights AS f ON a.Airline = f.Airline
+GROUP BY a.Airline
+HAVING COUNT(*) < 200;","SELECT a.Airline
+FROM airlines AS a
+LEFT JOIN flights AS f ON f.Airline = a.Airline
+GROUP BY a.uid, a.Airline
+HAVING COUNT(f.Airline) < 200;",0,row count,1,0,12,12,match,1,1300,865,682,22.714,4
+266,NON-NESTED,employee_hire_evaluation,Find the cities that have more than one employee under age 30.,SELECT city FROM employee WHERE age  <  30 GROUP BY city HAVING count(*)  >  1,False,low,NON-NESTED,SELECT City FROM employee WHERE Age < 30 GROUP BY City HAVING COUNT(*) > 1;,SELECT City FROM employee WHERE Age < 30 GROUP BY City HAVING COUNT(*) > 1;,1,match,1,1,1,1,match,0,1327,283,168,21.809,4
+266,NON-NESTED,employee_hire_evaluation,Find the cities that have more than one employee under age 30.,SELECT city FROM employee WHERE age  <  30 GROUP BY city HAVING count(*)  >  1,False,medium,NON-NESTED,SELECT City FROM employee WHERE Age < 30 GROUP BY City HAVING COUNT(*) > 1,SELECT City FROM employee WHERE Age < 30 GROUP BY City HAVING COUNT(*) > 1,1,match,1,1,1,1,match,0,1337,268,149,21.382,4
+269,NON-NESTED,employee_hire_evaluation,Find the manager name and district of the shop whose number of products is the largest.,"SELECT manager_name ,  district FROM shop ORDER BY number_products DESC LIMIT 1",True,low,NON-NESTED,"SELECT Manager_name, District FROM shop WHERE Number_products = (SELECT MAX(Number_products) FROM shop);","SELECT Manager_name, District FROM shop WHERE Number_products = (SELECT MAX(Number_products) FROM shop);",1,match,1,0,1,1,match,0,1348,313,193,21.32,4
+269,NON-NESTED,employee_hire_evaluation,Find the manager name and district of the shop whose number of products is the largest.,"SELECT manager_name ,  district FROM shop ORDER BY number_products DESC LIMIT 1",True,medium,NON-NESTED,"SELECT Manager_name, District FROM shop WHERE Number_products = (SELECT MAX(Number_products) FROM shop);","SELECT Manager_name, District FROM shop WHERE Number_products = (SELECT MAX(Number_products) FROM shop);",1,match,1,0,1,1,match,0,1348,317,197,21.383,4
+275,NESTED,employee_hire_evaluation,Find the names of stores whose number products is more than the average number of products.,SELECT name FROM shop WHERE number_products  >  (SELECT avg(number_products) FROM shop),False,low,NESTED,SELECT Name FROM shop WHERE Number_products > (SELECT AVG(Number_products) FROM shop),SELECT Name FROM shop WHERE Number_products > (SELECT AVG(Number_products) FROM shop);,1,match,1,1,3,3,match,0,1350,197,82,21.313,4
+275,NESTED,employee_hire_evaluation,Find the names of stores whose number products is more than the average number of products.,SELECT name FROM shop WHERE number_products  >  (SELECT avg(number_products) FROM shop),False,medium,NESTED,SELECT Name FROM shop WHERE Number_products > (SELECT AVG(Number_products) FROM shop),SELECT Name FROM shop WHERE Number_products > (SELECT AVG(Number_products) FROM shop);,1,match,1,1,3,3,match,0,1350,246,129,20.8,4
+285,NESTED,employee_hire_evaluation,Find the name of the shops that do not hire any employee.,SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring),False,low,NESTED,SELECT Name FROM shop WHERE NOT EXISTS (SELECT 1 FROM hiring WHERE hiring.Shop_ID = shop.Shop_ID),SELECT Name FROM shop WHERE NOT EXISTS (SELECT 1 FROM hiring WHERE hiring.Shop_ID = shop.Shop_ID);,1,match,1,0,3,3,match,0,1366,329,192,22.412,4
+285,NESTED,employee_hire_evaluation,Find the name of the shops that do not hire any employee.,SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring),False,medium,NESTED,SELECT Name FROM shop WHERE NOT EXISTS (SELECT 1 FROM hiring WHERE hiring.Shop_ID = shop.Shop_ID),SELECT Name FROM shop WHERE NOT EXISTS (SELECT 1 FROM hiring WHERE hiring.Shop_ID = shop.Shop_ID),1,match,1,0,3,3,match,0,1362,331,196,22.715,4
+312,NON-NESTED,cre_Doc_Template_Mgt,Return the id and type code of the template that is used for the greatest number of documents.,"SELECT T1.template_id ,  T2.Template_Type_Code FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id  =  T2.template_id GROUP BY T1.template_id ORDER BY count(*) DESC LIMIT 1",True,low,NESTED,"SELECT Templates.Template_ID, Templates.Template_Type_Code FROM Templates JOIN Documents ON Templates.Template_ID = Documents.Template_ID GROUP BY Templates.Template_ID, Templates.Template_Type_Code ORDER BY COUNT(Documents.Document_ID) DESC LIMIT 1","SELECT Templates.Template_ID, Templates.Template_Type_Code FROM Templates LEFT JOIN Documents ON Templates.Template_ID = Documents.Template_ID GROUP BY Templates.Template_ID, Templates.Template_Type_Code ORDER BY COUNT(Documents.Document_ID) DESC LIMIT 1",0,values or column order,0,0,1,1,values or column order,1,1545,431,248,23.144,4
+312,NON-NESTED,cre_Doc_Template_Mgt,Return the id and type code of the template that is used for the greatest number of documents.,"SELECT T1.template_id ,  T2.Template_Type_Code FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id  =  T2.template_id GROUP BY T1.template_id ORDER BY count(*) DESC LIMIT 1",True,medium,NON-NESTED,"SELECT t.Template_ID, t.Template_Type_Code
+FROM Templates AS t
+JOIN Documents AS d ON d.Template_ID = t.Template_ID
+GROUP BY t.Template_ID, t.Template_Type_Code
+ORDER BY COUNT(*) DESC
+LIMIT 1;","SELECT t.Template_ID, t.Template_Type_Code
+FROM Templates AS t
+JOIN Documents AS d ON d.Template_ID = t.Template_ID
+GROUP BY t.Template_ID, t.Template_Type_Code
+ORDER BY COUNT(*) DESC
+LIMIT 1;",0,values or column order,0,0,1,1,values or column order,0,1535,500,313,22.977,4
+326,EASY,cre_Doc_Template_Mgt,Count the number of templates of the type CV.,"SELECT count(*) FROM Templates WHERE template_type_code  =  ""CV""",False,low,EASY,SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV',SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV';,1,match,1,0,1,1,match,0,1410,122,25,22.452,4
+326,EASY,cre_Doc_Template_Mgt,Count the number of templates of the type CV.,"SELECT count(*) FROM Templates WHERE template_type_code  =  ""CV""",False,medium,EASY,SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV',SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV';,1,match,1,0,1,1,match,0,1474,392,259,22.384,4
+351,EASY,cre_Doc_Template_Mgt,"What is the template type code for template type description ""Book"".","SELECT template_type_code FROM Ref_template_types WHERE template_type_description  =  ""Book""",False,low,EASY,SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book',SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book',1,match,1,0,1,1,match,0,1443,135,20,22.236,4
+351,EASY,cre_Doc_Template_Mgt,"What is the template type code for template type description ""Book"".","SELECT template_type_code FROM Ref_template_types WHERE template_type_description  =  ""Book""",False,medium,EASY,SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book',SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book',1,match,1,0,1,1,match,0,1443,194,73,22.287,4
+362,EASY,cre_Doc_Template_Mgt,What are the details for the paragraph that includes the text 'Korea ' ?,select other_details from paragraphs where paragraph_text like 'korea',False,low,EASY,"SELECT Paragraph_ID, Paragraph_Text, Other_Details FROM Paragraphs WHERE Paragraph_Text LIKE '%Korea %'","SELECT Paragraph_ID, Document_ID, Paragraph_Text, Other_Details FROM Paragraphs WHERE Paragraph_Text LIKE '%Korea %'",0,column count,0,0,2,0,column count,1,1466,476,346,23.229,4
+362,EASY,cre_Doc_Template_Mgt,What are the details for the paragraph that includes the text 'Korea ' ?,select other_details from paragraphs where paragraph_text like 'korea',False,medium,EASY,"SELECT Paragraph_ID, Document_ID, Paragraph_Text, Other_Details FROM Paragraphs WHERE Paragraph_Text LIKE '%Korea %'","SELECT Paragraph_ID, Document_ID, Paragraph_Text, Other_Details FROM Paragraphs WHERE Paragraph_Text LIKE '%Korea %'",0,column count,0,0,2,0,column count,0,1481,656,514,23.308,4
+396,NON-NESTED,course_teach,What is the most commmon hometowns for teachers?,SELECT Hometown FROM teacher GROUP BY Hometown ORDER BY COUNT(*) DESC LIMIT 1,True,low,NON-NESTED,"SELECT Hometown
+FROM teacher
+GROUP BY Hometown
+HAVING COUNT(*) = (
+    SELECT MAX(hometown_count)
+    FROM (
+        SELECT COUNT(*) AS hometown_count
+        FROM teacher
+        GROUP BY Hometown
+    )
+)","SELECT Hometown
+FROM teacher
+GROUP BY Hometown
+HAVING COUNT(*) = (
+    SELECT MAX(hometown_count)
+    FROM (
+        SELECT COUNT(*) AS hometown_count
+        FROM teacher
+        GROUP BY Hometown
+    )
+)",0,row count,0,0,1,7,row count,0,1249,455,277,22.691,4
+396,NON-NESTED,course_teach,What is the most commmon hometowns for teachers?,SELECT Hometown FROM teacher GROUP BY Hometown ORDER BY COUNT(*) DESC LIMIT 1,True,medium,NON-NESTED,"SELECT Hometown
+FROM teacher
+GROUP BY Hometown
+HAVING COUNT(*) = (
+    SELECT MAX(cnt)
+    FROM (
+        SELECT COUNT(*) AS cnt
+        FROM teacher
+        GROUP BY Hometown
+    )
+);","SELECT Hometown
+FROM teacher
+GROUP BY Hometown
+HAVING COUNT(*) = (
+    SELECT MAX(cnt)
+    FROM (
+        SELECT COUNT(*) AS cnt
+        FROM teacher
+        GROUP BY Hometown
+    )
+);",0,row count,0,0,1,7,row count,0,1246,505,331,22.446,4
+403,NON-NESTED,course_teach,Show the name of the teacher for the math course.,"SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID  =  T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID  =  T3.Teacher_ID WHERE T2.Course  =  ""Math""",False,low,NON-NESTED,SELECT t.Name FROM teacher AS t JOIN course_arrange AS ca ON ca.Teacher_ID = t.Teacher_ID JOIN course AS c ON ca.Course_ID = c.Course_ID WHERE c.Course = 'math';,SELECT t.Name FROM teacher AS t JOIN course_arrange AS ca ON ca.Teacher_ID = t.Teacher_ID JOIN course AS c ON ca.Course_ID = c.Course_ID WHERE c.Course = 'math';,0,row count,0,0,2,0,row count,0,1327,323,130,22.323,4
+403,NON-NESTED,course_teach,Show the name of the teacher for the math course.,"SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID  =  T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID  =  T3.Teacher_ID WHERE T2.Course  =  ""Math""",False,medium,NON-NESTED,"SELECT teacher.Name
+FROM teacher
+JOIN course_arrange ON teacher.Teacher_ID = course_arrange.Teacher_ID
+JOIN course ON course_arrange.Course_ID = course.Course_ID
+WHERE course.Course = 'math';","SELECT teacher.Name
+FROM teacher
+JOIN course_arrange ON teacher.Teacher_ID = course_arrange.Teacher_ID
+JOIN course ON course_arrange.Course_ID = course.Course_ID
+WHERE course.Course = 'math';",0,row count,0,0,2,0,row count,0,1351,416,208,22.506,4
+414,NON-NESTED,museum_visit,"Find the name and membership level of the visitors whose membership level is higher than 4, and sort by their age from old to young.","SELECT name ,  Level_of_membership FROM visitor WHERE Level_of_membership  >  4 ORDER BY age DESC",True,low,NON-NESTED,"SELECT Name, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC;","SELECT Name, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC;",1,match,1,1,3,3,match,0,1331,231,106,21.507,4
+414,NON-NESTED,museum_visit,"Find the name and membership level of the visitors whose membership level is higher than 4, and sort by their age from old to young.","SELECT name ,  Level_of_membership FROM visitor WHERE Level_of_membership  >  4 ORDER BY age DESC",True,medium,NON-NESTED,"SELECT Name, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC;","SELECT Name, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC;",1,match,1,1,3,3,match,0,1331,288,161,21.342,4
+423,NON-NESTED,museum_visit,Find the name and age of the visitor who bought the most tickets at once.,"SELECT t1.name ,  t1.age FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id ORDER BY t2.num_of_ticket DESC LIMIT 1",True,low,NON-NESTED,"SELECT v.Name, v.Age
+FROM visit AS t
+JOIN visitor AS v ON t.visitor_ID = v.ID
+ORDER BY t.Num_of_Ticket DESC
+LIMIT 1;","SELECT v.Name, v.Age
+FROM visit AS t
+JOIN visitor AS v ON t.visitor_ID = v.ID
+ORDER BY t.Num_of_Ticket DESC
+LIMIT 1;",1,match,1,0,1,1,match,0,1333,475,300,22.04,4
+423,NON-NESTED,museum_visit,Find the name and age of the visitor who bought the most tickets at once.,"SELECT t1.name ,  t1.age FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id ORDER BY t2.num_of_ticket DESC LIMIT 1",True,medium,NON-NESTED,"SELECT visitor.Name, visitor.Age
+FROM visitor
+JOIN visit ON visit.visitor_ID = visitor.ID
+ORDER BY visit.Num_of_Ticket DESC
+LIMIT 1;","SELECT visitor.Name, visitor.Age
+FROM visitor
+JOIN visit ON visit.visitor_ID = visitor.ID
+ORDER BY visit.Num_of_Ticket DESC
+LIMIT 1;",1,match,1,0,1,1,match,0,1329,600,433,22.054,4
+439,EASY,wta_1,Find the highest rank of losers in all matches.,SELECT min(loser_rank) FROM matches,False,low,EASY,SELECT MAX(loser_rank) FROM matches,SELECT MAX(loser_rank) FROM matches,0,values or column order,0,0,1,1,values or column order,0,1545,321,236,21.187,4
+439,EASY,wta_1,Find the highest rank of losers in all matches.,SELECT min(loser_rank) FROM matches,False,medium,EASY,SELECT MIN(loser_rank) FROM matches,SELECT MIN(loser_rank) FROM matches;,1,match,1,1,1,1,match,0,1545,442,354,21.312,4
+448,NESTED,wta_1,What are the names of players who won in both 2013 and 2016?,SELECT winner_name FROM matches WHERE YEAR  =  2013 INTERSECT SELECT winner_name FROM matches WHERE YEAR  =  2016,False,low,NESTED,"SELECT players.first_name, players.last_name FROM players WHERE EXISTS (SELECT 1 FROM matches WHERE matches.winner_id = players.player_id AND matches.year = 2013) AND EXISTS (SELECT 1 FROM matches WHERE matches.winner_id = players.player_id AND matches.year = 2016)","SELECT players.first_name, players.last_name FROM players WHERE EXISTS (SELECT 1 FROM matches WHERE matches.winner_id = players.player_id AND matches.year = 2013) AND EXISTS (SELECT 1 FROM matches WHERE matches.winner_id = players.player_id AND matches.year = 2016)",0,column count,0,0,5,5,column count,0,1752,504,267,21.626,4
+448,NESTED,wta_1,What are the names of players who won in both 2013 and 2016?,SELECT winner_name FROM matches WHERE YEAR  =  2013 INTERSECT SELECT winner_name FROM matches WHERE YEAR  =  2016,False,medium,NESTED,"SELECT first_name, last_name FROM players WHERE player_id IN (SELECT winner_id FROM matches WHERE year = 2013 INTERSECT SELECT winner_id FROM matches WHERE year = 2016)","SELECT first_name, last_name FROM players WHERE player_id IN (SELECT winner_id FROM matches WHERE year = 2013 INTERSECT SELECT winner_id FROM matches WHERE year = 2016);",0,column count,0,0,5,5,column count,0,1732,582,384,21.552,4
+459,NON-NESTED,wta_1,Find the first name and country code of the player who did the most number of tours.,"SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id ORDER BY T2.tours DESC LIMIT 1",True,low,NON-NESTED,"SELECT p.first_name, p.country_code
+FROM players AS p
+JOIN rankings AS r ON r.player_id = p.player_id
+ORDER BY r.tours DESC
+LIMIT 1;","SELECT p.first_name, p.country_code
+FROM players AS p
+JOIN rankings AS r ON r.player_id = p.player_id
+ORDER BY r.tours DESC
+LIMIT 1;",0,values or column order,0,0,1,1,values or column order,0,1686,617,448,22.116,4
+459,NON-NESTED,wta_1,Find the first name and country code of the player who did the most number of tours.,"SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id ORDER BY T2.tours DESC LIMIT 1",True,medium,NON-NESTED,"SELECT p.first_name, p.country_code
+FROM players AS p
+JOIN rankings AS r ON r.player_id = p.player_id
+ORDER BY r.tours DESC
+LIMIT 1;","SELECT p.first_name, p.country_code
+FROM players AS p
+JOIN rankings AS r ON r.player_id = p.player_id
+ORDER BY r.tours DESC
+LIMIT 1;",0,values or column order,0,0,1,1,values or column order,0,1696,788,613,21.85,4
+488,NON-NESTED,wta_1,"What is the first name, country code, and birth date of the player with the most winner rank points across all matches?","SELECT T1.first_name ,  T1.country_code ,  T1.birth_date FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id ORDER BY T2.winner_rank_points DESC LIMIT 1",True,low,NESTED,"SELECT players.first_name, players.country_code, players.birth_date FROM matches JOIN players ON matches.winner_id = players.player_id WHERE matches.winner_rank_points = (SELECT MAX(winner_rank_points) FROM matches)","SELECT DISTINCT players.first_name, players.country_code, players.birth_date FROM matches JOIN players ON matches.winner_id = players.player_id WHERE matches.winner_rank_points = (SELECT MAX(winner_rank_points) FROM matches);",0,row count,1,0,1,1,match,1,1759,547,349,21.673,4
+488,NON-NESTED,wta_1,"What is the first name, country code, and birth date of the player with the most winner rank points across all matches?","SELECT T1.first_name ,  T1.country_code ,  T1.birth_date FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id ORDER BY T2.winner_rank_points DESC LIMIT 1",True,medium,NON-NESTED,"SELECT p.first_name, p.country_code, p.birth_date
+FROM matches AS m
+JOIN players AS p ON m.winner_id = p.player_id
+ORDER BY m.winner_rank_points DESC
+LIMIT 1;","SELECT p.first_name, p.country_code, p.birth_date
+FROM matches AS m
+JOIN players AS p ON m.winner_id = p.player_id
+ORDER BY m.winner_rank_points DESC
+LIMIT 1;",1,match,1,0,1,1,match,0,1743,648,454,21.765,4
+493,EASY,battle_death,"List the name, date and result of each battle.","SELECT name ,  date FROM battle",False,low,EASY,"SELECT name, date, result FROM battle","SELECT name, date, result FROM battle",0,column count,0,0,8,8,column count,0,1253,83,0,20.697,4
+493,EASY,battle_death,"List the name, date and result of each battle.","SELECT name ,  date FROM battle",False,medium,EASY,"SELECT name, date, result FROM battle","SELECT name, date, result FROM battle",0,column count,0,0,8,8,column count,0,1253,134,47,20.56,4
+501,EASY,battle_death,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I',False,low,EASY,SELECT DISTINCT name FROM battle WHERE bulgarian_commander = 'Kaloyan' AND latin_commander = 'Baldwin I',SELECT DISTINCT name FROM battle WHERE bulgarian_commander = 'Kaloyan' AND latin_commander = 'Baldwin I';,1,match,1,0,1,1,match,0,1371,228,82,20.814,4
+501,EASY,battle_death,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I',False,medium,EASY,SELECT DISTINCT name FROM battle WHERE bulgarian_commander = 'Kaloyan' AND latin_commander = 'Baldwin I',SELECT DISTINCT name FROM battle WHERE bulgarian_commander = 'Kaloyan' AND latin_commander = 'Baldwin I';,1,match,1,0,1,1,match,0,1371,241,93,20.644,4
+510,EASY,student_transcripts_tracking,How many courses are there?,SELECT count(*) FROM Courses,False,low,EASY,SELECT COUNT(*) FROM Courses,SELECT COUNT(*) FROM Courses,1,match,1,1,1,1,match,0,2596,72,0,20.126,4
+510,EASY,student_transcripts_tracking,How many courses are there?,SELECT count(*) FROM Courses,False,medium,EASY,SELECT COUNT(*) FROM Courses,SELECT COUNT(*) FROM Courses;,1,match,1,1,1,1,match,0,2596,106,31,20.045,4
+513,EASY,student_transcripts_tracking,What is the zip code of the address in the city Port Chelsea?,SELECT zip_postcode FROM Addresses WHERE city  =  'Port Chelsea',False,low,EASY,SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea',SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea';,1,match,1,1,1,1,match,0,2650,128,31,21.57,4
+513,EASY,student_transcripts_tracking,What is the zip code of the address in the city Port Chelsea?,SELECT zip_postcode FROM Addresses WHERE city  =  'Port Chelsea',False,medium,EASY,SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea',SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea';,1,match,1,1,1,1,match,0,2650,186,85,21.585,4
+543,NESTED,student_transcripts_tracking,Which semesters do not have any student enrolled? List the semester name.,SELECT semester_name FROM Semesters WHERE semester_id NOT IN( SELECT semester_id FROM Student_Enrolment ),False,low,NESTED,SELECT semester_name FROM Semesters WHERE NOT EXISTS (SELECT 1 FROM Student_Enrolment WHERE Student_Enrolment.semester_id = Semesters.semester_id),SELECT semester_name FROM Semesters WHERE NOT EXISTS (SELECT 1 FROM Student_Enrolment WHERE Student_Enrolment.semester_id = Semesters.semester_id),1,match,1,0,6,6,match,0,2769,473,294,21.758,4
+543,NESTED,student_transcripts_tracking,Which semesters do not have any student enrolled? List the semester name.,SELECT semester_name FROM Semesters WHERE semester_id NOT IN( SELECT semester_id FROM Student_Enrolment ),False,medium,NON-NESTED,"SELECT s.semester_name
+FROM Semesters AS s
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM Student_Enrolment AS se
+  WHERE se.semester_id = s.semester_id
+);","SELECT s.semester_name
+FROM Semesters AS s
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM Student_Enrolment AS se
+  WHERE se.semester_id = s.semester_id
+);",1,match,1,0,6,6,match,0,2764,451,257,21.723,4
+546,NON-NESTED,student_transcripts_tracking,What are the names of all courses that have some students enrolled?,SELECT DISTINCT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id,False,low,NON-NESTED,"SELECT DISTINCT c.course_name
+FROM Courses AS c
+JOIN Student_Enrolment_Courses AS sec ON sec.course_id = c.course_id;","SELECT DISTINCT c.course_name
+FROM Courses AS c
+JOIN Student_Enrolment_Courses AS sec ON sec.course_id = c.course_id
+JOIN Student_Enrolment AS se ON se.student_enrolment_id = sec.student_enrolment_id;",1,match,1,0,10,10,match,1,2728,437,260,22.347,4
+546,NON-NESTED,student_transcripts_tracking,What are the names of all courses that have some students enrolled?,SELECT DISTINCT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id,False,medium,NON-NESTED,"SELECT c.course_name
+FROM Courses AS c
+WHERE EXISTS (
+  SELECT 1
+  FROM Student_Enrolment_Courses AS sec
+  JOIN Student_Enrolment AS se ON se.student_enrolment_id = sec.student_enrolment_id
+  JOIN Students AS s ON s.student_id = se.student_id
+  WHERE sec.course_id = c.course_id
+);","SELECT c.course_name
+FROM Courses AS c
+WHERE EXISTS (
+  SELECT 1
+  FROM Student_Enrolment_Courses AS sec
+  JOIN Student_Enrolment AS se ON se.student_enrolment_id = sec.student_enrolment_id
+  JOIN Students AS s ON s.student_id = se.student_id
+  WHERE sec.course_id = c.course_id
+);",1,match,1,0,10,10,match,0,2943,857,525,22.002,4
+549,NESTED,student_transcripts_tracking,Find the last name of the students who currently live in the state of North Carolina but have not registered in any degree program.,SELECT T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id  =  T2.address_id WHERE T2.state_province_county  =  'NorthCarolina' EXCEPT SELECT DISTINCT T3.last_name FROM Students AS T3 JOIN Student_Enrolment AS T4 ON T3.student_id  =  T4.student_id,False,low,NESTED,SELECT Students.last_name FROM Students JOIN Addresses ON Students.current_address_id = Addresses.address_id WHERE Addresses.state_province_county = 'North Carolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment WHERE Student_Enrolment.student_id = Students.student_id AND Student_Enrolment.degree_program_id IS NOT NULL),SELECT Students.last_name FROM Students JOIN Addresses ON Students.current_address_id = Addresses.address_id WHERE Addresses.state_province_county = 'North Carolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment WHERE Student_Enrolment.student_id = Students.student_id AND Student_Enrolment.degree_program_id IS NOT NULL);,0,row count,0,0,2,0,row count,0,2885,472,212,21.86,4
+549,NESTED,student_transcripts_tracking,Find the last name of the students who currently live in the state of North Carolina but have not registered in any degree program.,SELECT T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id  =  T2.address_id WHERE T2.state_province_county  =  'NorthCarolina' EXCEPT SELECT DISTINCT T3.last_name FROM Students AS T3 JOIN Student_Enrolment AS T4 ON T3.student_id  =  T4.student_id,False,medium,NON-NESTED,"SELECT s.last_name
+FROM Students AS s
+JOIN Addresses AS a ON s.current_address_id = a.address_id
+WHERE a.state_province_county = 'North Carolina'
+  AND NOT EXISTS (
+    SELECT 1
+    FROM Student_Enrolment AS se
+    WHERE se.student_id = s.student_id
+  );","SELECT s.last_name
+FROM Students AS s
+JOIN Addresses AS a ON s.current_address_id = a.address_id
+WHERE a.state_province_county = 'North Carolina'
+  AND NOT EXISTS (
+    SELECT 1
+    FROM Student_Enrolment AS se
+    WHERE se.student_id = s.student_id
+      AND se.degree_program_id IS NOT NULL
+  );",0,row count,0,0,2,0,row count,1,2899,919,636,22.781,4
+554,EASY,student_transcripts_tracking,What is the mobile phone number of the student named Timmothy Ward ?,select cell_mobile_number from students where first_name  =  'timmothy' and last_name  =  'ward',False,low,EASY,SELECT cell_mobile_number FROM Students WHERE first_name = 'Timmothy' AND last_name = 'Ward',SELECT cell_mobile_number FROM Students WHERE first_name = 'Timmothy' AND last_name = 'Ward';,0,row count,0,0,0,1,row count,0,2683,170,45,21.138,4
+554,EASY,student_transcripts_tracking,What is the mobile phone number of the student named Timmothy Ward ?,select cell_mobile_number from students where first_name  =  'timmothy' and last_name  =  'ward',False,medium,EASY,SELECT cell_mobile_number FROM Students WHERE first_name = 'Timmothy' AND last_name = 'Ward',SELECT cell_mobile_number FROM Students WHERE first_name = 'Timmothy' AND last_name = 'Ward';,0,row count,0,0,0,1,row count,0,2683,310,181,21.146,4
+556,NON-NESTED,student_transcripts_tracking,"What is the first, middle, and last name of the first student to register?","SELECT first_name ,  middle_name ,  last_name FROM Students ORDER BY date_first_registered ASC LIMIT 1",True,low,NON-NESTED,"SELECT first_name, middle_name, last_name FROM Students ORDER BY date_first_registered ASC LIMIT 1","SELECT first_name, middle_name, last_name FROM Students ORDER BY date_first_registered ASC LIMIT 1",1,match,1,1,1,1,match,0,2717,236,113,20.947,4
+556,NON-NESTED,student_transcripts_tracking,"What is the first, middle, and last name of the first student to register?","SELECT first_name ,  middle_name ,  last_name FROM Students ORDER BY date_first_registered ASC LIMIT 1",True,medium,NON-NESTED,"SELECT first_name, middle_name, last_name
+FROM Students
+ORDER BY date_first_registered ASC
+LIMIT 1;","SELECT first_name, middle_name, last_name
+FROM Students
+ORDER BY date_first_registered ASC
+LIMIT 1;",1,match,1,1,1,1,match,0,2720,315,182,21.069,4
+564,EASY,student_transcripts_tracking,What is the average transcript date?,SELECT avg(transcript_date) FROM Transcripts,False,low,EASY,SELECT AVG(transcript_date) FROM Transcripts,SELECT date(AVG(julianday(transcript_date))) FROM Transcripts;,1,match,0,0,1,1,values or column order,1,2608,281,189,21.59,4
+564,EASY,student_transcripts_tracking,What is the average transcript date?,SELECT avg(transcript_date) FROM Transcripts,False,medium,EASY,SELECT AVG(transcript_date) FROM Transcripts,SELECT date(AVG(julianday(transcript_date))) FROM Transcripts;,1,match,0,0,1,1,values or column order,1,2608,508,412,22.207,4
+602,EASY,tvshow,What are the Package Options of the TV Channels whose series names are Sky Radio?,"SELECT Package_Option FROM TV_Channel WHERE series_name = ""Sky Radio"";",False,low,EASY,SELECT Package_Option FROM TV_Channel WHERE series_name = 'Sky Radio',SELECT Package_Option FROM TV_Channel WHERE series_name = 'Sky Radio',1,match,1,0,1,1,match,0,1394,257,147,20.861,4
+602,EASY,tvshow,What are the Package Options of the TV Channels whose series names are Sky Radio?,"SELECT Package_Option FROM TV_Channel WHERE series_name = ""Sky Radio"";",False,medium,EASY,"SELECT Package_Option, series_name FROM TV_Channel WHERE series_name = 'Sky Radio'",SELECT Package_Option FROM TV_Channel WHERE series_name = 'Sky Radio';,0,column count,1,0,1,1,match,1,1397,259,146,20.659,4
+617,EASY,tvshow,What is minimum and maximum share of TV series?,"SELECT max(SHARE) , min(SHARE) FROM TV_series;",False,low,EASY,"SELECT MIN(Share), MAX(Share) FROM TV_series","SELECT MIN(Share), MAX(Share) FROM TV_series;",0,values or column order,0,0,1,1,values or column order,0,1347,244,149,22.566,4
+617,EASY,tvshow,What is minimum and maximum share of TV series?,"SELECT max(SHARE) , min(SHARE) FROM TV_series;",False,medium,EASY,"SELECT MIN(Share), MAX(Share) FROM TV_series","SELECT MIN(Share), MAX(Share) FROM TV_series",0,values or column order,0,0,1,1,values or column order,0,1347,242,148,22.482,4
+618,EASY,tvshow,What is the maximum and minimum share for the TV series?,"SELECT max(SHARE) , min(SHARE) FROM TV_series;",False,low,EASY,"SELECT MAX(Share), MIN(Share) FROM TV_series","SELECT MAX(Share), MIN(Share) FROM TV_series",1,match,1,1,1,1,match,0,1355,172,82,22.404,4
+618,EASY,tvshow,What is the maximum and minimum share for the TV series?,"SELECT max(SHARE) , min(SHARE) FROM TV_series;",False,medium,EASY,"SELECT MAX(Share), MIN(Share) FROM TV_series","SELECT MAX(Share), MIN(Share) FROM TV_series",1,match,1,1,1,1,match,0,1355,257,163,22.307,4
+637,NESTED,tvshow,Find the series name and country of the tv channel that is playing some cartoons directed by Ben Jones and Michael Chang?,"SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Michael Chang' INTERSECT SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Ben Jones'",False,low,NON-NESTED,"SELECT tc.series_name, tc.Country
+FROM TV_Channel AS tc
+WHERE EXISTS (
+    SELECT 1
+    FROM Cartoon AS c
+    WHERE c.Channel = tc.id AND c.Directed_by = 'Ben Jones'
+)
+AND EXISTS (
+    SELECT 1
+    FROM Cartoon AS c
+    WHERE c.Channel = tc.id AND c.Directed_by = 'Michael Chang'
+);","SELECT tc.series_name, tc.Country
+FROM TV_Channel AS tc
+WHERE EXISTS (
+    SELECT 1
+    FROM Cartoon AS c
+    WHERE c.Channel = tc.id AND c.Directed_by = 'Ben Jones'
+)
+AND EXISTS (
+    SELECT 1
+    FROM Cartoon AS c
+    WHERE c.Channel = tc.id AND c.Directed_by = 'Michael Chang'
+);",1,match,1,0,1,1,match,0,1567,654,384,22.956,4
+637,NESTED,tvshow,Find the series name and country of the tv channel that is playing some cartoons directed by Ben Jones and Michael Chang?,"SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Michael Chang' INTERSECT SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Ben Jones'",False,medium,NON-NESTED,"SELECT tc.series_name, tc.Country
+FROM TV_Channel AS tc
+JOIN Cartoon AS c ON c.Channel = tc.id
+WHERE c.Directed_by IN ('Ben Jones', 'Michael Chang')
+GROUP BY tc.id, tc.series_name, tc.Country
+HAVING COUNT(DISTINCT c.Directed_by) = 2;","SELECT tc.series_name, tc.Country
+FROM TV_Channel AS tc
+JOIN Cartoon AS c ON c.Channel = tc.id
+WHERE c.Directed_by IN ('Ben Jones', 'Michael Chang')
+GROUP BY tc.id, tc.series_name, tc.Country
+HAVING COUNT(DISTINCT c.Directed_by) = 2;",1,match,1,0,1,1,match,0,1557,816,575,22.758,4
+638,NESTED,tvshow,What is the series name and country of all TV channels that are playing cartoons directed by Ben Jones and cartoons directed by Michael Chang?,"SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Michael Chang' INTERSECT SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Ben Jones'",False,low,NESTED,"SELECT DISTINCT tc.series_name, tc.Country FROM TV_Channel AS tc WHERE EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel = tc.id AND c.Directed_by = 'Ben Jones') AND EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel = tc.id AND c.Directed_by = 'Michael Chang')","SELECT DISTINCT tc.series_name, tc.Country FROM TV_Channel AS tc WHERE EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel = tc.id AND c.Directed_by = 'Ben Jones') AND EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel = tc.id AND c.Directed_by = 'Michael Chang')",1,match,1,0,1,1,match,0,1593,411,161,22.595,4
+638,NESTED,tvshow,What is the series name and country of all TV channels that are playing cartoons directed by Ben Jones and cartoons directed by Michael Chang?,"SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Michael Chang' INTERSECT SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Ben Jones'",False,medium,NON-NESTED,"SELECT c.series_name, c.Country
+FROM TV_Channel AS c
+WHERE EXISTS (
+    SELECT 1
+    FROM Cartoon AS b
+    WHERE b.Channel = c.id
+      AND b.Directed_by = 'Ben Jones'
+)
+AND EXISTS (
+    SELECT 1
+    FROM Cartoon AS m
+    WHERE m.Channel = c.id
+      AND m.Directed_by = 'Michael Chang'
+);","SELECT c.series_name, c.Country
+FROM TV_Channel AS c
+WHERE EXISTS (
+    SELECT 1
+    FROM Cartoon AS b
+    WHERE b.Channel = c.id
+      AND b.Directed_by = 'Ben Jones'
+)
+AND EXISTS (
+    SELECT 1
+    FROM Cartoon AS m
+    WHERE m.Channel = c.id
+      AND m.Directed_by = 'Michael Chang'
+);",1,match,1,0,1,1,match,0,1585,638,359,22.605,4
+658,EASY,poker_player,Return the maximum final tables made across all poker players who have earnings below 200000.,SELECT max(Final_Table_Made) FROM poker_player WHERE Earnings  <  200000,False,low,EASY,SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000,SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000,1,match,1,1,1,1,match,0,1215,217,100,22.075,4
+658,EASY,poker_player,Return the maximum final tables made across all poker players who have earnings below 200000.,SELECT max(Final_Table_Made) FROM poker_player WHERE Earnings  <  200000,False,medium,EASY,SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000,SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000,1,match,1,1,1,1,match,0,1215,233,118,21.975,4
+662,NON-NESTED,poker_player,Give the names of poker players who have earnings above 300000.,SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID WHERE T2.Earnings  >  300000,False,low,NON-NESTED,"SELECT people.Name, poker_player.Earnings
+FROM people
+JOIN poker_player ON poker_player.People_ID = people.People_ID
+WHERE poker_player.Earnings > 300000;","SELECT people.Name
+FROM people
+JOIN poker_player ON poker_player.People_ID = people.People_ID
+WHERE poker_player.Earnings > 300000;",0,column count,1,0,2,2,match,1,1262,240,81,21.964,4
+662,NON-NESTED,poker_player,Give the names of poker players who have earnings above 300000.,SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID WHERE T2.Earnings  >  300000,False,medium,NON-NESTED,"SELECT people.Name
+FROM poker_player
+JOIN people ON poker_player.People_ID = people.People_ID
+WHERE poker_player.Earnings > 300000;","SELECT people.Name
+FROM poker_player
+JOIN people ON poker_player.People_ID = people.People_ID
+WHERE poker_player.Earnings > 300000;",1,match,1,0,2,2,match,0,1285,339,171,22.095,4
+681,EASY,poker_player,"Show names of people whose nationality is not ""Russia"".","SELECT Name FROM people WHERE Nationality != ""Russia""",False,low,NON-NESTED,SELECT Name FROM people WHERE Nationality <> 'Russia';,SELECT Name FROM people WHERE Nationality <> 'Russia';,1,match,1,0,1,1,match,0,1196,253,155,21.755,4
+681,EASY,poker_player,"Show names of people whose nationality is not ""Russia"".","SELECT Name FROM people WHERE Nationality != ""Russia""",False,medium,NON-NESTED,"SELECT Name, Nationality FROM people WHERE Nationality <> 'Russia';",SELECT Name FROM people WHERE Nationality <> 'Russia';,0,column count,1,0,1,1,match,1,1199,241,140,21.619,4
+684,NESTED,poker_player,What are the names of people who do not play poker?,SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player),False,low,NESTED,SELECT Name FROM people WHERE NOT EXISTS (SELECT 1 FROM poker_player WHERE poker_player.People_ID = people.People_ID),SELECT Name FROM people WHERE NOT EXISTS (SELECT 1 FROM poker_player WHERE poker_player.People_ID = people.People_ID);,1,match,1,0,2,2,match,0,1268,258,105,21.0,4
+684,NESTED,poker_player,What are the names of people who do not play poker?,SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player),False,medium,NESTED,SELECT Name FROM people WHERE NOT EXISTS (SELECT 1 FROM poker_player WHERE poker_player.People_ID = people.People_ID),SELECT Name FROM people WHERE NOT EXISTS (SELECT 1 FROM poker_player WHERE poker_player.People_ID = people.People_ID);,1,match,1,0,2,2,match,0,1262,346,197,20.996,4
+685,EASY,poker_player,How many distinct nationalities are there?,SELECT count(DISTINCT Nationality) FROM people,False,low,EASY,SELECT COUNT(DISTINCT Nationality) FROM people,SELECT COUNT(DISTINCT Nationality) FROM people,1,match,1,1,1,1,match,0,1143,133,46,23.171,4
+685,EASY,poker_player,How many distinct nationalities are there?,SELECT count(DISTINCT Nationality) FROM people,False,medium,EASY,SELECT COUNT(DISTINCT Nationality) FROM people,SELECT COUNT(DISTINCT Nationality) FROM people;,1,match,1,1,1,1,match,0,1143,225,133,23.233,4
+691,EASY,voter_1,What is last date created of votes from the state 'CA'?,SELECT max(created) FROM votes WHERE state  =  'CA',False,low,EASY,SELECT MAX(created) FROM VOTES WHERE state = 'CA',SELECT MAX(created) FROM VOTES WHERE state = 'CA',1,match,1,1,1,1,match,0,1228,286,184,23.098,4
+691,EASY,voter_1,What is last date created of votes from the state 'CA'?,SELECT max(created) FROM votes WHERE state  =  'CA',False,medium,EASY,SELECT MAX(created) FROM VOTES WHERE state = 'CA',SELECT MAX(created) FROM VOTES WHERE state = 'CA',1,match,1,1,1,1,match,0,1228,242,140,23.2,4
+693,EASY,voter_1,What are the distinct states and create time of all votes?,"SELECT DISTINCT state ,  created FROM votes",False,low,EASY,"SELECT DISTINCT state, created FROM VOTES","SELECT DISTINCT state, created FROM VOTES;",1,match,1,1,4,4,match,0,1217,238,147,23.025,4
+693,EASY,voter_1,What are the distinct states and create time of all votes?,"SELECT DISTINCT state ,  created FROM votes",False,medium,EASY,"SELECT DISTINCT state, created FROM VOTES","SELECT DISTINCT state, created FROM VOTES",1,match,1,1,4,4,match,0,1217,255,165,23.105,4
+697,NESTED,voter_1,How many contestants did not get voted?,SELECT count(*) FROM contestants WHERE contestant_number NOT IN ( SELECT contestant_number FROM votes ),False,low,NON-NESTED,SELECT COUNT(*) FROM CONTESTANTS AS c WHERE NOT EXISTS (SELECT 1 FROM VOTES AS v WHERE v.contestant_number = c.contestant_number);,SELECT COUNT(*) FROM CONTESTANTS AS c WHERE NOT EXISTS (SELECT 1 FROM VOTES AS v WHERE v.contestant_number = c.contestant_number);,1,match,1,0,1,1,match,0,1300,399,233,23.077,4
+697,NESTED,voter_1,How many contestants did not get voted?,SELECT count(*) FROM contestants WHERE contestant_number NOT IN ( SELECT contestant_number FROM votes ),False,medium,NON-NESTED,"SELECT COUNT(*) FROM CONTESTANTS AS c
+LEFT JOIN VOTES AS v ON c.contestant_number = v.contestant_number
+WHERE v.contestant_number IS NULL;",SELECT COUNT(*) FROM CONTESTANTS AS c LEFT JOIN VOTES AS v ON c.contestant_number = v.contestant_number WHERE v.contestant_number IS NULL;,1,match,1,0,1,1,match,0,1304,482,310,23.003,4
+699,NON-NESTED,voter_1,"What are the create dates, states, and phone numbers of the votes that were for the contestant named 'Tabatha Gehling'?","SELECT T2.created ,  T2.state ,  T2.phone_number FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number WHERE T1.contestant_name  =  'Tabatha Gehling'",False,low,NON-NESTED,"SELECT v.created, v.state, v.phone_number FROM VOTES AS v JOIN CONTESTANTS AS c ON v.contestant_number = c.contestant_number WHERE c.contestant_name = 'Tabatha Gehling';","SELECT v.created, v.state, v.phone_number FROM VOTES AS v JOIN CONTESTANTS AS c ON v.contestant_number = c.contestant_number WHERE c.contestant_name = 'Tabatha Gehling';",1,match,1,0,1,1,match,0,1443,298,84,24.109,4
+699,NON-NESTED,voter_1,"What are the create dates, states, and phone numbers of the votes that were for the contestant named 'Tabatha Gehling'?","SELECT T2.created ,  T2.state ,  T2.phone_number FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number WHERE T1.contestant_name  =  'Tabatha Gehling'",False,medium,NON-NESTED,"SELECT VOTES.created, VOTES.state, VOTES.phone_number
+FROM VOTES
+JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number
+WHERE CONTESTANTS.contestant_name = 'Tabatha Gehling';","SELECT VOTES.created, VOTES.state, VOTES.phone_number
+FROM VOTES
+JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number
+WHERE CONTESTANTS.contestant_name = 'Tabatha Gehling';",1,match,1,0,1,1,match,0,1450,369,139,23.178,4
+700,NESTED,voter_1,List the area codes in which voters voted both for the contestant 'Tabatha Gehling' and the contestant 'Kelly Clauss'.,SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN area_code_state AS T3 ON T2.state  =  T3.state WHERE T1.contestant_name  =  'Tabatha Gehling' INTERSECT SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN area_code_state AS T3 ON T2.state  =  T3.state WHERE T1.contestant_name  =  'Kelly Clauss',False,low,NESTED,SELECT area_code FROM AREA_CODE_STATE WHERE state IN (SELECT VOTES.state FROM VOTES JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number WHERE CONTESTANTS.contestant_name = 'Tabatha Gehling') AND state IN (SELECT VOTES.state FROM VOTES JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number WHERE CONTESTANTS.contestant_name = 'Kelly Clauss'),SELECT area_code FROM AREA_CODE_STATE WHERE state IN (SELECT VOTES.state FROM VOTES JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number WHERE CONTESTANTS.contestant_name = 'Tabatha Gehling') AND state IN (SELECT VOTES.state FROM VOTES JOIN CONTESTANTS ON VOTES.contestant_number = CONTESTANTS.contestant_number WHERE CONTESTANTS.contestant_name = 'Kelly Clauss'),1,match,1,0,14,14,match,0,1559,852,500,24.296,4
+700,NESTED,voter_1,List the area codes in which voters voted both for the contestant 'Tabatha Gehling' and the contestant 'Kelly Clauss'.,SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN area_code_state AS T3 ON T2.state  =  T3.state WHERE T1.contestant_name  =  'Tabatha Gehling' INTERSECT SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN area_code_state AS T3 ON T2.state  =  T3.state WHERE T1.contestant_name  =  'Kelly Clauss',False,medium,NON-NESTED,"SELECT substr(v.phone_number, 1, 3) AS area_code
+FROM VOTES AS v
+JOIN CONTESTANTS AS c ON c.contestant_number = v.contestant_number
+WHERE c.contestant_name IN ('Tabatha Gehling', 'Kelly Clauss')
+GROUP BY substr(v.phone_number, 1, 3)
+HAVING COUNT(DISTINCT c.contestant_name) = 2;","SELECT substr(v.phone_number, 1, 3) AS area_code
+FROM VOTES AS v
+JOIN CONTESTANTS AS c ON c.contestant_number = v.contestant_number
+WHERE c.contestant_name IN ('Tabatha Gehling', 'Kelly Clauss')
+GROUP BY substr(v.phone_number, 1, 3)
+HAVING COUNT(DISTINCT c.contestant_name) = 2;",0,row count,0,0,14,0,row count,0,1475,1214,912,23.487,4
+708,EASY,world_1,Which continent is Anguilla in?,"SELECT Continent FROM country WHERE Name  =  ""Anguilla""",False,low,EASY,SELECT Continent FROM country WHERE Name = 'Anguilla',SELECT Continent FROM country WHERE Name = 'Anguilla',1,match,1,0,1,1,match,0,1304,156,56,23.034,4
+708,EASY,world_1,Which continent is Anguilla in?,"SELECT Continent FROM country WHERE Name  =  ""Anguilla""",False,medium,EASY,SELECT Continent FROM country WHERE Name = 'Anguilla',SELECT Continent FROM country WHERE Name = 'Anguilla',1,match,1,0,1,1,match,0,1304,206,104,22.561,4
+722,EASY,world_1,What is the total population and maximum GNP in Asia?,"SELECT sum(Population) ,  max(GNP) FROM country WHERE Continent  =  ""Asia""",False,low,EASY,"SELECT SUM(Population), MAX(GNP) FROM country WHERE Continent = 'Asia'","SELECT SUM(Population), MAX(GNP) FROM country WHERE Continent = 'Asia'",1,match,1,0,1,1,match,0,1334,268,151,23.607,4
+722,EASY,world_1,What is the total population and maximum GNP in Asia?,"SELECT sum(Population) ,  max(GNP) FROM country WHERE Continent  =  ""Asia""",False,medium,EASY,"SELECT SUM(Population), MAX(GNP) FROM country WHERE Continent = 'Asia'","SELECT SUM(Population), MAX(GNP) FROM country WHERE Continent = 'Asia'",1,match,1,0,1,1,match,0,1334,291,172,22.528,4
+740,NON-NESTED,world_1,What is name of the country that speaks the largest number of languages?,SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Name ORDER BY COUNT(*) DESC LIMIT 1,True,low,NON-NESTED,"SELECT c.Name FROM country AS c JOIN countrylanguage AS cl ON cl.CountryCode = c.Code GROUP BY c.Code, c.Name ORDER BY COUNT(cl.Language) DESC LIMIT 1;","SELECT c.Name FROM country AS c JOIN countrylanguage AS cl ON cl.CountryCode = c.Code GROUP BY c.Code, c.Name ORDER BY COUNT(cl.Language) DESC LIMIT 1;",0,values or column order,0,0,1,1,values or column order,0,1409,443,278,22.527,4
+740,NON-NESTED,world_1,What is name of the country that speaks the largest number of languages?,SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Name ORDER BY COUNT(*) DESC LIMIT 1,True,medium,NESTED,"SELECT country.Name FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode GROUP BY country.Code, country.Name ORDER BY COUNT(countrylanguage.Language) DESC LIMIT 1","SELECT country.Name FROM country JOIN countrylanguage ON country.Code = countrylanguage.CountryCode GROUP BY country.Code, country.Name ORDER BY COUNT(DISTINCT countrylanguage.Language) DESC LIMIT 1",0,values or column order,0,0,1,1,values or column order,1,1422,606,438,22.794,4
+744,NESTED,world_1,How many countries speak both English and Dutch?,"SELECT COUNT(*) FROM (SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  ""English"" INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  ""Dutch"")",False,low,NON-NESTED,SELECT COUNT(DISTINCT e.CountryCode) FROM countrylanguage AS e JOIN countrylanguage AS d ON d.CountryCode = e.CountryCode WHERE e.Language = 'English' AND d.Language = 'Dutch';,SELECT COUNT(DISTINCT e.CountryCode) FROM countrylanguage AS e JOIN countrylanguage AS d ON d.CountryCode = e.CountryCode WHERE e.Language = 'English' AND d.Language = 'Dutch';,1,match,1,0,1,1,match,0,1370,472,309,22.751,4
+744,NESTED,world_1,How many countries speak both English and Dutch?,"SELECT COUNT(*) FROM (SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  ""English"" INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  ""Dutch"")",False,medium,NON-NESTED,"SELECT COUNT(*) FROM (SELECT CountryCode FROM countrylanguage WHERE Language IN ('English', 'Dutch') GROUP BY CountryCode HAVING COUNT(DISTINCT Language) = 2)","SELECT COUNT(*) FROM (SELECT CountryCode FROM countrylanguage WHERE Language IN ('English', 'Dutch') GROUP BY CountryCode HAVING COUNT(DISTINCT Language) = 2)",1,match,1,0,1,1,match,0,1365,603,450,22.535,4
+754,NESTED,world_1,What are the countries where either English or Dutch is the official language ?,"select t1.name from country as t1 join countrylanguage as t2 on t1.code  =  t2.countrycode where t2.language  =  ""english"" and isofficial  =  ""t"" union select t1.name from country as t1 join countrylanguage as t2 on t1.code  =  t2.countrycode where t2.language  =  ""dutch"" and isofficial  =  ""t""",False,low,NON-NESTED,"SELECT DISTINCT country.Name
+FROM country
+JOIN countrylanguage ON country.Code = countrylanguage.CountryCode
+WHERE countrylanguage.Language IN ('English', 'Dutch')
+  AND countrylanguage.IsOfficial = 'T';","SELECT DISTINCT country.Name
+FROM country
+JOIN countrylanguage ON country.Code = countrylanguage.CountryCode
+WHERE countrylanguage.Language IN ('English', 'Dutch')
+  AND countrylanguage.IsOfficial = 'T';",0,row count,0,0,0,48,row count,0,1420,322,144,22.231,4
+754,NESTED,world_1,What are the countries where either English or Dutch is the official language ?,"select t1.name from country as t1 join countrylanguage as t2 on t1.code  =  t2.countrycode where t2.language  =  ""english"" and isofficial  =  ""t"" union select t1.name from country as t1 join countrylanguage as t2 on t1.code  =  t2.countrycode where t2.language  =  ""dutch"" and isofficial  =  ""t""",False,medium,NON-NESTED,"SELECT DISTINCT c.Name
+FROM country AS c
+JOIN countrylanguage AS cl ON c.Code = cl.CountryCode
+WHERE cl.Language IN ('English', 'Dutch')
+  AND cl.IsOfficial = 'T';","SELECT DISTINCT c.Name
+FROM country AS c
+JOIN countrylanguage AS cl ON c.Code = cl.CountryCode
+WHERE cl.Language IN ('English', 'Dutch')
+  AND cl.IsOfficial = 'T';",0,row count,0,0,0,48,row count,0,1441,510,320,22.193,4
+758,NON-NESTED,world_1,Which languages are spoken by only one country in republic governments?,"SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.GovernmentForm  =  ""Republic"" GROUP BY T2.Language HAVING COUNT(*)  =  1",False,low,NON-NESTED,SELECT cl.Language FROM countrylanguage AS cl JOIN country AS c ON cl.CountryCode = c.Code WHERE c.GovernmentForm LIKE '%Republic%' GROUP BY cl.Language HAVING COUNT(DISTINCT cl.CountryCode) = 1,SELECT cl.Language FROM countrylanguage AS cl JOIN country AS c ON cl.CountryCode = c.Code WHERE c.GovernmentForm LIKE '%Republic%' GROUP BY cl.Language HAVING COUNT(DISTINCT cl.CountryCode) = 1,0,row count,0,0,258,306,row count,0,1416,676,489,22.52,4
+758,NON-NESTED,world_1,Which languages are spoken by only one country in republic governments?,"SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.GovernmentForm  =  ""Republic"" GROUP BY T2.Language HAVING COUNT(*)  =  1",False,medium,NON-NESTED,"SELECT cl.Language
+FROM countrylanguage AS cl
+JOIN country AS c ON cl.CountryCode = c.Code
+WHERE c.GovernmentForm LIKE '%Republic%'
+GROUP BY cl.Language
+HAVING COUNT(DISTINCT cl.CountryCode) = 1;","SELECT cl.Language
+FROM countrylanguage AS cl
+JOIN country AS c ON cl.CountryCode = c.Code
+WHERE c.GovernmentForm LIKE '%Republic%'
+GROUP BY cl.Language
+HAVING COUNT(DISTINCT cl.CountryCode) = 1;",0,row count,0,0,258,306,row count,0,1424,772,570,22.569,4
+772,NESTED,world_1,What are the countries that have greater surface area than any country in Europe?,"SELECT Name FROM country WHERE SurfaceArea  >  (SELECT min(SurfaceArea) FROM country WHERE Continent  =  ""Europe"")",False,low,NESTED,SELECT Name FROM country WHERE SurfaceArea > (SELECT MAX(SurfaceArea) FROM country WHERE Continent = 'Europe'),SELECT Name FROM country WHERE SurfaceArea > (SELECT MAX(SurfaceArea) FROM country WHERE Continent = 'Europe'),0,row count,0,0,238,0,row count,0,1397,425,288,22.49,4
+772,NESTED,world_1,What are the countries that have greater surface area than any country in Europe?,"SELECT Name FROM country WHERE SurfaceArea  >  (SELECT min(SurfaceArea) FROM country WHERE Continent  =  ""Europe"")",False,medium,NESTED,SELECT Name FROM country WHERE SurfaceArea > (SELECT MAX(SurfaceArea) FROM country WHERE Continent = 'Europe'),SELECT Name FROM country WHERE SurfaceArea > (SELECT MAX(SurfaceArea) FROM country WHERE Continent = 'Europe');,0,row count,0,0,238,0,row count,0,1396,670,532,22.326,4
+779,NESTED,world_1,Return the country codes for countries that do not speak English.,"SELECT CountryCode FROM countrylanguage EXCEPT SELECT CountryCode FROM countrylanguage WHERE LANGUAGE  =  ""English""",False,low,NESTED,SELECT Code FROM country WHERE NOT EXISTS (SELECT 1 FROM countrylanguage WHERE countrylanguage.CountryCode = country.Code AND countrylanguage.Language = 'English'),SELECT Code FROM country WHERE NOT EXISTS (SELECT 1 FROM countrylanguage WHERE countrylanguage.CountryCode = country.Code AND countrylanguage.Language = 'English'),0,row count,0,0,173,179,row count,0,1406,546,388,21.864,4
+779,NESTED,world_1,Return the country codes for countries that do not speak English.,"SELECT CountryCode FROM countrylanguage EXCEPT SELECT CountryCode FROM countrylanguage WHERE LANGUAGE  =  ""English""",False,medium,NESTED,SELECT Code FROM country WHERE NOT EXISTS (SELECT 1 FROM countrylanguage WHERE countrylanguage.CountryCode = country.Code AND countrylanguage.Language = 'English'),SELECT Code FROM country WHERE NOT EXISTS (SELECT 1 FROM countrylanguage WHERE countrylanguage.CountryCode = country.Code AND countrylanguage.Language = 'English'),0,row count,0,0,173,179,row count,0,1401,439,286,21.841,4
+800,NON-NESTED,world_1,What are the names and areas of countries with the top 5 largest area?,"SELECT Name ,  SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5",True,low,NON-NESTED,"SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;","SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;",1,match,1,1,5,5,match,0,1363,228,121,21.384,4
+800,NON-NESTED,world_1,What are the names and areas of countries with the top 5 largest area?,"SELECT Name ,  SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5",True,medium,NON-NESTED,"SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;","SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;",1,match,1,1,5,5,match,0,1363,272,163,21.181,4
+802,NON-NESTED,world_1,What are names of countries with the top 3 largest population?,SELECT Name FROM country ORDER BY Population DESC LIMIT 3,True,low,NON-NESTED,SELECT Name FROM country ORDER BY Population DESC LIMIT 3;,SELECT Name FROM country ORDER BY Population DESC LIMIT 3;,1,match,1,1,3,3,match,0,1347,198,99,20.592,4
+802,NON-NESTED,world_1,What are names of countries with the top 3 largest population?,SELECT Name FROM country ORDER BY Population DESC LIMIT 3,True,medium,NON-NESTED,SELECT Name FROM country ORDER BY Population DESC LIMIT 3;,SELECT Name FROM country ORDER BY Population DESC LIMIT 3;,1,match,1,1,3,3,match,0,1347,292,191,20.674,4
+810,EASY,world_1,What is the total population and average area of countries in the continent of North America whose area is bigger than 3000 ?,"select sum(population) ,  avg(surfacearea) from country where continent  =  ""north america"" and surfacearea  >  3000",False,low,NON-NESTED,"SELECT SUM(Population), AVG(SurfaceArea) FROM country WHERE Continent = 'North America' AND SurfaceArea > 3000;","SELECT SUM(Population), AVG(SurfaceArea) FROM country WHERE Continent = 'North America' AND SurfaceArea > 3000;",0,values or column order,0,0,1,1,values or column order,0,1436,260,117,22.414,4
+810,EASY,world_1,What is the total population and average area of countries in the continent of North America whose area is bigger than 3000 ?,"select sum(population) ,  avg(surfacearea) from country where continent  =  ""north america"" and surfacearea  >  3000",False,medium,EASY,"SELECT SUM(Population), AVG(SurfaceArea) FROM country WHERE Continent = 'North America' AND SurfaceArea > 3000","SELECT SUM(Population), AVG(SurfaceArea) FROM country WHERE Continent = 'North America' AND SurfaceArea > 3000",0,values or column order,0,0,1,1,values or column order,0,1406,323,182,22.074,4
+827,EASY,orchestra,"Return the names of conductors that do not have the nationality ""USA"".",SELECT Name FROM conductor WHERE Nationality != 'USA',False,low,EASY,SELECT Name FROM conductor WHERE Nationality <> 'USA',SELECT Name FROM conductor WHERE Nationality <> 'USA';,1,match,1,0,6,6,match,0,1442,92,0,21.769,4
+827,EASY,orchestra,"Return the names of conductors that do not have the nationality ""USA"".",SELECT Name FROM conductor WHERE Nationality != 'USA',False,medium,EASY,SELECT Name FROM conductor WHERE Nationality <> 'USA',SELECT Name FROM conductor WHERE Nationality <> 'USA';,1,match,1,0,6,6,match,0,1442,225,125,21.943,4
+840,NON-NESTED,orchestra,Show the names of conductors and the orchestras they have conducted.,"SELECT T1.Name ,  T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID",False,low,NON-NESTED,"SELECT c.Name, o.Orchestra FROM conductor AS c JOIN orchestra AS o ON o.Conductor_ID = c.Conductor_ID;","SELECT c.Name, o.Orchestra FROM conductor AS c JOIN orchestra AS o ON o.Conductor_ID = c.Conductor_ID;",1,match,1,0,12,12,match,0,1500,255,119,22.098,4
+840,NON-NESTED,orchestra,Show the names of conductors and the orchestras they have conducted.,"SELECT T1.Name ,  T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID",False,medium,NON-NESTED,"SELECT c.Name, o.Orchestra
+FROM conductor AS c
+JOIN orchestra AS o ON o.Conductor_ID = c.Conductor_ID;","SELECT c.Name, o.Orchestra
+FROM conductor AS c
+JOIN orchestra AS o ON o.Conductor_ID = c.Conductor_ID;",1,match,1,0,12,12,match,0,1530,272,118,21.991,4
+855,NESTED,orchestra,What are the orchestras that do not have any performances?,SELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance),False,low,NESTED,SELECT Orchestra FROM orchestra WHERE NOT EXISTS (SELECT 1 FROM performance WHERE performance.Orchestra_ID = orchestra.Orchestra_ID),SELECT Orchestra FROM orchestra WHERE NOT EXISTS (SELECT 1 FROM performance WHERE performance.Orchestra_ID = orchestra.Orchestra_ID);,1,match,1,0,1,1,match,0,1520,211,67,21.963,4
+855,NESTED,orchestra,What are the orchestras that do not have any performances?,SELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance),False,medium,NESTED,SELECT Orchestra FROM orchestra WHERE NOT EXISTS (SELECT 1 FROM performance WHERE performance.Orchestra_ID = orchestra.Orchestra_ID),SELECT Orchestra FROM orchestra WHERE NOT EXISTS (SELECT 1 FROM performance WHERE performance.Orchestra_ID = orchestra.Orchestra_ID);,1,match,1,0,1,1,match,0,1519,318,171,21.762,4
+858,EASY,orchestra,"Find the number of orchestras whose record format is ""CD"" or ""DVD"".","SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  ""CD"" OR Major_Record_Format  =  ""DVD""",False,low,EASY,"SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD')","SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD')",1,match,1,0,1,1,match,0,1467,191,80,21.723,4
+858,EASY,orchestra,"Find the number of orchestras whose record format is ""CD"" or ""DVD"".","SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  ""CD"" OR Major_Record_Format  =  ""DVD""",False,medium,EASY,"SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD')","SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD')",1,match,1,0,1,1,match,0,1467,272,157,21.584,4
+866,EASY,network_1,Show all the grades of the high schoolers.,SELECT grade FROM Highschooler,False,low,EASY,SELECT grade FROM Highschooler;,SELECT grade FROM Highschooler;,1,match,1,1,16,16,match,0,1179,99,20,21.322,4
+866,EASY,network_1,Show all the grades of the high schoolers.,SELECT grade FROM Highschooler,False,medium,EASY,SELECT grade FROM Highschooler,SELECT grade FROM Highschooler,1,match,1,1,16,16,match,0,1179,149,68,21.359,4
+867,EASY,network_1,What is the grade of each high schooler?,SELECT grade FROM Highschooler,False,low,EASY,SELECT grade FROM Highschooler,SELECT grade FROM Highschooler;,1,match,1,1,16,16,match,0,1179,160,82,21.437,4
+867,EASY,network_1,What is the grade of each high schooler?,SELECT grade FROM Highschooler,False,medium,EASY,SELECT grade FROM Highschooler,SELECT grade FROM Highschooler,1,match,1,1,16,16,match,0,1191,280,192,21.368,4
+871,EASY,network_1,What are the names of all high schoolers in grade 10?,SELECT name FROM Highschooler WHERE grade  =  10,False,low,EASY,SELECT name FROM Highschooler WHERE grade = 10,SELECT name FROM Highschooler WHERE grade = 10,1,match,1,1,4,4,match,0,1215,114,20,21.148,4
+871,EASY,network_1,What are the names of all high schoolers in grade 10?,SELECT name FROM Highschooler WHERE grade  =  10,False,medium,EASY,SELECT name FROM Highschooler WHERE grade = 10,SELECT name FROM Highschooler WHERE grade = 10,1,match,1,1,4,4,match,0,1215,145,49,21.037,4
+882,NON-NESTED,network_1,Show the student IDs and numbers of friends corresponding to each.,"SELECT student_id ,  count(*) FROM Friend GROUP BY student_id",False,low,NON-NESTED,"SELECT student_id, COUNT(friend_id) FROM Friend GROUP BY student_id;","SELECT student_id, COUNT(friend_id) FROM Friend GROUP BY student_id;",1,match,1,0,14,14,match,0,1233,529,425,24.431,4
+882,NON-NESTED,network_1,Show the student IDs and numbers of friends corresponding to each.,"SELECT student_id ,  count(*) FROM Friend GROUP BY student_id",False,medium,NON-NESTED,"SELECT h.ID, COUNT(f.friend_id)
+FROM Highschooler AS h
+LEFT JOIN Friend AS f ON f.student_id = h.ID
+GROUP BY h.ID;","SELECT h.ID, COUNT(f.friend_id)
+FROM Highschooler AS h
+LEFT JOIN Friend AS f ON f.student_id = h.ID
+GROUP BY h.ID;",0,row count,0,0,14,16,row count,0,1252,581,435,23.89,4
+890,NON-NESTED,network_1,Show the names of all of the high schooler Kyle's friends.,"SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  ""Kyle""",False,low,NON-NESTED,SELECT friend.name FROM Highschooler AS k JOIN Friend AS f ON f.student_id = k.ID JOIN Highschooler AS friend ON friend.ID = f.friend_id WHERE k.name = 'Kyle';,SELECT friend.name FROM Highschooler AS k JOIN Friend AS f ON f.student_id = k.ID JOIN Highschooler AS friend ON friend.ID = f.friend_id WHERE k.name = 'Kyle';,1,match,1,0,1,1,match,0,1331,635,451,24.226,4
+890,NON-NESTED,network_1,Show the names of all of the high schooler Kyle's friends.,"SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  ""Kyle""",False,medium,NON-NESTED,"SELECT friend.name
+FROM Highschooler AS kyle
+JOIN Friend ON Friend.student_id = kyle.ID
+JOIN Highschooler AS friend ON Friend.friend_id = friend.ID
+WHERE kyle.name = 'Kyle';","SELECT friend.name
+FROM Highschooler AS kyle
+JOIN Friend ON Friend.student_id = kyle.ID
+JOIN Highschooler AS friend ON Friend.friend_id = friend.ID
+WHERE kyle.name = 'Kyle';",1,match,1,0,1,1,match,0,1336,616,420,23.78,4
+897,NESTED,network_1,What are the names of students who have no friends?,SELECT name FROM Highschooler EXCEPT SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id,False,low,NESTED,SELECT name FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend),SELECT name FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend UNION SELECT friend_id FROM Friend),1,match,0,0,2,0,row count,1,1282,408,269,24.443,4
+897,NESTED,network_1,What are the names of students who have no friends?,SELECT name FROM Highschooler EXCEPT SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id,False,medium,NON-NESTED,"SELECT h.name
+FROM Highschooler AS h
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+);","SELECT h.name
+FROM Highschooler AS h
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+);",1,match,1,0,2,2,match,0,1282,886,721,24.378,4
+898,NESTED,network_1,Show the ids of high schoolers who have friends and are also liked by someone else.,SELECT student_id FROM Friend INTERSECT SELECT liked_id FROM Likes,False,low,NON-NESTED,"SELECT DISTINCT f.student_id
+FROM Friend AS f
+JOIN Likes AS l ON f.student_id = l.liked_id
+WHERE l.student_id <> f.student_id;","SELECT DISTINCT f.student_id
+FROM Friend AS f
+JOIN Likes AS l ON f.student_id = l.liked_id
+WHERE l.student_id <> f.student_id;",1,match,1,0,8,8,match,0,1316,696,536,23.611,4
+898,NESTED,network_1,Show the ids of high schoolers who have friends and are also liked by someone else.,SELECT student_id FROM Friend INTERSECT SELECT liked_id FROM Likes,False,medium,NON-NESTED,"SELECT h.ID
+FROM Highschooler AS h
+WHERE EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+)
+AND EXISTS (
+    SELECT 1
+    FROM Likes AS l
+    WHERE l.liked_id = h.ID
+      AND l.student_id <> h.ID
+);","SELECT h.ID
+FROM Highschooler AS h
+WHERE EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+)
+AND EXISTS (
+    SELECT 1
+    FROM Likes AS l
+    WHERE l.liked_id = h.ID
+      AND l.student_id <> h.ID
+);",1,match,1,0,8,8,match,0,1375,1090,841,23.749,4
+900,NESTED,network_1,Show name of all students who have some friends and also are liked by someone else.,SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id INTERSECT SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.liked_id  =  T2.id,False,low,NON-NESTED,"SELECT h.name
+FROM Highschooler AS h
+WHERE EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+)
+AND EXISTS (
+    SELECT 1
+    FROM Likes AS l
+    WHERE l.liked_id = h.ID
+      AND l.student_id <> h.ID
+);","SELECT h.name
+FROM Highschooler AS h
+WHERE EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID OR f.friend_id = h.ID
+)
+AND EXISTS (
+    SELECT 1
+    FROM Likes AS l
+    WHERE l.liked_id = h.ID
+      AND l.student_id <> h.ID
+);",1,match,1,0,8,8,match,1,1393,949,684,24.33,4
+900,NESTED,network_1,Show name of all students who have some friends and also are liked by someone else.,SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id INTERSECT SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.liked_id  =  T2.id,False,medium,NON-NESTED,"SELECT h.name
+FROM Highschooler AS h
+WHERE EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+)
+AND EXISTS (
+    SELECT 1
+    FROM Likes AS l
+    WHERE l.liked_id = h.ID
+      AND l.student_id <> h.ID
+);","SELECT h.name
+FROM Highschooler AS h
+WHERE EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+)
+AND EXISTS (
+    SELECT 1
+    FROM Likes AS l
+    WHERE l.liked_id = h.ID
+      AND l.student_id <> h.ID
+);",1,match,1,0,8,8,match,0,1393,1259,1001,23.746,4
+901,NESTED,network_1,What are the names of high schoolers who both have friends and are liked?,SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id INTERSECT SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.liked_id  =  T2.id,False,low,NON-NESTED,"SELECT DISTINCT h.name
+FROM Highschooler AS h
+JOIN Friend AS f ON h.ID = f.student_id
+JOIN Likes AS l ON h.ID = l.liked_id;","SELECT h.name
+FROM Highschooler AS h
+WHERE EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+)
+AND EXISTS (
+    SELECT 1
+    FROM Likes AS l
+    WHERE l.liked_id = h.ID
+);",1,match,1,0,8,8,match,1,1337,922,716,24.677,4
+901,NESTED,network_1,What are the names of high schoolers who both have friends and are liked?,SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id INTERSECT SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.liked_id  =  T2.id,False,medium,NON-NESTED,"SELECT h.name
+FROM Highschooler AS h
+WHERE EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+)
+AND EXISTS (
+    SELECT 1
+    FROM Likes AS l
+    WHERE l.liked_id = h.ID
+);","SELECT h.name
+FROM Highschooler AS h
+WHERE EXISTS (
+    SELECT 1
+    FROM Friend AS f
+    WHERE f.student_id = h.ID
+)
+AND EXISTS (
+    SELECT 1
+    FROM Likes AS l
+    WHERE l.liked_id = h.ID
+);",1,match,1,0,8,8,match,0,1360,799,567,24.057,4
+917,NESTED,network_1,What is the lowest grade of students who do not have any friends?,SELECT min(grade) FROM Highschooler WHERE id NOT IN (SELECT T1.student_id FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id),False,low,NESTED,SELECT MIN(grade) FROM Highschooler WHERE NOT EXISTS (SELECT 1 FROM Friend WHERE Friend.student_id = Highschooler.ID),SELECT MIN(grade) FROM Highschooler WHERE NOT EXISTS (SELECT 1 FROM Friend WHERE Friend.student_id = Highschooler.ID),1,match,1,0,1,1,match,0,1301,367,216,23.681,4
+917,NESTED,network_1,What is the lowest grade of students who do not have any friends?,SELECT min(grade) FROM Highschooler WHERE id NOT IN (SELECT T1.student_id FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id),False,medium,NON-NESTED,SELECT MIN(h.grade) FROM Highschooler AS h WHERE NOT EXISTS (SELECT 1 FROM Friend AS f WHERE f.student_id = h.ID);,SELECT MIN(h.grade) FROM Highschooler AS h WHERE NOT EXISTS (SELECT 1 FROM Friend AS f WHERE f.student_id = h.ID);,1,match,1,0,1,1,match,0,1288,713,562,24.374,4
+922,NESTED,dog_kennels,"Which professionals live in the state of Indiana or have done treatment on more than 2 treatments? List his or her id, last name and cell phone.","SELECT professional_id ,  last_name ,  cell_number FROM Professionals WHERE state  =  'Indiana' UNION SELECT T1.professional_id ,  T1.last_name ,  T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >  2",False,low,NON-NESTED,"SELECT p.professional_id, p.last_name, p.cell_number FROM Professionals AS p WHERE p.state = 'Indiana' OR (SELECT COUNT(*) FROM Treatments AS t WHERE t.professional_id = p.professional_id) > 2;","SELECT p.professional_id, p.last_name, p.cell_number FROM Professionals AS p WHERE p.state = 'Indiana' OR (SELECT COUNT(*) FROM Treatments AS t WHERE t.professional_id = p.professional_id) > 2;",1,match,1,0,3,3,match,0,2261,444,233,23.387,4
+922,NESTED,dog_kennels,"Which professionals live in the state of Indiana or have done treatment on more than 2 treatments? List his or her id, last name and cell phone.","SELECT professional_id ,  last_name ,  cell_number FROM Professionals WHERE state  =  'Indiana' UNION SELECT T1.professional_id ,  T1.last_name ,  T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >  2",False,medium,NON-NESTED,"SELECT p.professional_id, p.last_name, p.cell_number
+FROM Professionals AS p
+LEFT JOIN Treatments AS t ON t.professional_id = p.professional_id
+GROUP BY p.professional_id, p.last_name, p.cell_number, p.state
+HAVING p.state = 'Indiana' OR COUNT(t.treatment_id) > 2;","SELECT p.professional_id, p.last_name, p.cell_number
+FROM Professionals AS p
+LEFT JOIN Treatments AS t ON t.professional_id = p.professional_id
+GROUP BY p.professional_id, p.last_name, p.cell_number, p.state
+HAVING p.state = 'Indiana' OR COUNT(t.treatment_id) > 2;",1,match,1,0,3,3,match,0,2271,706,453,24.021,4
+926,NESTED,dog_kennels,Which first names are used for professionals or owners but are not used as dog names?,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,False,low,NESTED,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,1,match,1,1,30,30,match,0,2115,276,158,24.399,4
+926,NESTED,dog_kennels,Which first names are used for professionals or owners but are not used as dog names?,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,False,medium,NESTED,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,1,match,1,1,30,30,match,0,2115,426,304,24.404,4
+927,NESTED,dog_kennels,Find the first names that are used for professionals or owners but are not used as dog names.,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,False,low,NESTED,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,1,match,1,1,30,30,match,0,2123,365,245,24.237,4
+927,NESTED,dog_kennels,Find the first names that are used for professionals or owners but are not used as dog names.,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,False,medium,NESTED,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,1,match,1,1,30,30,match,0,2121,626,506,24.47,4
+935,NON-NESTED,dog_kennels,Which breed do the most dogs have? Give me the breed name.,SELECT T1.breed_name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code  =  T2.breed_code GROUP BY T1.breed_name ORDER BY count(*) DESC LIMIT 1,True,low,NON-NESTED,"SELECT b.breed_name
+FROM Dogs AS d
+JOIN Breeds AS b ON d.breed_code = b.breed_code
+GROUP BY b.breed_code, b.breed_name
+ORDER BY COUNT(*) DESC
+LIMIT 1;","SELECT b.breed_name
+FROM Dogs AS d
+JOIN Breeds AS b ON d.breed_code = b.breed_code
+GROUP BY b.breed_code, b.breed_name
+ORDER BY COUNT(*) DESC
+LIMIT 1;",1,match,1,0,1,1,match,0,2149,421,227,24.177,4
+935,NON-NESTED,dog_kennels,Which breed do the most dogs have? Give me the breed name.,SELECT T1.breed_name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code  =  T2.breed_code GROUP BY T1.breed_name ORDER BY count(*) DESC LIMIT 1,True,medium,NON-NESTED,"SELECT b.breed_name
+FROM Breeds AS b
+JOIN Dogs AS d ON d.breed_code = b.breed_code
+GROUP BY b.breed_code, b.breed_name
+ORDER BY COUNT(*) DESC
+LIMIT 1;","SELECT b.breed_name
+FROM Breeds AS b
+JOIN Dogs AS d ON d.breed_code = b.breed_code
+GROUP BY b.breed_code, b.breed_name
+ORDER BY COUNT(*) DESC
+LIMIT 1;",1,match,1,0,1,1,match,0,2149,453,259,24.152,4
+946,NON-NESTED,dog_kennels,"List the date of each treatment, together with the first name of the professional who operated it.","SELECT T1.date_of_treatment ,  T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id  =  T2.professional_id",False,low,NON-NESTED,"SELECT t.date_of_treatment, p.first_name
+FROM Treatments AS t
+JOIN Professionals AS p ON t.professional_id = p.professional_id;","SELECT t.date_of_treatment, p.first_name
+FROM Treatments AS t
+JOIN Professionals AS p ON t.professional_id = p.professional_id;",1,match,1,0,15,15,match,0,2167,190,31,23.87,4
+946,NON-NESTED,dog_kennels,"List the date of each treatment, together with the first name of the professional who operated it.","SELECT T1.date_of_treatment ,  T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id  =  T2.professional_id",False,medium,NON-NESTED,"SELECT t.date_of_treatment, p.first_name
+FROM Treatments AS t
+JOIN Professionals AS p ON t.professional_id = p.professional_id;","SELECT t.date_of_treatment, p.first_name
+FROM Treatments AS t
+JOIN Professionals AS p ON t.professional_id = p.professional_id;",1,match,1,0,15,15,match,0,2139,249,98,23.661,4
+955,NESTED,dog_kennels,Which dogs are of the rarest breed? Show their names and treatment dates.,"SELECT T1.name ,  T2.date_of_treatment FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id WHERE T1.breed_code  =  ( SELECT breed_code FROM Dogs GROUP BY breed_code ORDER BY count(*) ASC LIMIT 1 )",False,low,NESTED,"SELECT Dogs.name, Treatments.date_of_treatment FROM Dogs JOIN Treatments ON Treatments.dog_id = Dogs.dog_id WHERE (SELECT COUNT(*) FROM Dogs AS d2 WHERE d2.breed_code = Dogs.breed_code OR (d2.breed_code IS NULL AND Dogs.breed_code IS NULL)) = (SELECT MIN(breed_count) FROM (SELECT COUNT(*) AS breed_count FROM Dogs GROUP BY breed_code))","SELECT Dogs.name, Treatments.date_of_treatment FROM Dogs JOIN Treatments ON Treatments.dog_id = Dogs.dog_id WHERE Dogs.breed_code IS NOT NULL AND (SELECT COUNT(*) FROM Dogs AS d2 WHERE d2.breed_code = Dogs.breed_code) = (SELECT MIN(breed_count) FROM (SELECT COUNT(*) AS breed_count FROM Dogs WHERE breed_code IS NOT NULL GROUP BY breed_code))",0,row count,0,0,5,10,row count,1,2256,907,617,24.768,4
+955,NESTED,dog_kennels,Which dogs are of the rarest breed? Show their names and treatment dates.,"SELECT T1.name ,  T2.date_of_treatment FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id WHERE T1.breed_code  =  ( SELECT breed_code FROM Dogs GROUP BY breed_code ORDER BY count(*) ASC LIMIT 1 )",False,medium,NESTED,"SELECT Dogs.name, Treatments.date_of_treatment FROM Dogs JOIN Treatments ON Dogs.dog_id = Treatments.dog_id WHERE Dogs.breed_code IN (SELECT breed_code FROM Dogs GROUP BY breed_code HAVING COUNT(*) = (SELECT MIN(dog_count) FROM (SELECT COUNT(*) AS dog_count FROM Dogs GROUP BY breed_code)))","SELECT Dogs.name, Treatments.date_of_treatment FROM Dogs JOIN Treatments ON Dogs.dog_id = Treatments.dog_id WHERE Dogs.breed_code IN (SELECT breed_code FROM Dogs GROUP BY breed_code HAVING COUNT(*) = (SELECT MIN(dog_count) FROM (SELECT COUNT(*) AS dog_count FROM Dogs GROUP BY breed_code)))",0,row count,0,0,5,10,row count,0,2209,749,507,23.832,4
+982,NESTED,dog_kennels,How many professionals did not operate any treatment on dogs?,SELECT count(*) FROM Professionals WHERE professional_id NOT IN ( SELECT professional_id FROM Treatments ),False,low,NESTED,SELECT COUNT(*) FROM Professionals p WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.professional_id = p.professional_id),SELECT COUNT(*) FROM Professionals p WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.professional_id = p.professional_id),1,match,1,0,1,1,match,0,2118,260,111,23.523,4
+982,NESTED,dog_kennels,How many professionals did not operate any treatment on dogs?,SELECT count(*) FROM Professionals WHERE professional_id NOT IN ( SELECT professional_id FROM Treatments ),False,medium,NESTED,SELECT COUNT(*) FROM Professionals p WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.professional_id = p.professional_id),SELECT COUNT(*) FROM Professionals p WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.professional_id = p.professional_id),1,match,1,0,1,1,match,0,2120,362,209,23.479,4
+987,EASY,dog_kennels,Compute the average age of all the dogs.,SELECT avg(age) FROM Dogs,False,low,EASY,SELECT AVG(age) FROM Dogs,SELECT AVG(age) FROM Dogs,1,match,1,1,1,1,match,0,2003,73,0,23.217,4
+987,EASY,dog_kennels,Compute the average age of all the dogs.,SELECT avg(age) FROM Dogs,False,medium,EASY,SELECT AVG(age) FROM Dogs,SELECT AVG(age) FROM Dogs;,1,match,1,1,1,1,match,0,2003,137,59,23.188,4
+992,EASY,dog_kennels,How much does the most expensive charge type costs?,SELECT max(charge_amount) FROM Charges,False,low,NON-NESTED,"SELECT charge_type, charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1;",SELECT MAX(charge_amount) AS charge_amount FROM Charges;,0,column count,1,0,1,1,match,1,2063,350,247,23.663,4
+992,EASY,dog_kennels,How much does the most expensive charge type costs?,SELECT max(charge_amount) FROM Charges,False,medium,EASY,"SELECT charge_type, charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1",SELECT charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1,0,column count,1,0,1,1,match,1,2033,384,279,23.256,4
+997,EASY,dog_kennels,Find the distinct breed type and size type combinations for dogs.,"SELECT DISTINCT breed_code ,  size_code FROM dogs",False,low,NON-NESTED,"SELECT DISTINCT b.breed_name, s.size_description FROM Dogs AS d JOIN Breeds AS b ON d.breed_code = b.breed_code JOIN Sizes AS s ON d.size_code = s.size_code;","SELECT DISTINCT b.breed_name, s.size_description FROM Dogs AS d JOIN Breeds AS b ON d.breed_code = b.breed_code JOIN Sizes AS s ON d.size_code = s.size_code;",0,values or column order,0,0,7,7,values or column order,0,2136,209,34,25.285,4
+997,EASY,dog_kennels,Find the distinct breed type and size type combinations for dogs.,"SELECT DISTINCT breed_code ,  size_code FROM dogs",False,medium,NON-NESTED,"SELECT DISTINCT b.breed_name, s.size_description
+FROM Dogs AS d
+JOIN Breeds AS b ON d.breed_code = b.breed_code
+JOIN Sizes AS s ON d.size_code = s.size_code;","SELECT DISTINCT b.breed_name, s.size_description
+FROM Dogs AS d
+JOIN Breeds AS b ON d.breed_code = b.breed_code
+JOIN Sizes AS s ON d.size_code = s.size_code;",0,values or column order,0,0,7,7,values or column order,0,2161,359,163,25.495,4
+999,NON-NESTED,dog_kennels,What are each professional's first name and description of the treatment they have performed?,"SELECT DISTINCT T1.first_name ,  T3.treatment_type_description FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id JOIN Treatment_types AS T3 ON T2.treatment_type_code  =  T3.treatment_type_code",False,low,NON-NESTED,"SELECT p.first_name, tt.treatment_type_description
+FROM Professionals AS p
+JOIN Treatments AS t ON t.professional_id = p.professional_id
+JOIN Treatment_Types AS tt ON tt.treatment_type_code = t.treatment_type_code;","SELECT p.first_name, tt.treatment_type_description
+FROM Professionals AS p
+JOIN Treatments AS t ON t.professional_id = p.professional_id
+JOIN Treatment_Types AS tt ON tt.treatment_type_code = t.treatment_type_code;",0,row count,0,0,12,15,row count,0,2242,354,122,25.232,4
+999,NON-NESTED,dog_kennels,What are each professional's first name and description of the treatment they have performed?,"SELECT DISTINCT T1.first_name ,  T3.treatment_type_description FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id JOIN Treatment_types AS T3 ON T2.treatment_type_code  =  T3.treatment_type_code",False,medium,NON-NESTED,"SELECT Professionals.first_name, Treatment_Types.treatment_type_description
+FROM Professionals
+JOIN Treatments ON Professionals.professional_id = Treatments.professional_id
+JOIN Treatment_Types ON Treatments.treatment_type_code = Treatment_Types.treatment_type_code;","SELECT Professionals.first_name, Treatment_Types.treatment_type_description
+FROM Professionals
+JOIN Treatments ON Professionals.professional_id = Treatments.professional_id
+JOIN Treatment_Types ON Treatments.treatment_type_code = Treatment_Types.treatment_type_code;",0,row count,0,0,12,15,row count,0,2240,426,196,25.353,4
+1028,NESTED,singer,Show the citizenship shared by singers with birth year before 1945 and after 1955.,SELECT Citizenship FROM singer WHERE Birth_Year  <  1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year  >  1955,False,low,NESTED,SELECT Citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year > 1955,SELECT Citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year > 1955,1,match,1,1,1,1,match,0,1263,327,164,25.114,4
+1028,NESTED,singer,Show the citizenship shared by singers with birth year before 1945 and after 1955.,SELECT Citizenship FROM singer WHERE Birth_Year  <  1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year  >  1955,False,medium,NESTED,SELECT Citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year > 1955,SELECT Citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year > 1955,1,match,1,1,1,1,match,0,1251,637,484,24.991,4

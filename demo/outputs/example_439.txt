@@ -1,0 +1,24 @@
+Spider #439 | wta_1 | EASY
+Find the highest rank of losers in all matches.
+
+Reference: SELECT min(loser_rank) FROM matches
+Result: 1 row(s), 1 column(s)
+   (1,)
+
+GPT-6 Luna / low
+1. Schema links: {"columns": ["matches.loser_rank"], "joins": [], "values": []}
+2. Route: EASY 
+3. Draft: SELECT MAX(loser_rank) FROM matches
+4. Final: SELECT MAX(loser_rank) FROM matches
+Result: 1 row(s), 1 column(s)
+   (112,)
+Matches the reference result: no
+
+GPT-6 Luna / medium
+1. Schema links: {"columns": ["matches.loser_rank"], "joins": [], "values": []}
+2. Route: EASY 
+3. Draft: SELECT MIN(loser_rank) FROM matches
+4. Final: SELECT MIN(loser_rank) FROM matches;
+Result: 1 row(s), 1 column(s)
+   (1,)
+Matches the reference result: yes

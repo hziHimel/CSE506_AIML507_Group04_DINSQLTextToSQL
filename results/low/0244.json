@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "fb982f42b040ff81464e77f5e5211483bae798449966de1c0d6e438ae46b3718",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083831,
+    "seconds": 5.797,
+    "attempts": 1,
+    "input_tokens": 291,
+    "output_tokens": 119,
+    "reasoning_tokens": 75,
+    "output": {
+      "columns": [
+        "airlines.Airline",
+        "flights.Airline"
+      ],
+      "joins": [
+        "airlines.Airline = flights.Airline"
+      ],
+      "values": [
+        "200"
+      ]
+    },
+    "response_sha256": "2ba93eceec04fdff88aa30704b6e14b7680eb052564794a294d550d4ef4ff720"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "68b0db17b2c1cedd021085bbd59fceaef9ad6df5b7a34680461b297a582ff25f",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083837,
+    "seconds": 4.642,
+    "attempts": 1,
+    "input_tokens": 372,
+    "output_tokens": 44,
+    "reasoning_tokens": 21,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "34ab757ff0657385c59df684d7b6ce165cb49a321ff260ef75d7cc37f32f2986"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "53221364a197ee1d9aa6fe03749e0546d0ba3b6f7760d0eac060a5d982fb054f",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083842,
+    "seconds": 6.426,
+    "attempts": 1,
+    "input_tokens": 324,
+    "output_tokens": 201,
+    "reasoning_tokens": 143,
+    "output": {
+      "sql": "SELECT a.Airline\nFROM airlines AS a\nLEFT JOIN flights AS f ON f.Airline = a.Airline\nGROUP BY a.Airline\nHAVING COUNT(f.Airline) < 200"
+    },
+    "response_sha256": "f9efb7547c2aaafcfb779f2c0e5755e60f7267c9e881e97489bf1337574855f3"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "dd0daaf1e616e6e3f46352d5ce7fd114af3909038f1869b59da37488be563ab1",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083848,
+    "seconds": 5.473,
+    "attempts": 1,
+    "input_tokens": 318,
+    "output_tokens": 204,
+    "reasoning_tokens": 146,
+    "output": {
+      "sql": "SELECT a.Airline\nFROM airlines AS a\nLEFT JOIN flights AS f ON f.Airline = a.Airline\nGROUP BY a.Airline\nHAVING COUNT(f.Airline) < 200"
+    },
+    "response_sha256": "2664110ab18669f16ea8414af597b371fc8f88b95ae83be7ebef90cc9325b6e5"
+  }
+]

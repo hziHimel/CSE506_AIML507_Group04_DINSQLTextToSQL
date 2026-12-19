@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "0ca3db9f28b34cf267e30b1519ee9391d396a1de179c38f3affbf468e7efdbaf",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083811,
+    "seconds": 5.179,
+    "attempts": 1,
+    "input_tokens": 366,
+    "output_tokens": 29,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "cars_data.Id",
+        "cars_data.Horsepower"
+      ],
+      "joins": [],
+      "values": [
+        "150"
+      ]
+    },
+    "response_sha256": "5bd42bfa24c60a70e462bafa34ea71d0bff0d73cdf5efd35279c4d5fcc61987c"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "f07a5146dc224a9c3fd9325787fb8ab73e529305d691a6a29de10fdfdaa9a570",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083816,
+    "seconds": 5.455,
+    "attempts": 1,
+    "input_tokens": 434,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "9c7caff367b291631d4e0ecb3972b7af7453c227b57782fd0366c422dcaf6af1"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "d00c24e2a998c056e4db2d23fba52d95d239eac3df6408e73656ad4a0f6ecee1",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083821,
+    "seconds": 5.166,
+    "attempts": 1,
+    "input_tokens": 356,
+    "output_tokens": 74,
+    "reasoning_tokens": 49,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM cars_data WHERE Horsepower > 150"
+    },
+    "response_sha256": "bd42b147a41c231d8d0a30f6a4d1cfef07a913a16d1383a3af173f28f3d20d96"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "68ed79a2cb4eee1d6288fe81646574cc411feda3697b4304ff00b734524ce7cf",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083826,
+    "seconds": 5.105,
+    "attempts": 1,
+    "input_tokens": 360,
+    "output_tokens": 23,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM cars_data WHERE Horsepower > 150"
+    },
+    "response_sha256": "04b3df9ad73c2f4142d173309eb4651c2130adacd6975d79506c0c3482e772a3"
+  }
+]

@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "c8e5df97357c3f564c6ea22cd1e00aeebe80a1dc49a3e1c445c9de8dd6f52cfa",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083876,
+    "seconds": 4.932,
+    "attempts": 1,
+    "input_tokens": 642,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Courses.course_id"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "1a46a3acc306f0b27e964c9950445452d699547bffb51768e11261dccf346928"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "1b534a47c2d2e4f2c6fc558835bc9e7a7baeb13591e50e565ba9731c3c1fd82a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083882,
+    "seconds": 5.297,
+    "attempts": 1,
+    "input_tokens": 701,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "14dee016e81feea3e62579e099981bee045df57fa6cc175449e753e8410adbe9"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "8d0500cd17e05094c2f43a0413c090185a2328bc400e03c7967c68c320b8cd36",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083887,
+    "seconds": 5.035,
+    "attempts": 1,
+    "input_tokens": 624,
+    "output_tokens": 16,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Courses"
+    },
+    "response_sha256": "bcc7a7bda2d1a18b382220ef3073e4b1d6b551b5865df1123032235edb704365"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "6ad915c372f10b1ce87c9d4b1e8b34b989f8bbfd00f9902faeafa3dc991e2c31",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083892,
+    "seconds": 4.862,
+    "attempts": 1,
+    "input_tokens": 629,
+    "output_tokens": 16,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM Courses"
+    },
+    "response_sha256": "83ef75bc6dcf74d8971ad6cba3fbaf1eb0aa6c6ea3994518c5590ece551bee06"
+  }
+]

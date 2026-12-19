@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "7376cc6766a5414e908a40168590d85925f83db81de5f9291e1698fab61eaedd",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084033,
+    "seconds": 6.014,
+    "attempts": 1,
+    "input_tokens": 504,
+    "output_tokens": 52,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Treatments.date_of_treatment",
+        "Professionals.first_name",
+        "Treatments.professional_id",
+        "Professionals.professional_id"
+      ],
+      "joins": [
+        "Treatments.professional_id = Professionals.professional_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "e0259d1c5df4a3434f894c42505343708d1a09e61dac2361db7bfec56c0717ac"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "382b31ce803022e304f3c5ff93d4c27f79918c9578c2213d7a6423314048029a",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084038,
+    "seconds": 5.606,
+    "attempts": 1,
+    "input_tokens": 597,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "b2675b7b7a9b0464512ee2e23187bebfeeb4ba6829a3c61fa06e2cfd9719dd8e"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "a0e974de95379b8eb320a47cd146833f11cfa7c47c9f8cd812160455dfef3407",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084044,
+    "seconds": 6.094,
+    "attempts": 1,
+    "input_tokens": 550,
+    "output_tokens": 42,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT t.date_of_treatment, p.first_name\nFROM Treatments AS t\nJOIN Professionals AS p ON t.professional_id = p.professional_id;"
+    },
+    "response_sha256": "a9f03e67511ffd3f948865a157cc1d5caceb5decb837c2fb7e3a6f79141acfa5"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "15a46e2959c4715652a392c1ab38e6aaa0f8b1bf04b9f465ea43f0d35901b116",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084051,
+    "seconds": 6.156,
+    "attempts": 1,
+    "input_tokens": 516,
+    "output_tokens": 75,
+    "reasoning_tokens": 31,
+    "output": {
+      "sql": "SELECT t.date_of_treatment, p.first_name\nFROM Treatments AS t\nJOIN Professionals AS p ON t.professional_id = p.professional_id;"
+    },
+    "response_sha256": "6776c8e206c70dc11c41a42f7315a653b59592a8d9a2ec239ce6a79961126b9f"
+  }
+]

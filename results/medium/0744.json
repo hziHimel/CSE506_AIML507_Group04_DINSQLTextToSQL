@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "f4408a4812755ca20ce9b0bfd3eb902856d11e39068558e21fc84ce214f24c65",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083964,
+    "seconds": 6.569,
+    "attempts": 1,
+    "input_tokens": 314,
+    "output_tokens": 236,
+    "reasoning_tokens": 204,
+    "output": {
+      "columns": [
+        "countrylanguage.CountryCode",
+        "countrylanguage.Language"
+      ],
+      "joins": [],
+      "values": [
+        "English",
+        "Dutch"
+      ]
+    },
+    "response_sha256": "7a848cf660d9f7e7e761d7da2e6d123770e5451a84dc5a06d81e442858745e0e"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "72d54a2d128502150e6b7dff02880e7cd444943fc205ea337794e1dcb10e8967",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083970,
+    "seconds": 4.25,
+    "attempts": 1,
+    "input_tokens": 384,
+    "output_tokens": 57,
+    "reasoning_tokens": 34,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "e1de1137dec0e5a561651039f2c1a81ad2e44b61b71af85fa4b849ce6fe08c97"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "36224ef1bf9650a501938127a613c06c5f3d5b19bbb386c1bda61c117be5ea7a",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083975,
+    "seconds": 6.183,
+    "attempts": 1,
+    "input_tokens": 336,
+    "output_tokens": 157,
+    "reasoning_tokens": 108,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM (SELECT CountryCode FROM countrylanguage WHERE Language IN ('English', 'Dutch') GROUP BY CountryCode HAVING COUNT(DISTINCT Language) = 2)"
+    },
+    "response_sha256": "8885a5035947b6668855799f434f53991d8960c38abeb6cd16bcb14c81e3803b"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "d2bdf9c1d6ed79bdbb9f75a145f54cae73fb46e22a0961d7dffd435e2ad562c4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083981,
+    "seconds": 5.533,
+    "attempts": 1,
+    "input_tokens": 331,
+    "output_tokens": 153,
+    "reasoning_tokens": 104,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM (SELECT CountryCode FROM countrylanguage WHERE Language IN ('English', 'Dutch') GROUP BY CountryCode HAVING COUNT(DISTINCT Language) = 2)"
+    },
+    "response_sha256": "db69221c400a99bd8ae3a8ea23f0da1b4717e700ec9a6ac6cd4b8c152978a7cc"
+  }
+]

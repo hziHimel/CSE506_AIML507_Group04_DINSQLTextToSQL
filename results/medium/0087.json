@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "d83eedff6fbdb2e6fc33dfd4be29c8584fb909217c12e79f5d339a70f0393cad",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083810,
+    "seconds": 5.754,
+    "attempts": 1,
+    "input_tokens": 358,
+    "output_tokens": 71,
+    "reasoning_tokens": 46,
+    "output": {
+      "columns": [
+        "continents.ContId"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "9274dad192b7e1edd9b4a4039c6629578b9979cda75d28ae98d109662435b6d0"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "9ab46a02aa4d7162ed36d18f09c9fd32485ddbdc336d13d9191aa40a535af69d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083816,
+    "seconds": 4.943,
+    "attempts": 1,
+    "input_tokens": 419,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "b79d2b58c643817c55931ea1f5501e196c8f4171cd4f86722be6b054a9fe24d1"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "74a867046eb26f181633c434a5540ef4c1652d5db790909ab61ca82efb4bc0cc",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083821,
+    "seconds": 5.183,
+    "attempts": 1,
+    "input_tokens": 342,
+    "output_tokens": 42,
+    "reasoning_tokens": 24,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM continents"
+    },
+    "response_sha256": "938084ae9a0cead289dc374dc3eeada519825ba145a0d253108c393f703bdad0"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "16fa468bdd76af01a3fdb7de4d966d114afc75523b99504f7fb52b714853892f",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083826,
+    "seconds": 5.283,
+    "attempts": 1,
+    "input_tokens": 345,
+    "output_tokens": 39,
+    "reasoning_tokens": 21,
+    "output": {
+      "sql": "SELECT COUNT(*) FROM continents"
+    },
+    "response_sha256": "5507846afa6477e74ef66b38727964b421f3933ad3213ec5fb8bb6cb7602bfd6"
+  }
+]

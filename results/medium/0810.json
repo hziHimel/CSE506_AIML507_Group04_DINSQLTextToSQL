@@ -1,0 +1,76 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "d210cf2a4b6db501e21401c21b79730c97fd9e6c56fb6964947e3bdb0e0333d0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083986,
+    "seconds": 5.575,
+    "attempts": 1,
+    "input_tokens": 330,
+    "output_tokens": 83,
+    "reasoning_tokens": 45,
+    "output": {
+      "columns": [
+        "country.Population",
+        "country.SurfaceArea",
+        "country.Continent"
+      ],
+      "joins": [],
+      "values": [
+        "North America",
+        "3000"
+      ]
+    },
+    "response_sha256": "f3b637edfaa52dbae32993b3ed899f06dc7ebde3f71cfcf42bd75330daf21f9d"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "8c79e9a13e0e72f630b835de9148fe05a525c7078c06e270e5103d768848f1a9",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083991,
+    "seconds": 4.816,
+    "attempts": 1,
+    "input_tokens": 407,
+    "output_tokens": 51,
+    "reasoning_tokens": 30,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "bf90f39ac84c4020394883f451d9df8d39b45530a873e01eff6e517dbd50a14f"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "aa30206543c2a5202ca13eb94f0412020ecc2135d8a5a15366232fee1e272349",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083997,
+    "seconds": 5.694,
+    "attempts": 1,
+    "input_tokens": 329,
+    "output_tokens": 103,
+    "reasoning_tokens": 62,
+    "output": {
+      "sql": "SELECT SUM(Population), AVG(SurfaceArea) FROM country WHERE Continent = 'North America' AND SurfaceArea > 3000"
+    },
+    "response_sha256": "3bc40eff380802823d904cb0a981303e7e44c1f486397d126797e5736fdeb5c3"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "612e1f7c9a359fafeb7f14af6b2cf2edc4702cb543462038acc98ee30a9a42cf",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084003,
+    "seconds": 5.989,
+    "attempts": 1,
+    "input_tokens": 340,
+    "output_tokens": 86,
+    "reasoning_tokens": 45,
+    "output": {
+      "sql": "SELECT SUM(Population), AVG(SurfaceArea) FROM country WHERE Continent = 'North America' AND SurfaceArea > 3000"
+    },
+    "response_sha256": "cea6b9a475e4891ae3d333c3cb7ce4210a95d1f1d4ad516f3b68772c4e0b8d1b"
+  }
+]

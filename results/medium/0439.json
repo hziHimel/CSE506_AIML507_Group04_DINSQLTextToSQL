@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "d633a67ddf4d31d9cfa6ba11f3518b1d26ba3a6dda0936c5bcb3931d61737fa2",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083876,
+    "seconds": 6.204,
+    "attempts": 1,
+    "input_tokens": 378,
+    "output_tokens": 73,
+    "reasoning_tokens": 49,
+    "output": {
+      "columns": [
+        "matches.loser_rank"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "c2d8b96308e266ce9a43807040dd27e4f94e1c6d71738e3635799bea060745f5"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "1d7afedafb99357543baa0d71d451a8e886a19d26a4223fe7af55cba5ab04e54",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083882,
+    "seconds": 5.21,
+    "attempts": 1,
+    "input_tokens": 438,
+    "output_tokens": 50,
+    "reasoning_tokens": 29,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "a13b4aa741a2356f35d39067ff3c06b6ba836758072086885734bfe74eca1b18"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "0ca540243fbf5aaacf0c72eb41c4c63d55977dfb5eba87d8ddbd410a3c5773bd",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083887,
+    "seconds": 6.365,
+    "attempts": 1,
+    "input_tokens": 361,
+    "output_tokens": 262,
+    "reasoning_tokens": 241,
+    "output": {
+      "sql": "SELECT MIN(loser_rank) FROM matches"
+    },
+    "response_sha256": "d824d3aff2a6c38835f646b781ba2375e390157e0fd43db0bf2e138dcf471004"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "266cbb509feb988e719fed0e823431513dd4cb04f530fee892c5fbd82232dab4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083892,
+    "seconds": 3.533,
+    "attempts": 1,
+    "input_tokens": 368,
+    "output_tokens": 57,
+    "reasoning_tokens": 35,
+    "output": {
+      "sql": "SELECT MIN(loser_rank) FROM matches;"
+    },
+    "response_sha256": "d0a71007c42246e927f0892b0120b0f74d9b4f014dbea654b944afa96aa71c56"
+  }
+]

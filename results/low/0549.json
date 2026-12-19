@@ -1,0 +1,80 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "abaa632a56176c0bf9a832370f7abf477315bd223f8a9b248fe9e4a0047f8886",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083898,
+    "seconds": 6.706,
+    "attempts": 1,
+    "input_tokens": 661,
+    "output_tokens": 143,
+    "reasoning_tokens": 72,
+    "output": {
+      "columns": [
+        "Students.last_name",
+        "Students.current_address_id",
+        "Addresses.address_id",
+        "Addresses.state_province_county",
+        "Student_Enrolment.student_id"
+      ],
+      "joins": [
+        "Students.current_address_id = Addresses.address_id",
+        "Student_Enrolment.student_id = Students.student_id"
+      ],
+      "values": [
+        "North Carolina"
+      ]
+    },
+    "response_sha256": "157c145961303deed8db75cd8f269d096ca70f724d45607b42e122a950dabb57"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "08799b5a6bc7a5181ae9aa5d6ccb70d70b4e0f2950c2837fdaa155afbd1d3fbb",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083903,
+    "seconds": 4.599,
+    "attempts": 1,
+    "input_tokens": 773,
+    "output_tokens": 29,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which students are not registered in any degree program?"
+    },
+    "response_sha256": "99c166ad71c60e08eadad4ac13790faa1b83c1f97775c0052d36c9e06333a7ac"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "898f49f7cc9f251d3c4815c179554b2ddb18b20f8ed3da01d402570a11683a61",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083909,
+    "seconds": 5.738,
+    "attempts": 1,
+    "input_tokens": 742,
+    "output_tokens": 145,
+    "reasoning_tokens": 65,
+    "output": {
+      "sql": "SELECT Students.last_name FROM Students JOIN Addresses ON Students.current_address_id = Addresses.address_id WHERE Addresses.state_province_county = 'North Carolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment WHERE Student_Enrolment.student_id = Students.student_id AND Student_Enrolment.degree_program_id IS NOT NULL)"
+    },
+    "response_sha256": "e8fdcb7e2e98f38b6909783675dd0aa378adf3d50bb5ca64d9fa815abb9eda25"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "cede3c60978edab1cce777386e5a7bcdf9541ad4472eca1170e6c8f85cc1b4eb",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083913,
+    "seconds": 4.817,
+    "attempts": 1,
+    "input_tokens": 709,
+    "output_tokens": 155,
+    "reasoning_tokens": 75,
+    "output": {
+      "sql": "SELECT Students.last_name FROM Students JOIN Addresses ON Students.current_address_id = Addresses.address_id WHERE Addresses.state_province_county = 'North Carolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment WHERE Student_Enrolment.student_id = Students.student_id AND Student_Enrolment.degree_program_id IS NOT NULL);"
+    },
+    "response_sha256": "9e8e60a1d9a39c3def1aaf346bd34e7a73bdcb010d71e945ddcb6a92d4367b54"
+  }
+]

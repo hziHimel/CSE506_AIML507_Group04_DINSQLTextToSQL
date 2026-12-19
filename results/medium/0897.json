@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "f00488767d4e5f01a9583a74860bc3831e4385e4f96ac3cdf1b00d4553b072b3",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084008,
+    "seconds": 5.725,
+    "attempts": 1,
+    "input_tokens": 288,
+    "output_tokens": 97,
+    "reasoning_tokens": 55,
+    "output": {
+      "columns": [
+        "Highschooler.name",
+        "Highschooler.ID",
+        "Friend.student_id"
+      ],
+      "joins": [
+        "Highschooler.ID = Friend.student_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "769cca4da3f85e276d381b87a3ff1197ac5b5f1a0a27e5bb6d1a2511d86b57e7"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "c7a23da10a0ee6ead62361c196c00006129ca95f8dfb1c1f53e8865bf5407067",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084013,
+    "seconds": 6.442,
+    "attempts": 1,
+    "input_tokens": 368,
+    "output_tokens": 341,
+    "reasoning_tokens": 318,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "8372ced89852aabb1a72b7fc0d9c503151c383a623f93b65ccc35ce85e6d996e"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "76bd5e28c9a1d0e2cca1fd9de8a49bcd3239e14697364caf47002c9b8bdc8ceb",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084020,
+    "seconds": 5.631,
+    "attempts": 1,
+    "input_tokens": 321,
+    "output_tokens": 206,
+    "reasoning_tokens": 156,
+    "output": {
+      "sql": "SELECT h.name\nFROM Highschooler AS h\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Friend AS f\n    WHERE f.student_id = h.ID\n);"
+    },
+    "response_sha256": "5562b58c8a8879769701c9ac2466ec967fee37b24278b7a547b229555d00b262"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "96347a47dbf5ece158b1d6d5d0c891e73445c1baf1fc7c7c0ec9d660afdbcb95",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084026,
+    "seconds": 6.58,
+    "attempts": 1,
+    "input_tokens": 305,
+    "output_tokens": 242,
+    "reasoning_tokens": 192,
+    "output": {
+      "sql": "SELECT h.name\nFROM Highschooler AS h\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Friend AS f\n    WHERE f.student_id = h.ID\n);"
+    },
+    "response_sha256": "968eadca51601fb984fbaf698755cb52313809858a1d79f0a9cfb3111ddb9b62"
+  }
+]

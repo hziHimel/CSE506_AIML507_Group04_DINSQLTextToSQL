@@ -1,0 +1,80 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "fc8acf11079cadf4bcb803b0114dd7ad4886a0c8680116b9d310ab65a92c9b1d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083876,
+    "seconds": 7.345,
+    "attempts": 1,
+    "input_tokens": 386,
+    "output_tokens": 249,
+    "reasoning_tokens": 195,
+    "output": {
+      "columns": [
+        "matches.winner_id",
+        "matches.year",
+        "players.player_id",
+        "players.first_name",
+        "players.last_name"
+      ],
+      "joins": [
+        "matches.winner_id = players.player_id"
+      ],
+      "values": [
+        "2013",
+        "2016"
+      ]
+    },
+    "response_sha256": "08b97c8e4958601324b64d88b6953df56cdebd6f7c28e8c9c78372d9a4cf8b37"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "9b30883145332cbc973bfea60667d86601d19cd4bc53cfab95432b15e02b374b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083882,
+    "seconds": 4.093,
+    "attempts": 1,
+    "input_tokens": 481,
+    "output_tokens": 68,
+    "reasoning_tokens": 28,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "Which players won matches in 2013, and which players won matches in 2016?"
+    },
+    "response_sha256": "50679582dd59723eef5f5562850df451daaf988bc088dbc94feac094ce43462a"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "363ace0b45ec6f57e35efa3556183aaf50a6f676077e0b2165563e023cfb65c7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083887,
+    "seconds": 5.418,
+    "attempts": 1,
+    "input_tokens": 459,
+    "output_tokens": 155,
+    "reasoning_tokens": 103,
+    "output": {
+      "sql": "SELECT first_name, last_name FROM players WHERE player_id IN (SELECT winner_id FROM matches WHERE year = 2013 INTERSECT SELECT winner_id FROM matches WHERE year = 2016)"
+    },
+    "response_sha256": "7a6c448c7f230e25fe5a3b6ad25b0d1c40a0ecdf778fb2772698f82aaede10af"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "ea9cc6fea1f83687116429878a7b69d444c972cd881bb8b76c0a67a532642689",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083892,
+    "seconds": 4.696,
+    "attempts": 1,
+    "input_tokens": 406,
+    "output_tokens": 110,
+    "reasoning_tokens": 58,
+    "output": {
+      "sql": "SELECT first_name, last_name FROM players WHERE player_id IN (SELECT winner_id FROM matches WHERE year = 2013 INTERSECT SELECT winner_id FROM matches WHERE year = 2016);"
+    },
+    "response_sha256": "0339020f4eb56fd638f4111f40d8cc1ea64a6326bf9bd689932311bb5d651319"
+  }
+]

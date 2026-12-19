@@ -1,0 +1,79 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "f29dd490ddbc3edf30ee4d3653513a100b37f22d5ef5ab035b8e73da3b5dd066",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084057,
+    "seconds": 6.868,
+    "attempts": 1,
+    "input_tokens": 501,
+    "output_tokens": 118,
+    "reasoning_tokens": 33,
+    "output": {
+      "columns": [
+        "Professionals.first_name",
+        "Professionals.professional_id",
+        "Treatments.professional_id",
+        "Treatments.treatment_type_code",
+        "Treatment_Types.treatment_type_code",
+        "Treatment_Types.treatment_type_description"
+      ],
+      "joins": [
+        "Professionals.professional_id = Treatments.professional_id",
+        "Treatments.treatment_type_code = Treatment_Types.treatment_type_code"
+      ],
+      "values": []
+    },
+    "response_sha256": "6ef5165c900a2ffb9103dd014c9214265cde38fe49453945cf821f87b70c0b20"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "b4b6335d0d92a2329b37d76e4a4bac2e8f79ff5554a9f81b4e076c2bae700802",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084063,
+    "seconds": 5.606,
+    "attempts": 1,
+    "input_tokens": 628,
+    "output_tokens": 21,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "7d2346879ec5372896a890a95b2311076fd2b7954f9360597efa0833a11acb7f"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "2c4eb4bfb292af9df6e14a91177e8c2480ce7861c75bb19fb2258671637f5796",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084070,
+    "seconds": 7.645,
+    "attempts": 1,
+    "input_tokens": 581,
+    "output_tokens": 110,
+    "reasoning_tokens": 47,
+    "output": {
+      "sql": "SELECT p.first_name, tt.treatment_type_description\nFROM Professionals AS p\nJOIN Treatments AS t ON t.professional_id = p.professional_id\nJOIN Treatment_Types AS tt ON tt.treatment_type_code = t.treatment_type_code;"
+    },
+    "response_sha256": "686c95f9d4900deaefe3bf5b33e0ff7b2fa2fde2daa478becc4fd0049710ec29"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "3d3dc6cde3e2c034e285247156cdec7a4ba89980196e80db4550cd38392e58f2",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797084076,
+    "seconds": 5.113,
+    "attempts": 1,
+    "input_tokens": 532,
+    "output_tokens": 105,
+    "reasoning_tokens": 42,
+    "output": {
+      "sql": "SELECT p.first_name, tt.treatment_type_description\nFROM Professionals AS p\nJOIN Treatments AS t ON t.professional_id = p.professional_id\nJOIN Treatment_Types AS tt ON tt.treatment_type_code = t.treatment_type_code;"
+    },
+    "response_sha256": "2a31c290c86203a705d837f3971570daf2b346629dcba015f712e0445ea18656"
+  }
+]

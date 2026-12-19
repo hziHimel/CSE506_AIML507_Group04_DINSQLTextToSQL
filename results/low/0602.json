@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "841f408e018cf0f6928b26c95c54bb48718b450f822c72a9b613ddb5b292a94e",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083898,
+    "seconds": 5.566,
+    "attempts": 1,
+    "input_tokens": 334,
+    "output_tokens": 65,
+    "reasoning_tokens": 32,
+    "output": {
+      "columns": [
+        "TV_Channel.Package_Option",
+        "TV_Channel.series_name"
+      ],
+      "joins": [],
+      "values": [
+        "Sky Radio"
+      ]
+    },
+    "response_sha256": "53b5a9fbc2e521f5346e27f24646be6af0de3075d2fffc028d79640660e3dda9"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "bcfac1437b6303e0adee8f1e9ac4afec31ddfae10ec4364aece02db292260013",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083903,
+    "seconds": 5.199,
+    "attempts": 1,
+    "input_tokens": 404,
+    "output_tokens": 53,
+    "reasoning_tokens": 32,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "b15a84b1115005d7222d2a31f8bf3f0645e371b78aa9d25aa4fd69b6f712a04c"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "668a1a853c00ddf966dded4a9b143539b44f36875093fe9c31f554e1a0b12ad5",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083908,
+    "seconds": 4.943,
+    "attempts": 1,
+    "input_tokens": 326,
+    "output_tokens": 47,
+    "reasoning_tokens": 19,
+    "output": {
+      "sql": "SELECT Package_Option FROM TV_Channel WHERE series_name = 'Sky Radio'"
+    },
+    "response_sha256": "2327e7f1f828050ee5dc37d29c1c9ce60d2c83f313cac91904f46c0d6bfe47ea"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "b3572df6252646aa66acdc119b4c2bda17bc266a2e44397254f5812a9ba85479",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083913,
+    "seconds": 5.153,
+    "attempts": 1,
+    "input_tokens": 330,
+    "output_tokens": 92,
+    "reasoning_tokens": 64,
+    "output": {
+      "sql": "SELECT Package_Option FROM TV_Channel WHERE series_name = 'Sky Radio'"
+    },
+    "response_sha256": "854bd7c7f5278a8de28df1743970b9a7712aa1d98d57bc9adfa15dc415c6f086"
+  }
+]

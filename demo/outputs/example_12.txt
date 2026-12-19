@@ -1,0 +1,30 @@
+Spider #12 | concert_singer | NESTED
+List all song names by singers above the average age.
+
+Reference: SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)
+Result: 3 row(s), 1 column(s)
+   ('You',)
+   ('Sun',)
+   ('Gentleman',)
+
+GPT-6 Luna / low
+1. Schema links: {"columns": ["singer.Song_Name", "singer.Age"], "joins": [], "values": []}
+2. Route: NESTED What is the average age of singers?
+3. Draft: SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer)
+4. Final: SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer);
+Result: 3 row(s), 1 column(s)
+   ('You',)
+   ('Sun',)
+   ('Gentleman',)
+Matches the reference result: yes
+
+GPT-6 Luna / medium
+1. Schema links: {"columns": ["singer.Song_Name", "singer.Age"], "joins": [], "values": []}
+2. Route: NESTED What is the average age of singers?
+3. Draft: SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer)
+4. Final: SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer);
+Result: 3 row(s), 1 column(s)
+   ('You',)
+   ('Sun',)
+   ('Gentleman',)
+Matches the reference result: yes

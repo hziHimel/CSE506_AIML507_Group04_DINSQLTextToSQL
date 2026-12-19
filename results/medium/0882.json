@@ -1,0 +1,72 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "ca3dace13caa919068641808ce0c7fef10c7b4daff20403f60fcd19425e3c03d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084008,
+    "seconds": 5.752,
+    "attempts": 1,
+    "input_tokens": 289,
+    "output_tokens": 61,
+    "reasoning_tokens": 34,
+    "output": {
+      "columns": [
+        "Friend.student_id",
+        "Friend.friend_id"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "cfaee0c557e9879c27b6f3f980a5ee2dd5965d885ad00ea8188e97b98eab178e"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "659a7ba6dd013ad119183e3d9ef8001687a79b45865134bf359682ebf85abeba",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084013,
+    "seconds": 5.005,
+    "attempts": 1,
+    "input_tokens": 353,
+    "output_tokens": 58,
+    "reasoning_tokens": 35,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "e7429f8ec529839c8b743ef69db0ba2958cc38b7234b4886407ef8a9c4d0c345"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "51c3e5da6c8bf75d562d970656ae339bf9946fe17a3e011b0b79b4a01aebe6f7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084019,
+    "seconds": 7.771,
+    "attempts": 1,
+    "input_tokens": 306,
+    "output_tokens": 327,
+    "reasoning_tokens": 279,
+    "output": {
+      "sql": "SELECT h.ID, COUNT(f.friend_id)\nFROM Highschooler AS h\nLEFT JOIN Friend AS f ON f.student_id = h.ID\nGROUP BY h.ID;"
+    },
+    "response_sha256": "ee1ca9be7795011e9a0d7576b751dec1d7f1c926d786217799bc6a61eaabffc4"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "aaf30e6d779d6a9c0d7fbaa83e8aa40c01f4e1b88bb95b460221668e90eca3ca",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084026,
+    "seconds": 5.362,
+    "attempts": 1,
+    "input_tokens": 304,
+    "output_tokens": 135,
+    "reasoning_tokens": 87,
+    "output": {
+      "sql": "SELECT h.ID, COUNT(f.friend_id)\nFROM Highschooler AS h\nLEFT JOIN Friend AS f ON f.student_id = h.ID\nGROUP BY h.ID;"
+    },
+    "response_sha256": "2c02019db8f6d12678862466472a6ef20939db37046d82f8cda9dc0721fbd37a"
+  }
+]

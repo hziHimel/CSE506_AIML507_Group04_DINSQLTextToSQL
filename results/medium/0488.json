@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "7122622680bbd354f4639f810648a2d25dff42afca0290c744be184c68e73fd7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083876,
+    "seconds": 6.068,
+    "attempts": 1,
+    "input_tokens": 393,
+    "output_tokens": 118,
+    "reasoning_tokens": 63,
+    "output": {
+      "columns": [
+        "matches.winner_rank_points",
+        "matches.winner_id",
+        "players.player_id",
+        "players.first_name",
+        "players.country_code",
+        "players.birth_date"
+      ],
+      "joins": [
+        "matches.winner_id = players.player_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "3cf0a37ac545e95aabbc5d3fa243478f1df4a9b548cf794e6edc5eebea63a041"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "9947bdac935262d1202bca9e04fdaf34213d5f053ddcd4877a8e2d79c806622d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083882,
+    "seconds": 5.295,
+    "attempts": 1,
+    "input_tokens": 489,
+    "output_tokens": 99,
+    "reasoning_tokens": 76,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "8947f0377951e51d57ea6c8208324205dcd9c3c481939e0893354ae2e0afd16d"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "e912a073c7673451717ab0f10a3e2f47a6294377105999c7654e97f33972b978",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083887,
+    "seconds": 5.629,
+    "attempts": 1,
+    "input_tokens": 442,
+    "output_tokens": 228,
+    "reasoning_tokens": 170,
+    "output": {
+      "sql": "SELECT p.first_name, p.country_code, p.birth_date\nFROM matches AS m\nJOIN players AS p ON m.winner_id = p.player_id\nORDER BY m.winner_rank_points DESC\nLIMIT 1;"
+    },
+    "response_sha256": "7909e9ddf15ea4cf97ad69b92b6825d6fd3ddd69047f0fabb60e62cbc8a7aaa2"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "0d1c4ca113cb7e8c87008b8cea277b91627548f644e6e945dc96a373685b462d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083892,
+    "seconds": 4.773,
+    "attempts": 1,
+    "input_tokens": 419,
+    "output_tokens": 203,
+    "reasoning_tokens": 145,
+    "output": {
+      "sql": "SELECT p.first_name, p.country_code, p.birth_date\nFROM matches AS m\nJOIN players AS p ON m.winner_id = p.player_id\nORDER BY m.winner_rank_points DESC\nLIMIT 1;"
+    },
+    "response_sha256": "9968ba9af5620163724f6ca626a77dd95809b30bdea8da8ef981f12cb035c165"
+  }
+]

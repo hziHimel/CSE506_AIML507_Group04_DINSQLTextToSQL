@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "35d8101960d734e180c773fcef0ce08c731f86d48ad64b3ad7b5b8405487977e",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083919,
+    "seconds": 5.387,
+    "attempts": 1,
+    "input_tokens": 330,
+    "output_tokens": 44,
+    "reasoning_tokens": 21,
+    "output": {
+      "columns": [
+        "TV_series.Share"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "4cebc96ca64800f4c87c33fa7c1ea20e9c84e155bfe88acc80c958c1c1ebafb0"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "484cf5e31e4b9861b991a19aceb38df6372264e4a1a6085303715b3e195769ed",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083924,
+    "seconds": 5.123,
+    "attempts": 1,
+    "input_tokens": 389,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "95ac0caeaae53f17f29dd7ffdc7feb6158847fac7fd181b2ffd0022e3dea346b"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "bf0a155c5fa6de4bbee9b3ce7a87e35f78a5b870eb9c7e2a23bed69e2cfa08b9",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083930,
+    "seconds": 6.93,
+    "attempts": 1,
+    "input_tokens": 312,
+    "output_tokens": 86,
+    "reasoning_tokens": 61,
+    "output": {
+      "sql": "SELECT MAX(Share), MIN(Share) FROM TV_series"
+    },
+    "response_sha256": "3b33e6d91bd8515faa1ce6b9bb412165905001c39a6a24e70853e3db004e7844"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "14f0b5b1f36c907c0b2d4068a51898f113d2b38765bac5b850086f464319bf91",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083936,
+    "seconds": 4.964,
+    "attempts": 1,
+    "input_tokens": 324,
+    "output_tokens": 23,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT MAX(Share), MIN(Share) FROM TV_series"
+    },
+    "response_sha256": "d2482620442a4bd775bd08e93d344a86417d5dad8413a6ba9bd404cbaa946109"
+  }
+]

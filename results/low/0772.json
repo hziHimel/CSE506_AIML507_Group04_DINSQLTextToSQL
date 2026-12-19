@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "4b8b6f58b1f69a5df108f31f1dfb05da357e9973dde4282caee17c9b555d6503",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083964,
+    "seconds": 5.514,
+    "attempts": 1,
+    "input_tokens": 320,
+    "output_tokens": 111,
+    "reasoning_tokens": 78,
+    "output": {
+      "columns": [
+        "country.Name",
+        "country.SurfaceArea",
+        "country.Continent"
+      ],
+      "joins": [],
+      "values": [
+        "Europe"
+      ]
+    },
+    "response_sha256": "597fa2829a173452f0e323925f30fb4d8bd83397f3150adb002095f8076a06a5"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "8312fc98753bd942a31fbab6bd2ba65f970eca9b405d03fda4ef01d058f3c0b8",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083970,
+    "seconds": 5.501,
+    "attempts": 1,
+    "input_tokens": 391,
+    "output_tokens": 30,
+    "reasoning_tokens": 0,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "What is the surface area of each country in Europe?"
+    },
+    "response_sha256": "9977e1ab1a4a96a6bf030b1bd0e373788c005ed78eea7d7c2ea334ce0e1ed42b"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "b0bc8b6ceda1af7275c5ab08d34b1614d77f55cfc27fd4331641423e4b5410c4",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083975,
+    "seconds": 5.963,
+    "attempts": 1,
+    "input_tokens": 361,
+    "output_tokens": 147,
+    "reasoning_tokens": 110,
+    "output": {
+      "sql": "SELECT Name FROM country WHERE SurfaceArea > (SELECT MAX(SurfaceArea) FROM country WHERE Continent = 'Europe')"
+    },
+    "response_sha256": "b276c39cd1b5717b8b21296f4177515ce67e993586651e7bbdae4da4bcb9f43b"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "c51fb34f2f2bf7ced6597f3142ceec5df79fe50e672ad0e7f0dab0bfa3fe9fa2",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083981,
+    "seconds": 5.512,
+    "attempts": 1,
+    "input_tokens": 325,
+    "output_tokens": 137,
+    "reasoning_tokens": 100,
+    "output": {
+      "sql": "SELECT Name FROM country WHERE SurfaceArea > (SELECT MAX(SurfaceArea) FROM country WHERE Continent = 'Europe')"
+    },
+    "response_sha256": "8a9b222c790f910de55cfdde4d067a86323ba5bae304f7eb53ed9ad7e05a2a9a"
+  }
+]

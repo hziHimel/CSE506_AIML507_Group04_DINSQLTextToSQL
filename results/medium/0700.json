@@ -1,0 +1,79 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "a654b65d99567436bad1213c2c1f9e4f9ec582b78ab0cc7a5f769b786d028335",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083941,
+    "seconds": 8.49,
+    "attempts": 1,
+    "input_tokens": 308,
+    "output_tokens": 463,
+    "reasoning_tokens": 392,
+    "output": {
+      "columns": [
+        "VOTES.phone_number",
+        "VOTES.contestant_number",
+        "CONTESTANTS.contestant_number",
+        "CONTESTANTS.contestant_name"
+      ],
+      "joins": [
+        "VOTES.contestant_number = CONTESTANTS.contestant_number"
+      ],
+      "values": [
+        "Tabatha Gehling",
+        "Kelly Clauss"
+      ]
+    },
+    "response_sha256": "c6e4cacb14e3d7b5ae91ef9baef60c197a9428aec1ef2a5ad36b77730a381c48"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "c16ed982e4b75e85ccb8f1c884e5b5b68c261e093be6c76b2a9856a351763206",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083948,
+    "seconds": 4.044,
+    "attempts": 1,
+    "input_tokens": 419,
+    "output_tokens": 162,
+    "reasoning_tokens": 139,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "a345aea7e06f56b38b1875286aca6a60261e344f356bc7a95108eb12b265a51c"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "e4ee06a32adb1b8dbaca32cf7afa83dd62631342e608ef30fff91c98795c2069",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083953,
+    "seconds": 6.384,
+    "attempts": 1,
+    "input_tokens": 371,
+    "output_tokens": 389,
+    "reasoning_tokens": 285,
+    "output": {
+      "sql": "SELECT substr(v.phone_number, 1, 3) AS area_code\nFROM VOTES AS v\nJOIN CONTESTANTS AS c ON c.contestant_number = v.contestant_number\nWHERE c.contestant_name IN ('Tabatha Gehling', 'Kelly Clauss')\nGROUP BY substr(v.phone_number, 1, 3)\nHAVING COUNT(DISTINCT c.contestant_name) = 2;"
+    },
+    "response_sha256": "7722fd5bcd7ca87bb168db3c9dfee8029ce0a59cab1d7fd8074b74dcc9500e90"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "6abcd3a95ff00b2b035c0494e199448e32691e1e465aeeb561bbe994bcbb7400",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083959,
+    "seconds": 4.569,
+    "attempts": 1,
+    "input_tokens": 377,
+    "output_tokens": 200,
+    "reasoning_tokens": 96,
+    "output": {
+      "sql": "SELECT substr(v.phone_number, 1, 3) AS area_code\nFROM VOTES AS v\nJOIN CONTESTANTS AS c ON c.contestant_number = v.contestant_number\nWHERE c.contestant_name IN ('Tabatha Gehling', 'Kelly Clauss')\nGROUP BY substr(v.phone_number, 1, 3)\nHAVING COUNT(DISTINCT c.contestant_name) = 2;"
+    },
+    "response_sha256": "8c3652da8d1615d0b1104740c881b1d5a09d0385aadd4a4074fc1090993811f9"
+  }
+]

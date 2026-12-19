@@ -1,0 +1,24 @@
+Spider #114 | car_1 | NON-NESTED
+What is the number of makers of care in France?
+
+Reference: SELECT count(*) FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId WHERE T2.CountryName  =  'france';
+Result: 1 row(s), 1 column(s)
+   (3,)
+
+GPT-6 Luna / low
+1. Schema links: {"columns": ["car_makers.Id", "car_makers.Country", "countries.CountryId", "countries.CountryName"], "joins": ["car_makers.Country = countries.CountryId"], "values": ["France"]}
+2. Route: EASY 
+3. Draft: SELECT COUNT(*) FROM car_makers JOIN countries ON car_makers.Country = countries.CountryId WHERE countries.CountryName = 'France'
+4. Final: SELECT COUNT(*) FROM car_makers JOIN countries ON car_makers.Country = countries.CountryId WHERE countries.CountryName = 'France'
+Result: 1 row(s), 1 column(s)
+   (0,)
+Matches the reference result: no
+
+GPT-6 Luna / medium
+1. Schema links: {"columns": ["car_makers.Maker", "car_makers.Country", "countries.CountryId", "countries.CountryName"], "joins": ["car_makers.Country = countries.CountryId"], "values": ["France"]}
+2. Route: NON-NESTED 
+3. Draft: SELECT COUNT(*) FROM car_makers AS cm JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'France'
+4. Final: SELECT COUNT(*) FROM car_makers AS cm JOIN countries AS c ON cm.Country = c.CountryId WHERE c.CountryName = 'France'
+Result: 1 row(s), 1 column(s)
+   (0,)
+Matches the reference result: no

@@ -1,0 +1,71 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "8d11ed119ab1ebd63c02511b6a25dbe71e03cc418894acf033097f18f89f0480",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083876,
+    "seconds": 6.247,
+    "attempts": 1,
+    "input_tokens": 378,
+    "output_tokens": 71,
+    "reasoning_tokens": 47,
+    "output": {
+      "columns": [
+        "matches.loser_rank"
+      ],
+      "joins": [],
+      "values": []
+    },
+    "response_sha256": "e10d0027420fbaab72e00d580487022d23cb635251dd7c176673d964d917e903"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "b14354fcd5bf38aaf2aa7551ee7fe71a3ab1374a7aa44ab16599236888318680",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083882,
+    "seconds": 5.384,
+    "attempts": 1,
+    "input_tokens": 438,
+    "output_tokens": 60,
+    "reasoning_tokens": 39,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "846547efb1e2c22ec688726b2fcb79213e078e9b251eab46c6f856a85fec9b2c"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "8c40acab36e2f61b4858f75ad44d5a27604c8afb1c5d7ea6bd33ff5a329b7b80",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083887,
+    "seconds": 5.61,
+    "attempts": 1,
+    "input_tokens": 361,
+    "output_tokens": 171,
+    "reasoning_tokens": 150,
+    "output": {
+      "sql": "SELECT MAX(loser_rank) FROM matches"
+    },
+    "response_sha256": "b155d2934660f3a0aa03edbf4ec22663e113f8ac233f72befabebb7e088dc0f3"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "3d33a4b78284c07b24e59d3fa5bde9af9ea9d3f96293dfd40cd4bf6b305956a7",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083892,
+    "seconds": 3.946,
+    "attempts": 1,
+    "input_tokens": 368,
+    "output_tokens": 19,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT MAX(loser_rank) FROM matches"
+    },
+    "response_sha256": "09a23c8d582ccd2cee3116984435801b39376ac9bf943ab18e08cf35ce5d765d"
+  }
+]

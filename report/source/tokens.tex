@@ -1,0 +1,27 @@
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={font=\footnotesize,inner sep=.65mm}]
+\fill[bluegray] (19,48) rectangle (24,50.5);
+\node[anchor=west] at (24.5,49.25) {Low};
+\fill[deepblue] (41,48) rectangle (46,50.5);
+\node[anchor=west] at (46.5,49.25) {Medium};
+\foreach \value/\s in {0/0,5000/{5,000},10000/{10,000}}{
+  \draw[black!20,thin] ({.0046*\value},1.8) -- ({.0046*\value},45.5);
+  \node[anchor=north] at ({.0046*\value},1.6) {\s};
+}
+\foreach \y/\labeltext/\lo/\med in {
+  41/Schema linking/4923/7570,
+  30/Classification/2151/5541,
+  19/SQL generation/6536/10257,
+   8/Self-correction/6094/6847}{
+  \node[anchor=east] at (-1,\y) {\labeltext};
+  \fill[bluegray] (0,\y+.45) rectangle ({.0046*\lo},\y+3.65);
+  \fill[deepblue] (0,\y-.45) rectangle ({.0046*\med},\y-3.65);
+  \node[anchor=west] at ({.0046*\lo+.55},\y+2.05) {\pgfmathprintnumber[1000 sep={\text{,}}]{\lo}};
+  \node[anchor=west] at ({.0046*\med+.55},\y-2.05) {\pgfmathprintnumber[1000 sep={\text{,}}]{\med}};
+}
+\draw[black!65,thin] (0,45.5) -- (0,1.8) -- (47.5,1.8);
+\end{tikzpicture}
+\caption{Reasoning tokens reported by the API, summed across 100 questions per setting. Each pair of bars represents one pipeline stage.}
+\label{fig:tokens}
+\end{figure}

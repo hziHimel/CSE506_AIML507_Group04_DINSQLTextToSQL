@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "4748ef4d03b305e2f51255289d29e27f82bd89078301aaec7afbb8ff68c11989",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083898,
+    "seconds": 6.329,
+    "attempts": 1,
+    "input_tokens": 649,
+    "output_tokens": 45,
+    "reasoning_tokens": 0,
+    "output": {
+      "columns": [
+        "Courses.course_name",
+        "Student_Enrolment_Courses.course_id"
+      ],
+      "joins": [
+        "Courses.course_id = Student_Enrolment_Courses.course_id"
+      ],
+      "values": []
+    },
+    "response_sha256": "ea8a50e71c685c177838c112c1cfd7d6f6bd0c5aaac7664035cafdc312649c8c"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "1ce5edf44722f63098a536d1c9403beb96bedc5520dec90975b0c34403aac12e",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083903,
+    "seconds": 5.547,
+    "attempts": 1,
+    "input_tokens": 733,
+    "output_tokens": 59,
+    "reasoning_tokens": 36,
+    "output": {
+      "label": "NON-NESTED",
+      "subquestion": ""
+    },
+    "response_sha256": "c92609b4bdcb6b968a872d187663c6be47a5ade1586a351264685773cd25ef05"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "a7227d391940f037691d96c25dc94f5c0ced79e73b16f3459fd83f90fd6c0653",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083909,
+    "seconds": 5.521,
+    "attempts": 1,
+    "input_tokens": 686,
+    "output_tokens": 143,
+    "reasoning_tokens": 100,
+    "output": {
+      "sql": "SELECT DISTINCT c.course_name\nFROM Courses AS c\nJOIN Student_Enrolment_Courses AS sec ON sec.course_id = c.course_id;"
+    },
+    "response_sha256": "272de049014161c5739559c0346cfecf3ca7afc7bc8e4df42703794210c462b3"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "f02d86b4a7b994116fc125073fd8b922fd75f68d01ead1207a9b856a77b720ac",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083913,
+    "seconds": 4.95,
+    "attempts": 1,
+    "input_tokens": 660,
+    "output_tokens": 190,
+    "reasoning_tokens": 124,
+    "output": {
+      "sql": "SELECT DISTINCT c.course_name\nFROM Courses AS c\nJOIN Student_Enrolment_Courses AS sec ON sec.course_id = c.course_id\nJOIN Student_Enrolment AS se ON se.student_enrolment_id = sec.student_enrolment_id;"
+    },
+    "response_sha256": "7c462e72b76a18d5eedf84ca08f4fd93d6dc5ea51acc650993f51edd3a120bd9"
+  }
+]

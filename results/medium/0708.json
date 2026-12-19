@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "fa41ee48e6648489cd51d5c879ab2c2282212f7b75a2ec6d0b53ca08c1d47eb0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083941,
+    "seconds": 5.402,
+    "attempts": 1,
+    "input_tokens": 313,
+    "output_tokens": 72,
+    "reasoning_tokens": 41,
+    "output": {
+      "columns": [
+        "country.Continent",
+        "country.Name"
+      ],
+      "joins": [],
+      "values": [
+        "Anguilla"
+      ]
+    },
+    "response_sha256": "cbe9ebf012befce39a7ccc5bdcf2e72b3c3c6ff7966f168fc0e01408024c5a7f"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "f4eb03cdadfca3c1908edfb3d800c469c625acc3cfc4d34b790afaa770723edf",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083948,
+    "seconds": 6.647,
+    "attempts": 1,
+    "input_tokens": 381,
+    "output_tokens": 58,
+    "reasoning_tokens": 37,
+    "output": {
+      "label": "EASY",
+      "subquestion": ""
+    },
+    "response_sha256": "7e60db847f4243689ca3cd379489e9265e15fe675a80287f383c8772ae39b537"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "c1e07c1594ee780852200be8ae6f1356dcfaf57638f718634cc4c10d04173a36",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083953,
+    "seconds": 4.876,
+    "attempts": 1,
+    "input_tokens": 303,
+    "output_tokens": 24,
+    "reasoning_tokens": 0,
+    "output": {
+      "sql": "SELECT Continent FROM country WHERE Name = 'Anguilla'"
+    },
+    "response_sha256": "10b22c633c8aad22e7aa8cb94f878a5978e16460724b548918a2fb94d6706d77"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "2c539037f8e42d06775389e9550427bae8bb94c8c0d1f48faa0c3cc4e0532715",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797083959,
+    "seconds": 5.636,
+    "attempts": 1,
+    "input_tokens": 307,
+    "output_tokens": 52,
+    "reasoning_tokens": 26,
+    "output": {
+      "sql": "SELECT Continent FROM country WHERE Name = 'Anguilla'"
+    },
+    "response_sha256": "aa7c4179ab5ea97bb1aff85fd9f222d4912469b286d1e2f2163826bb762375a7"
+  }
+]

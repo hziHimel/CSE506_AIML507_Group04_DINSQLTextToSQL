@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "63fc51a222c4e7fd1b845c0a7a4075aa0dfc658caec9fafa2bf61e6bc50c541c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084057,
+    "seconds": 7.146,
+    "attempts": 1,
+    "input_tokens": 279,
+    "output_tokens": 126,
+    "reasoning_tokens": 87,
+    "output": {
+      "columns": [
+        "singer.Citizenship",
+        "singer.Birth_Year"
+      ],
+      "joins": [],
+      "values": [
+        "1945",
+        "1955"
+      ]
+    },
+    "response_sha256": "a570363471c997ba357129bb25a2a81df6eb0d39590d2fee3e2540e77a08f987"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "2cd4c40b09c5ac254b8bf1608a42c463c1c8527a26f50184a102b74db9aba0a4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084063,
+    "seconds": 6.598,
+    "attempts": 1,
+    "input_tokens": 356,
+    "output_tokens": 284,
+    "reasoning_tokens": 250,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "What citizenships are held by singers born before 1945?"
+    },
+    "response_sha256": "2cc49480c22f7fbddf2453bf5f4a4a33d0bf8a2cff048d698de03291c3ed1377"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "293ed2be20d4d8c5a560b70f0fcfca7762da68dbe60eda6048cfebeae826dda4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084070,
+    "seconds": 6.195,
+    "attempts": 1,
+    "input_tokens": 328,
+    "output_tokens": 132,
+    "reasoning_tokens": 92,
+    "output": {
+      "sql": "SELECT Citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year > 1955"
+    },
+    "response_sha256": "733fcb3f3c757542828384202374eb01c09f7afaaa8e21f8f9047e5aca389a4e"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "cde6ac7a0ea67366d983b9b4a47721efd81970c693778abfb23285454c68d869",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "created_at": 1797084076,
+    "seconds": 5.052,
+    "attempts": 1,
+    "input_tokens": 288,
+    "output_tokens": 95,
+    "reasoning_tokens": 55,
+    "output": {
+      "sql": "SELECT Citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year > 1955"
+    },
+    "response_sha256": "5ad5b9b630a15e7726cb120e2739d7cd7b36682ce3419d49b2952b956d036158"
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "stage": "link",
+    "request_sha256": "25689eeadee65b4c64d710b52c3c0cf0660e56707a075fa5c82bb13244a4e138",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083854,
+    "seconds": 5.858,
+    "attempts": 1,
+    "input_tokens": 349,
+    "output_tokens": 73,
+    "reasoning_tokens": 33,
+    "output": {
+      "columns": [
+        "Templates.Template_ID",
+        "Templates.Template_Type_Code",
+        "Documents.Template_ID"
+      ],
+      "joins": [
+        "Templates.Template_ID = Documents.Template_ID"
+      ],
+      "values": []
+    },
+    "response_sha256": "b72ac85a44e78f93f2ab5805248454afbb697567072b6fc4c6fff9b0217b80f0"
+  },
+  {
+    "stage": "classify",
+    "request_sha256": "52019456634c48255bee727398adcf802b80b3396fc42c9464abda57e0e948b1",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083860,
+    "seconds": 5.86,
+    "attempts": 1,
+    "input_tokens": 427,
+    "output_tokens": 59,
+    "reasoning_tokens": 31,
+    "output": {
+      "label": "NESTED",
+      "subquestion": "How many documents use each template?"
+    },
+    "response_sha256": "c1d5eb61104da4b276137f17a877d3389a66e94a64e0b8833420d1332e59b7aa"
+  },
+  {
+    "stage": "draft",
+    "request_sha256": "5be4b3bbf9121eb9d031b60f3ff1df6992560505dd4e065428e89b84994df809",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083865,
+    "seconds": 5.986,
+    "attempts": 1,
+    "input_tokens": 394,
+    "output_tokens": 130,
+    "reasoning_tokens": 73,
+    "output": {
+      "sql": "SELECT Templates.Template_ID, Templates.Template_Type_Code FROM Templates JOIN Documents ON Templates.Template_ID = Documents.Template_ID GROUP BY Templates.Template_ID, Templates.Template_Type_Code ORDER BY COUNT(Documents.Document_ID) DESC LIMIT 1"
+    },
+    "response_sha256": "91ba2d51da72bc1342079c1d36c6c8d24402e697c594e672d2b72ecc23fa3b61"
+  },
+  {
+    "stage": "correct",
+    "request_sha256": "c2c76f0fc40fbfe16f3a262510c379aed13268828995e539491bf4593bc3231b",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "created_at": 1797083871,
+    "seconds": 5.44,
+    "attempts": 1,
+    "input_tokens": 375,
+    "output_tokens": 169,
+    "reasoning_tokens": 111,
+    "output": {
+      "sql": "SELECT Templates.Template_ID, Templates.Template_Type_Code FROM Templates LEFT JOIN Documents ON Templates.Template_ID = Documents.Template_ID GROUP BY Templates.Template_ID, Templates.Template_Type_Code ORDER BY COUNT(Documents.Document_ID) DESC LIMIT 1"
+    },
+    "response_sha256": "4842b8dc4522ff79e972987c9c4653782b8c2161813b74c9c09901701d8ef9a9"
+  }
+]
